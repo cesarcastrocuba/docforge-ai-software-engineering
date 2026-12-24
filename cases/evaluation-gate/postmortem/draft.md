@@ -67,7 +67,7 @@ The engineer who made the change is one of the authors, at their own wish. They 
 
 : Impact from 22 to 30 May 2028 [@gate-handbook-10-6]; the last line is ours [@gate-assumptions] {#tbl-impact}
 
-**How we found the 1,150.** Every answer records its bundle. A search for answers about return periods to club members under this bundle gave 3,870. The answers were compared with 60 days by code, and two people read all that did not agree [@gate-assumptions]. The model was therefore right in about 70% of these conversations and wrong in 30%.
+**How we found the 1,150.** The record of every answer holds the number of adapter, model and prompt. A search for answers about return periods to club members under this bundle gave 3,870. The answers were compared with 60 days by code, and two people read all that did not agree [@gate-assumptions]. The model was therefore right in about 70% of these conversations and wrong in 30%.
 
 **What we did for them.** All 1,150 received a message with the right period. Whoever had already let it pass received another 30 days, and packaging was not asked for [@gate-handbook-10-6] [@gate-assumptions]. 
 
@@ -98,11 +98,10 @@ After the change, each of the three cases was right in about 70% of the attempts
 | One run, each case once | 34% |
 | Up to four runs until one is green | **81%** |
 | One run, each case three times, all must pass | 4% |
-| With one rerun, results added, all must pass | 0.2% |
 
 : How often a change passes that is right in only 70% of the attempts; calculated for independent runs [@gate-assumptions] {#tbl-chance}
 
-**The gate was not too strict and not too lenient. It was asked too often.** With four attempts, four of five such changes would have passed.
+**The gate was not too strict and not too lenient. It was asked too often.** With four attempts, four of five such changes would have passed. **The new rule is no guarantee either.** If a change harms one case and not three, all three attempts pass with a chance of 34%. The night run asks each case three more times, which leaves 12%. Three harmed cases pass the gate in 4 of 100 changes.
 
 **Why was red no longer a message?** Because it was right too rarely. In one month, about one run in eight was red without a cause. An engineer learned from this what everybody would learn. A gate that is wrong often trains people to pass it.
 
@@ -150,10 +149,12 @@ It has five sentences and stands in the repository [@gate-handbook-10-6]:
 1. Every case runs three times in the first place.
 2. A rerun is possible once. Its results are added to the first ones and do not replace them.
 3. A case may be critical only if the main version has passed it in 100 runs in a row.
-4. A critical case that then fails once in six is a failure.
+4. A critical case that then fails once, in three attempts or in six, is a failure.
 5. Flaky cases have an owner and 14 days.
 
-**What the third sentence costs.** 100 passes in a row still allow a true rate of errors of up to about 3% [@gate-assumptions]. With 44 critical cases and three runs each, a case like this would sometimes stop a good change. That is acceptable: the person then measures more, and two failures in six are no longer chance.
+**What a rerun can change.** For the 76 cases that are not critical, the share of right answers counts, and more attempts make it more exact. For a critical case, one failure is final. More attempts only show whether it was rare or frequent, and that helps whoever repairs the prompt.
+
+**What this costs.** 44 critical cases with three attempts each are 132 chances to fail. If each were wrong in only one of 200 attempts, almost half of all good changes would be stopped [@gate-assumptions]. The 100 passes in a row do not exclude that, since they permit an error rate of up to about 3%. So the rule is only bearable with critical cases that hardly ever vary. Whichever stops a good change is repaired, or a specialist takes the word "critical" from it.
 
 **An exception** needs a second person from the team that owns the rule, a reason in the pull request and an end date. There have been none so far.
 
@@ -186,4 +187,4 @@ It has five sentences and stands in the repository [@gate-handbook-10-6]:
 - The four runs of 22 May, with the result of each case.
 - Calculation of @tbl-chance.
 
-*Added on 21 July 2028.* Six weeks after the new rule, runs that are red without a cause have fallen from 12% to 2% [@gate-handbook-10-6]. Of the 37 flaky cases of the spring, 15 had a disputable answer, nine a check that was too narrow, and eight shared data with others. Only five really varied because of the model [@gate-handbook-10-5]. The button has been pressed 13 times in these weeks. In four of them, measuring more confirmed the red [@gate-assumptions].
+*Added on 21 July 2028.* Six weeks after the new rule, runs that are red without a cause have fallen from 12% to 2% [@gate-handbook-10-6]. Of the 37 flaky cases of the spring, 15 had a disputable answer, nine a check that was too narrow, and eight shared data with others. Only five really varied because of the model [@gate-handbook-10-5]. The button has been pressed 13 times in these weeks. Four times, measuring more confirmed the red. The other nine times, a group of cases that are not critical had stood just below its limit, and six attempts put it above [@gate-assumptions]. The three open tasks are done. EG-07 was finished on 12 July, five days late. Until then, a check of the prompts in every build held the 60 days for club members in place [@gate-assumptions].

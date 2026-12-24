@@ -77,10 +77,9 @@ QS-01, QS-02, QS-04, QS-06, QS-07 and QS-08 are those of October. QS-03 and QS-0
 type: steps
 id: fig-layers
 title: "Three careful layers, one question"
-alt: "Four steps. One question of a customer reaches the runtime. The runtime makes up to three attempts. The gateway makes three attempts for each of them, so nine. The library makes three for each of these, so 27 calls reach a supplier that is slow because of high load."
+alt: "Three steps. The runtime receives one question of a customer and makes up to three attempts. The gateway makes three attempts for each of them, so nine. The library makes three for each of these, so 27 calls reach a supplier that is slow because of high load."
 items:
-  - {label: "Question", text: "1 from a customer"}
-  - {label: "Runtime", text: "Up to 3 attempts"}
+  - {label: "Runtime", text: "3 attempts for 1 question"}
   - {label: "Gateway", text: "3 for each: 9"}
   - {label: "Library", text: "3 for each: 27 calls"}
 ```
@@ -97,7 +96,7 @@ items:
 
 The evening cost 1,900 euros for answers that nobody received. Every layer had been reviewed, tested and praised. The attempts of the library were its default, on page 40 of the documentation [@gate-handbook-9-6].
 
-**We had been warned, by ourselves.** The design of the runtime of 18 June says that nobody had counted the repetitions below it, and that we would draw the path by 30 September. The date passed, because the work on partial deliveries was more urgent [@gate-assumptions]. An open point in a document is no alarm.
+**We had been warned, by ourselves.** The design of the runtime of 18 June says that nobody had counted the repetitions below it, and that we would draw the path by 30 September. The date passed, because everybody was busy with the goals for the peak [@gate-assumptions]. An open point in a document is no alarm.
 
 ## What we removed {#sec-removed}
 
@@ -120,7 +119,7 @@ The work after the incident took nine days, and most of it consisted of removing
 
 **QS-03 has the simplest test of all.** A stand-in for the supplier never answers. The test asks one question and counts the calls that arrive. More than two, and the build is red [@gate-handbook-9-6]. It took an hour to write. It would have found the 27 on any day of the summer.
 
-**QS-09 is a test of the gate itself.** Once a month, somebody weakens a sentence in the prompt so that a critical case is right in about 70% of the runs, and opens a pull request. The gate has to stop it [@gate-assumptions].
+**QS-09 is a test of the gate itself.** Once a month, somebody weakens a sentence in the prompt so that three critical cases are right in about 70% of the runs, and opens a pull request. The gate has to stop it. It will miss about one in 25, so a single miss is repeated, and two in a row are a fault of the gate [@gate-assumptions].
 
 # Trade-offs and Sensitivity Points {#sec-tradeoffs}
 

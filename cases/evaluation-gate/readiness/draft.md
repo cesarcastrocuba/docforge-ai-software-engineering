@@ -39,7 +39,7 @@ document_control:
 
 Three weeks ago, this panel would have said "go" without conditions. Every layer had retries, a circuit breaker and a second model. Then the supplier became slow for an evening, and 2,400 customers looked at three dots for 35 minutes [@gate-handbook-9-6].
 
-Since then, two of three layers have lost their retries. One question causes at most two calls, and a test counts them. In the exercise of Tuesday, with a slow supplier for 5% of the questions, 99.6% received something useful within eight seconds [@gate-assumptions].
+Since then, none of the three layers repeats any more on its own. The adapter may repeat once, if there is time. One question causes at most two calls, and a test counts them. In the exercise of Tuesday, with a slow supplier for 5% of the questions, 249 of 250 customers concerned received something useful within eight seconds [@gate-assumptions].
 
 **One item is not met.** The second model could carry 40% of the peak and not all of it. The panel accepts this for a reason: the way out is no longer the second model alone. Behind it stand answers from facts, and since November they are reached.
 
@@ -99,7 +99,7 @@ In October, the second column had contained 3, 3 and 3. Nobody had seen them in 
 
 <!-- readiness-summary -->
 
-**Reliability.** The exercise used the case of October and not the case of the textbook: a supplier that is slow and does not fail. The breaker opened after 20 seconds. For these seconds, 41 customers waited the full eight [@gate-assumptions].
+**Reliability.** The exercise ran for three hours on Tuesday afternoon, with about 5,000 questions, 250 of them in the group concerned. It used the case of October and not the case of the textbook: a supplier that is slow and does not fail. The breaker opened after the third slow answer, two minutes after the start. These three customers waited six seconds and then read the facts of their order. A fourth received nothing, because the order had no number yet [@gate-assumptions].
 
 **Performance.** The load test repeats waiting times that were recorded in October, the bad evening included. An earlier test had used a stand-in that always answered after one second. It had confirmed our design each time.
 
@@ -109,12 +109,12 @@ In October, the second column had contained 3, 3 and 3. Nobody had seen them in 
 
 <!-- readiness-open-items -->
 
-1. **RE-04, the second model.** If the larger quota is not confirmed by Wednesday, 24 November, the guard sends at most 40% of the peak there. All other questions receive an answer from facts at once. Nobody waits for a model that has no room.
-2. **RE-05, the wave afterwards.** On Tuesday, 23 November, at six in the morning, the main model is blocked completely for ten minutes. We watch what arrives when it returns. The freeze permits this, since it changes no code.
+1. **RE-04, the second model.** If the larger quota is not confirmed by Wednesday, 24 November, the guard sends at most 40% of the peak there. All other questions receive an answer from facts at once. Nobody waits for a model that has no room. The load test of 15 November sent the whole peak there for ten minutes, and 95% had their answer within 1.2 seconds [@gate-assumptions].
+2. **RE-05, the wave afterwards.** On Tuesday, 23 November, at six in the morning, the main model is blocked completely for ten minutes. Passed means: five minutes after its return, there are fewer than 1.05 calls for each question, and 95% of the answers arrive within four seconds. If not, the main model gets its questions back in steps of 10%, by a switch and by hand, for the whole peak. A repair in the code would be an exception to the freeze, and the head of engineering decides on it the same day.
 3. **OE-03, pages behind the way out.** A daily test opens the form and the order page in all languages, from 22 November.
-4. **OE-04, the evaluation.** During the freeze, nobody changes a prompt, so no condition for the peak follows. Two of the last five incidents would have been found by an evaluation that nobody had started [@gate-handbook-10-6]. The gate for pull requests is therefore the first work after the peak, and its design begins on 6 December.
+4. **OE-04, the evaluation.** During the freeze, nobody changes a prompt, so no condition for the peak follows. Two of the last five incidents would have been found by an evaluation that nobody had started [@gate-handbook-10-6]. The gate for pull requests is therefore our next work. Its design begins on 6 December, and it goes live after the freeze.
 
-**The go/no-go rule.** An open item with high risk and the status "not met" blocks the launch, unless the panel names another protection that has been shown to work in its place. RE-04 is such a case: the answers from facts were shown in the exercise.
+**The go/no-go rule.** An open item with high risk and the status "not met" blocks the launch, unless the panel names another protection that has been shown to work in its place. RE-04 is such a case: the answers from facts were shown in the exercise and under the load of the whole peak.
 
 **An objection on the record.** The platform lead wanted to reserve more capacity at the main supplier, for 28,000 euros. The panel declined [@gate-assumptions]. More capacity would not have helped on 28 October, because 27 calls for each question use up any quota. The reserve of 3.4 times the usual load is enough, as long as the count holds.
 
@@ -122,7 +122,8 @@ In October, the second column had contained 3, 3 and 3. Nobody had seen them in 
 
 | Signal | Level | What happens | Who decides |
 | :--- | :--- | :--- | :--- |
-| Calls for each question | Above 1.1 in five minutes | Alarm; repetition switched off | Automatic; on-call engineer is informed |
+| Calls for each question | Above 1.05 in five minutes | Warning; look for the reason | On-call engineer |
+| Calls for each question | Above 1.1 in five minutes | The cap of 10% has failed, or another layer repeats: the main model is bypassed, and second model and facts answer | Automatic; on-call engineer looks for the layer |
 | Useful outcomes | Below 99% in 15 minutes | Answers from facts for all simple questions | On-call engineer |
 | Cost | 150 euros in an hour | Alarm; look at the calls for each question | On-call engineer |
 | Way out in use | More than an hour | Note on the page; contact centre receives more staff | Head of the contact centre |
@@ -138,6 +139,7 @@ In October, the second column had contained 3, 3 and 3. Nobody had seen them in 
 
 | Role | Decision |
 | :--- | :--- |
+| Head of engineering | Go with the four conditions; decides on exceptions to the freeze |
 | Lead of the ordering team | Go; owns the test that counts calls |
 | Lead of the platform team | Go; objection recorded above; owns RE-04 and RE-05 |
 | Checkout architect | Go; owns the page with all layers |
@@ -147,4 +149,4 @@ In October, the second column had contained 3, 3 and 3. Nobody had seen them in 
 
 : Decisions on 18 November 2027 {#tbl-signoff}
 
-*Added on 14 January 2028.* On the strongest day, the assistant received 61,000 questions, with 99.6% useful outcomes. That includes an hour in which the supplier was disturbed. 95% of the questions were answered within 3.6 seconds, and a solved concern cost 4.1 cents [@gate-handbook-9-6]. The larger quota had been confirmed on 23 November. The exercise of that morning found a wave of delayed repetitions from the page of the contact centre, and it was removed the same day as an exception to the freeze [@gate-assumptions].
+*Added on 14 January 2028.* On the strongest day, the assistant received 61,000 questions, with 99.6% useful outcomes. That includes an hour in which the supplier was disturbed. 95% of the questions were answered within 3.6 seconds, and a solved concern cost 4.1 cents [@gate-handbook-9-6]. The larger quota had been confirmed on 23 November. The exercise of that morning found a wave of delayed repetitions from the page of the contact centre, and it was removed the same day. The head of engineering permitted this exception to the freeze [@gate-assumptions].
