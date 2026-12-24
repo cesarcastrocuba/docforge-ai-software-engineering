@@ -12,7 +12,7 @@ style: "other"
 sla:
   availability: "99.5% useful outcomes"
   latency_p95_ms: 4000
-  throughput: "11,000 conversations a week"
+  throughput: "20,000 questions a day on usual days, 61,000 on the strongest day so far"
 language: "en"
 date: "2028-03-10"
 diagram_style: classic
