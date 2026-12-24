@@ -139,10 +139,10 @@ Outcome = Answered | NeedsPerson | NotUnderstood | Unavailable
 | Field | Rule |
 | :--- | :--- |
 | `Answered.text` | Shown without change |
-| `Answered.ended` | **Required since 2.0.** Has one value, `complete`. An adapter can set it only if the supplier reported a normal end |
+| `Answered.ended` | **Required since 2.0.** Has one value, `complete`. It is set only if the source of the answer confirmed its end: the supplier of a model, or the rule or person that answered |
 | `Answered.source` | The order, or a rule with its version |
 | `NeedsPerson.reason` | `requested`, `declined`, `not_answerable`, `cut_off`, `unknown_end`, `failed_check` or `unknown_state` |
-| `bundle` | Number of adapter, model and prompt, on every outcome |
+| `record` | Number of the record of this call, on every outcome. It says nothing to the caller; the adapter's record keeps adapter, model and prompt under it |
 
 : Output [@ord-assumptions] {#tbl-out}
 
@@ -212,7 +212,7 @@ The library returns an object with about 20 fields, and the adapter needs six. *
 | Text | Yes | |
 | Reason for the end | Yes, since 16 February 2028 | Decides between `Answered` and `NeedsPerson` |
 | Tokens in and out | Yes | Record and cost |
-| Version of the model | Yes | Part of `bundle` |
+| Version of the model | Yes | In the adapter's record |
 | Number of the request | Yes | Record, for questions to the supplier |
 | Marks of the safety filter | Yes | `declined` |
 | Alternative answers | No | We ask for one |
@@ -228,7 +228,7 @@ The library returns an object with about 20 fields, and the adapter needs six. *
 - The order is loaded with the rights of whoever asks. A request for another order ends before a model is called.
 - Text of customers may contain instructions. The port has no tool with an effect, so such a text can spoil an answer and move nothing.
 - **What leaves us:** the text of the question, up to six turns, and state, items and dates of the order. Name, address and payment data do not. The common access to models filters what customers type themselves. The supplier processes the text on our behalf, may not train with it and deletes it after 30 days. So do we, unless the conversation led to a return or a refund, for which the design of the runtime sets 90.
-- Records hold the bundle, the outcome, the reason and the duration. The text is kept apart for 30 days.
+- Records hold the bundle, which is the number of adapter, model and prompt, the outcome, the reason and the duration. The text is kept apart for 30 days.
 
 # Non-Functional Requirements and SLA {#sec-sla}
 
@@ -237,14 +237,14 @@ The library returns an object with about 20 fields, and the adapter needs six. *
 | Time until an outcome | 4 seconds for 95% [@ord-handbook-9-6]; `Unavailable` counts as missed | At the caller |
 | Cost per solved question | Below five cents [@ord-handbook-9-6] | Record of each call |
 | Useful outcomes | 99.5% [@ord-handbook-9-6] | `Answered`, `NotUnderstood` and `NeedsPerson` with the reasons `requested`, `declined` and `not_answerable`; everything else counts as a failure |
-| All failures together | Alarm above 0.5% in a day, or at five within an hour | For each adapter |
+| All failures together | Alarm above 0.5% in a day, or above 2% in an hour with at least five | For each adapter |
 | `declined`, `not_answerable` | Alarm if a share doubles against the week before | For each adapter |
 | A new unknown state | Alarm at the third occurrence of the same word | At once |
 | `unknown_end` | Alarm at the first occurrence | At once |
 
 : Targets; the alarm for a new state is the handbook's [@ord-handbook-7-6], the other alarms are ours since version 2.0 [@ord-assumptions] {#tbl-sla}
 
-**A rise can be a fault.** In February, 64% answered questions were a record. In early 2027, zero rejected states were a success. Since then, an alarm also sounds if `Answered` rises by more than three points in a week, or if `NeedsPerson` falls to zero. The first question is then what we have stopped seeing.
+**A rise can be a fault.** In February, 64% answered questions were a record. In early 2027, zero rejected states were a success. Since then, an alarm also sounds if `Answered` rises by more than three points in a week, or if a reason in `NeedsPerson` falls to zero, above all `unknown_state`. The daily `BANANA` counts neither here nor for the alarm after the third occurrence. The first question is then what we have stopped seeing.
 
 # Versioning and Deprecation {#sec-versioning}
 

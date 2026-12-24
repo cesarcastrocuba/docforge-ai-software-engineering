@@ -126,8 +126,8 @@ runtime is open until a third agent is planned.
   through the chain, and it arrives as unknown *(handbook 7.6)*.
 
 **What the three have in common.** Each time, the code was tidy and the tests were green. In
-October and February, a figure had even improved. Each time, somebody at the edge noticed it: an employee in the warehouse, one in
-customer service, a customer who was asked twice.
+February, a figure had even improved. Each time, somebody at the edge noticed it: an employee in
+the warehouse, one in customer service, a customer who was asked twice.
 
 ## Provenance
 

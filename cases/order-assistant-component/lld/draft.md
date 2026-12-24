@@ -126,11 +126,12 @@ Proposal, check, execution and recording are separate functions. In a test, a li
 def propose(context: Context) -> Proposal | NoProposal: ...   # model, rule or test
 def check(proposal: Proposal, state: State) -> Decision: ...  # code only
 def execute(step: Step, key: Key) -> Executed | NotExecuted | Unknown | Paused: ...
+def perform(step: Step, state: State) -> Executed | NotExecuted | Unknown | Paused | Blocked: ...
 ```
 
 **`propose` is a port of its own.** `ORDER-ANSWERS` returns texts for customers and knows no steps. The adapter for proposals lies in the same folder, the only one that may import the supplier's library. `NoProposal` has a reason: unavailable, declined, invalid or unknown. Whatever is no complete and valid proposal is none, and it has no effect.
 
-**A tool has three results: executed, not executed and unknown.** A fourth, paused, means only "not yet". A timeout says nothing about whether something happened. Whoever has only two results must choose one, and is wrong half of the time [@ord-handbook-8-4].
+**A tool has three results: executed, not executed and unknown.** A fourth, paused, means only "not yet". `perform` adds a fifth, `Blocked`, for a step that it did not send: the tool is switched off, or the comparison with the order failed. A timeout says nothing about whether something happened. Whoever has only two results must choose one, and is wrong half of the time [@ord-handbook-8-4].
 
 | Service | Key | If the answer is missing |
 | :--- | :--- | :--- |
@@ -150,7 +151,7 @@ def execute(step: Step, key: Key) -> Executed | NotExecuted | Unknown | Paused: 
 
 : Stored records [@ord-handbook-8-2] [@ord-assumptions] {#tbl-records}
 
-**Events are stored before they are read.** A second message or a photo that arrives during a step waits in the store and is taken up at the next checkpoint. If two workers want the same row, one of them loses the comparison and tries again; its event is not lost. Every minute, a job looks for processes that are neither ended nor waiting and have not moved for five minutes, and wakes them [@ord-assumptions].
+**Events are stored before they are read.** A second message or a photo that arrives during a step waits in the store and is taken up at the next checkpoint. If two workers want the same row, one of them loses the comparison and tries again; its event is not lost. `suspend` looks for unread events in the same transaction, so that a photo cannot arrive between the last checkpoint and the waiting. Every minute, a job wakes two kinds of processes: those that neither wait nor have ended and have not moved for five minutes, and those that wait with an unread event [@ord-assumptions].
 
 **The key** is made of the number of the process and the number of the step. Neither ever changes. The interface of the order system asks for its own form: case, action, order line and number of the request. The tool fills this form once, when the intention is stored, and the last part is our step number.
 
@@ -189,14 +190,14 @@ messages:
 | :--- | :--- |
 | Executed | Stores the result; the customer is told |
 | **Not received** | **Order system: repeats the call with the same key.** If the first call arrives late after all, the service recognizes the key. The warehouse could not, so there a person decides |
-| Refused | Stores "not executed" with the reason; only now may the model propose something else |
+| Refused | Stores "not executed" with the reason and continues as in @tbl-answers. **At a limit, a person has it and the model is not asked** |
 | Still processing, or nothing | Asks again and never repeats; a person has it after 24 hours |
 
 : What follows an unknown outcome [@ord-handbook-8-4] [@ord-assumptions] {#tbl-unknown}
 
 Meanwhile, the customer reads: "Your refund has been requested. We will confirm it by e-mail." The sentence comes from the state and not from the model.
 
-One evening in March, the payment service was slow for 20 minutes, and 187 refunds received no answer. That is many times the usual number: a carrier had lost a lorry, and its customers wrote within the same hour. 174 had been executed. For the other 13, the clarifier repeated the call with the same key. All 187 customers received exactly one refund and one e-mail [@ord-handbook-8-4]. On ordinary days, 0.4% of all refunds have an unknown outcome [@ord-handbook-8-6].
+One evening in March, the payment service was slow for 20 minutes, and 187 refunds received no answer. That is many times the usual number: a carrier had lost a lorry, and its customers wrote within the same hour. 174 had been executed. For the other 13, the clarifier repeated the call with the same key. The order system has a pause for such evenings, and it was not yet switched on for refunds; it has been since 5 April [@ord-assumptions]. All 187 customers received exactly one refund and one e-mail [@ord-handbook-8-4]. On ordinary days, 0.4% of all refunds have an unknown outcome [@ord-handbook-8-6].
 
 # State Dynamics {#sec-state_dynamics}
 
@@ -231,10 +232,10 @@ Our order system permitted one open return for each item. It also limited the nu
 
 1. Each state carries the number of its format. The reader translates from one number to the next, 1 to 2 and 2 to 3, and never leaves out a step.
 2. **Reading has no defaults.** A missing field is an error, and the process becomes "unreadable".
-3. A number above the highest released one has the same effect. That number stands in the database, and each release sets it. **During a release, old and new programs run side by side,** so a change has two steps. First, a release that can read both forms. It writes a row back in the form in which it found it, and new rows in the old form. When it runs everywhere, a second one writes the new form. If the second one has to be withdrawn, the first one can go on with every row. If a program meets a number that it does not know and that has been released, it leaves the row alone, and a newer program takes it. No program ever writes a lower number than it has read. States from before May have no number: the reader takes a state with the field `confirmed_at` as 1 and one with `customer_ok` as 2.
+3. A number above the highest released one has the same effect. That number stands in the database, and each release sets it. **During a release, old and new programs run side by side,** so a change has two steps. First, a release that can read both forms. It writes a row back in the form in which it found it, and new rows in the old form. When it runs everywhere, a second one writes the new form. If the second one has to be withdrawn, the first one can go on with every row. If a program meets a number that it does not know and that has been released, it leaves the row alone, and a newer program takes it. No program ever writes a lower number than it has read. States from before version 1.1 have no number: the reader takes a state with the field `confirmed_at` as 1 and one with `customer_ok` as 2. A row written from 18 May until the repair may hold a `False` that nobody said. For these rows, `customer_ok` was calculated again from the stored steps, once, before version 1.1 went live.
 4. The key uses numbers only. Processes from before the change keep their old keys, which are stored with the intention and not computed again.
 
-**The model changes too.** A process keeps the bundle with which it began. When a model ends, waiting processes receive the new bundle at their next step. They lose nothing by it, because the context is built from the stored steps and not from the conversation.
+**The model changes too.** A process keeps the bundle with which it began. When a model ends, waiting processes receive the new bundle at their next step. This is the second-best way. It works because the context is built from the stored steps and not from the conversation, and the new bundle is tested with stored processes first.
 
 If more than five processes become unreadable within ten minutes, waking up pauses for all of them, and the person on duty is called. A customer who hears from us a little later has lost less than one who receives a wrong question.
 
@@ -256,6 +257,8 @@ while state.open and budget.left(state):
     if decision.allowed:
         result = perform(decision.step, state)
         state = store.append(state, result)    # after the effect
+        if isinstance(result, Blocked):            # nothing was sent; the intention is closed
+            return hand_to_person(state, result.reason)
         if isinstance(result, (Unknown, Paused)):
             return hand_to_clarifier(state)    # it wakes the process
         if state.waits:                        # the step asked for a photo or an approval
@@ -263,7 +266,7 @@ while state.open and budget.left(state):
 return finish(state)
 ```
 
-**`policy.check` decides whether a refund may be executed, and `perform` is the only function that executes it.** Three paths lead to `perform`: the loop, an approval by a person, and the clarifier when it repeats a call. Each path stores its intention first. For each of them, `perform` reads the switch of the tool, loads the order again, compares amount and item with what was permitted or approved, and only then calls the service. If the tool is switched off, the clarifier may still ask and no longer repeat.
+**`policy.check` decides whether a refund may be executed, and `perform` is the only function that executes it.** Three paths lead to `perform`: the loop, an approval by a person, and the clarifier when it repeats a call. Each path stores its intention first. For each of them, `perform` reads the switch of the tool, loads the order again, compares amount and item with what was permitted or approved, and only then calls the service. If the switch is off or the comparison fails, nothing is sent: the result `Blocked` closes the intention as not executed, and a person has the process. For an intention whose first call was sent, the clarifier may still ask and no longer repeat.
 
 The policy permits a step if four things hold: the customer may do it, this agent may do it, it is planned in this state, and nothing foreign in it is unchecked. If amount, item or reason of a step carry the mark, code compares them with the order. **One exception is permitted by the mandate:** damage that only a photo shows. It cannot be compared, and it suffices for a refund of up to 20 euros, once for an order line. Above that, a person decides. For a refund, it also compares the item with the confirmed one. The table of the policy has one line for each state. The auditors read it in a quarter of an hour, and one of them found an error in it [@ord-handbook-8-1].
 
@@ -273,7 +276,7 @@ The policy permits a step if four things hold: the customer may do it, this agen
 
 **Waking up after a crash.** If an intention has no result, the clarifier asks the service. The model is not asked, because it does not know. Steps that only read store no intention and are simply done again [@ord-handbook-8-2].
 
-**Standstill.** The same tool with the same arguments, two steps in alternation, three rejected proposals in a row, or five steps without a new fact: first the model receives a hint, then the process ends [@ord-handbook-8-5].
+**Standstill.** The same tool with the same arguments, two steps in alternation, three rejected proposals in a row, or five steps without a new fact: first the model receives a hint, then a person has the process [@ord-handbook-8-5].
 
 # Resources {#sec-resources}
 
@@ -292,12 +295,12 @@ The first limits were 50 steps and two euros, set by feeling. In the first month
 
 | What goes wrong | Reaction | The customer reads |
 | :--- | :--- | :--- |
-| No proposal: model unavailable | Three attempts, then the process waits; after two hours, a person | "This takes longer than usual. We will write to you today" |
+| No proposal: model unavailable | Three attempts, then the process waits; after two hours, a person | "This takes longer than usual. We will write to you by e-mail" |
 | No proposal: declined, invalid or unknown | One more attempt, then a person | "A colleague takes over" |
 | Proposal forbidden | Rejected with a reason and recorded | Nothing |
 | Effect refused by the service | See @tbl-answers | What was not possible |
 | Outcome unknown, or service paused | Clarifier | "Requested; we will confirm it" |
-| Tool switched off | The process goes to a person before the step | "A colleague takes over" |
+| Tool switched off, or comparison failed | `Blocked`: nothing is sent, the intention is closed, a person has it | "A colleague takes over" |
 | Limit reached halfway | A person completes it | What is done, and who takes over |
 | State unreadable | Stop, alarm, a person within an hour | "A colleague looks at your return. You do not have to do anything" |
 
