@@ -34,7 +34,7 @@ document_control:
     - version: "2.0.0"
       date: "2027-07-23"
       author: "Checkout architect"
-      changes: "After the wrong partial refunds of June: the sentence on payment code follows the type Money and no longer a folder; three other checks replaced for the same reason; each check, old and new, names what would make it blind"
+      changes: "After the wrong partial refunds of June: the sentence on payment code follows the type Money and no longer a folder; two other sentences and the filter for customer data have new checks for the same reason; each check, old and new, names what would make it blind"
 ---
 
 # Purpose and Scope {#sec-purpose}
@@ -92,7 +92,7 @@ The agent worked for the storefront team, a neighbour that wanted a second curre
 
 | Intention | Check until June | Blind if | Check from now on | Blind if |
 | :--- | :--- | :--- | :--- | :--- |
-| Money is calculated by people who understand money | Folder `payment/` | Code moves | Use of the type `Money` in a calculation, in any folder | Amounts are plain numbers |
+| Money is calculated by people who understand money | Folder `payment/` | Code moves | Use of the type `Money` in a calculation, in any folder | Amounts are plain numbers; money is moved without a calculation |
 | Business rules are tested by people | Marked test folders | A test is written elsewhere | Mark on the test itself; author is a person | A person commits what an agent wrote |
 | Agents do not merge | Protected branches, by name | A branch has another name | Every identity of an agent has no right to merge, on any branch | An agent uses the identity of a person |
 | Customer data stay here | Filter in the approved tool | Another way to the model | Filter in the common access to models | A tool with an account of its own |
@@ -105,7 +105,7 @@ The last line has its own story. Before the identities existed, an engineer's sc
 
 **The question about commits at night** needed the agreement of the works council, which came on 14 July. It goes to the author alone: "Was this you, or a program?" No manager sees it, the answer is deleted after 30 days unless a program was found, and it may not be used to judge anybody [@sta-assumptions].
 
-**Agents had no right to merge before July either.** The rule dates from October 2026, when the script was found. What is new is that the right is missing in the identity and no longer in a list of branches.
+**Agents had no right to merge before July either.** The identity of the background agent has lacked the right since its first day. In October 2026, when the script was found, the rule was extended to every agent, through protected branches. Now every identity of an agent lacks it.
 
 **The new checks have limits too.** The type `Money` finds only what uses it. Amounts that are calculated as plain numbers remain invisible. A search on 12 July found 23 such places in six repositories. They are being converted, and until then they stand on a list that the check reads [@sta-assumptions].
 
@@ -115,7 +115,7 @@ The last line has its own story. Before the identities existed, an engineer's sc
 
 <!-- standards-transitions -->
 
-The four deprecated checks run beside the new ones until 30 September. Three of them go on rejecting. The check on `payment/` only reports, since the new sentence permits what the old one forbade: an agent may propose a change there, if a person from the payment team approves. Protected branches stay after September as a second layer, because a missing right does not help if an agent uses the identity of a person. **Two checks at once cost some patience.** It costs less than discovering in August that the new one misses something.
+The four deprecated checks run beside the new ones until 30 September. Three of them go on rejecting. The check on `payment/` still blocks, and a person from the payment team can now release the change. An agent may therefore propose one. This check stays necessary until the new one also recognizes calls that move money without calculating, such as a second capture. Protected branches stay after September as a second layer, because a missing right does not help if an agent uses the identity of a person. **Two checks at once cost some patience.** It costs less than discovering in August that the new one misses something.
 
 # Exemptions {#sec-exemptions}
 

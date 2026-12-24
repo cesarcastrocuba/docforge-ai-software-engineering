@@ -28,7 +28,7 @@ assumptions:
     why: "The handbook gives the eight sentences, their support and the rewritten last one, and says that two other sentences had also been tied to places."
     status: proposed
   - id: deck
-    value: "Dates of report, slide and question; order of the arguments; proposal for the seven positions; five frameworks described; trial of smaller changes in two teams; two weeks for a handover"
+    value: "Dates of report, slide and question; order of the arguments; proposal for the seven positions; five frameworks described; trial of smaller changes in two teams; two weeks for a handover; raw data seen by two people and deleted on 30 April 2027; rule for the repetition"
     used_in: [deck]
     why: "The handbook gives the experiment, the 40%, the seven positions and the rules for reports."
     status: proposed

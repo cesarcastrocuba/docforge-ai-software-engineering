@@ -81,7 +81,7 @@ The weights were written down on 2 November, before the first run. **The public 
 
 # The Comparison {#sec-comparison}
 
-**Tasks:** 48 completed changes of the past six months, from all five teams [@sta-handbook-2-5]. Errors, small features, refactorings and tests. We left out changes that name agent A as a writer, because its own work would favour it. Nobody had to record that before 6 November, so a small advantage for A may remain. Each agent started from the state before the original change.
+**Tasks:** 48 completed changes of the past six months, from all five teams [@sta-handbook-2-5]. Errors, small features, refactorings and tests. We left out changes that name agent A as a writer, because its own work would favour it. Nobody had to record that before 6 November, so a small advantage for A may remain. Changes by the background agent and by the night script were recognized by their identity or their time, and left out. Each agent started from the state before the original change.
 
 **Runs:** three attempts for each task and agent, 144 runs. An attempt may take an hour.
 
@@ -112,7 +112,7 @@ The weights were written down on 2 November, before the first run. **The public 
 
 **Did we only teach the test?** 16 of the 48 tasks had been set aside. The two authors did not know them. In these 48 runs, agent A rose from 27 to 32, or by 10 points. That is about as much as in the others [@sta-assumptions]. Sixteen tasks alone prove nothing; they only give no sign that we taught the test.
 
-**What 48 tasks cannot decide.** The three attempts at one task resemble each other, so we have 48 observations and not 144. The gap of six points between A and B in the second round lies between about −7 and +18 [@sta-assumptions]. A and C cannot be separated at all. The gain from the two pages can: 11 points, with a range from 3 to 19, because each task is compared with itself.
+**What 48 tasks cannot decide.** The three attempts at one task resemble each other, so we have 48 observations and not 144. The gap of six points between A and B in the second round lies between about −7 and +18 [@sta-assumptions]. A and C cannot be separated at all. The gain from the two pages can: 11 points, with a range from 3 to 19, because each task is compared with itself. For B and C it lies from 4 to 20 and from 1 to 16. The control is in the other 102 runs, where the pages could not help: they rose by only two to three runs.
 
 # Scoring Matrix {#sec-scoring_matrix}
 
@@ -137,9 +137,9 @@ The weights were written down on 2 November, before the first run. **The public 
 | Cost per solved task at 40% | **4.32** | 3.09 | 3.69 |
 | Control without weight | **4.27** | 3.07 | 3.53 |
 | Effort to introduce without weight | **4.31** | 3.69 | 3.69 |
-| As agreed, agent C in our container and through our access | **4.45** | 3.55 | 4.30 |
-| Effort without weight, and agent C in our container | 4.31 | 3.69 | 4.31 |
-| Like the last line, and agent C through our access to models | 4.31 | 3.69 | **4.62** |
+| As agreed, with control 5 and effort 3 for C | **4.45** | 3.55 | 4.30 |
+| Effort without weight, C in our container (control 4) | 4.31 | 3.69 | 4.31 |
+| The same, and through our access to models (control 5) | 4.31 | 3.69 | **4.62** |
 
 : Totals under other weightings [@sta-assumptions] {#tbl-sensitivity}
 
@@ -163,9 +163,9 @@ From 11 January to 5 March, 24 volunteers worked on 212 tasks with agent A or wi
 
 : The experiment [@sta-handbook-3-6] {#tbl-experiment}
 
-A gain in total time is **probable and not proved**, since the range includes zero. We had written down before the start that a gain of 10% would open agents for all suitable tasks. The estimate passes this mark and the range does not. The decision is therefore limited: agents for tasks with a clear goal, and work on smaller changes and automatic checks [@sta-handbook-3-6].
+A gain in total time is **probable and not proved**, since the range includes zero. We had written down before the start that a gain of 10% would open agents for all suitable tasks. The estimate passes this mark and the range does not. We had not written down which of the two counts, and we chose the stricter reading afterwards. For the repetition, the rule is fixed: the whole range must lie below zero, and the estimate must pass 10%. For now, the decision is limited: agents for tasks with a clear goal, and work on smaller changes and automatic checks [@sta-handbook-3-6].
 
-**Two notes on reading it.** People with an agent also made smaller changes, because the instructions had recommended it. The 14% is the effect of both together. And in 19 cases, people asked for the agent although the coin had said no [@sta-handbook-3-6]. They kept to the coin, and the report counts them, because reluctance is information too.
+**Two notes on reading it.** People with an agent also made smaller changes, because the instructions had recommended it. The 14% is the effect of both together. And in 19 cases, people asked for the agent although the coin had said no [@sta-handbook-3-6]. The report counts them, because reluctance is information too.
 
 **For this evaluation, it means that we compared the wrong part of the way.** All three agents write, and we did not measure whether one of them makes reviews shorter. The next comparison will also record the size of a change and the time for its review. An agent that solves five points more would hardly change the 14%. Smaller changes might.
 
@@ -179,10 +179,10 @@ A gain in total time is **probable and not proved**, since the range includes ze
 type: stats
 id: fig-levers
 title: "What we know about the share of solved tasks"
-alt: "Three figures. Best against worst agent: 8 points before the two pages and 6 points after them, not established. Two pages about our own framework: 8 to 12 points for every agent, established. Faster and reliable tests in fulfilment: from 31 to 57 percent at the first attempt."
+alt: "Three figures. Best against worst agent: 8 points before the two pages and 6 points after them, not established. Two pages about our own framework: 8 to 12 points for every agent, with ranges above zero. Faster and reliable tests in fulfilment: from 31 to 57 percent at the first attempt."
 items:
   - {value: "6 to 8 points", label: "Best against worst agent; not established"}
-  - {value: "8 to 12 points", label: "Two pages on our framework; established"}
+  - {value: "8 to 12 points", label: "Two pages on our framework; ranges above zero"}
   - {value: "26 points", label: "Tests in one team; before and after"}
 ```
 

@@ -76,7 +76,7 @@ items:
   - {label: "4 June", text: "The works council asks for the source"}
 ```
 
-Source: [@sta-assumptions]
+Source: [@sta-handbook-3-6]
 
 Note:
 Nobody lied. The report was correct in every line. The slide turned "merged pull requests" into "output", and that one word is the whole error. But I had made it easy. I published a number that can be misunderstood, without a sentence beside it. A number that can be misunderstood will be, if it is welcome. It took until the works council asked.
@@ -105,7 +105,7 @@ Kicker: What must not be concluded
 Source: [@sta-handbook-3-6]
 
 Note:
-The heading is the sentence that should have been on page one of my report. If anything, the result points the other way. Reviews take 31% longer, and they need the people who know the system. Two colleagues whose positions were on the list have accepted offers elsewhere. One of them was the only person who knew the interface to the tax office.
+The heading is the sentence that should have been on page one of my report. The result does not answer this question in either direction. Reviews took longer, and they need people who know the system. Two colleagues whose positions were on the list have accepted offers elsewhere. One of them was the only person who knew the interface to the tax office.
 
 ---
 
@@ -115,15 +115,15 @@ Kicker: What would bring the gain
 
 | Measure | Evidence of our own | State |
 | :--- | :--- | :--- |
-| Smaller changes | Not tested alone; repetition in August | Trial in two teams |
-| Fast, reliable tests | 31% before, 57% after, in one team | Six repositories |
+| Smaller changes | Not tested alone | Trial in two teams |
+| Fast, reliable tests | 31% before, 57% after, in one team | Work in six repositories |
 | Descriptions of our own frameworks | 8 to 12 points more tasks solved | Five frameworks done |
 | Another, better agent | No clear difference between three | Not now |
 
 Source: [@sta-assumptions]
 
 Note:
-The figures in the second and third line come from the evaluation of three agents and from the teams' records. They count solved tasks and not delivered changes, so please do not add them to the 14%. We repeat the experiment in August, with smaller changes. I do not know what will come out, and I will not promise a number.
+The figures in the second and third line come from the evaluation of three agents and from the teams' records. They count solved tasks and not delivered changes, so please do not add them to the 14%. They stand in Sections 2.4 and 2.5 of the handbook. We repeat the experiment in August, with smaller changes in both groups. It will show what the agent does under these conditions, and not what smaller changes do alone. I do not know what will come out, and I will not promise a number.
 
 ---
 
@@ -172,7 +172,7 @@ Kicker: What we have changed
 Source: [@sta-handbook-3-6]
 
 Note:
-I follow these rules since June, and they enter our standards on 23 July. The third card is a request to you. I will answer within a day, and usually within an hour. No person can be identified in any of our data, as we promised to the works council before we began.
+I have followed these rules since June, and they enter our standards on 23 July. The third card is a request to you. I will answer within a day, and usually within an hour. No person can be identified in the evaluation or in the report, as we promised to the works council. Two people could see the raw data, and it was deleted on 30 April.
 
 ---
 
