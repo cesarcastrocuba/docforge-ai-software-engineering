@@ -1,0 +1,150 @@
+---
+title: "Production Readiness Review: Order Assistant Before the Peak"
+subtitle: "The panel asks each protection how often it acts"
+doc_type: "readiness"
+service: "Order assistant for customers and contact centre"
+review_date: "2027-11-18"
+launch_date: "2027-11-26"
+decision: "go-with-conditions"
+reviewers:
+  - "Lead of the ordering team"
+  - "Lead of the platform team"
+  - "Checkout architect"
+  - "Head of the contact centre"
+  - "Finance partner"
+  - "On-call engineer of the evening of 28 October"
+language: "en"
+date: "2027-11-18"
+diagram_style: classic
+data:
+  checklist: "data/checklist.csv"
+document_control:
+  version: "1.0.0"
+  status: "Reviewed"
+  owner: "Lead of the ordering team"
+  reviewers:
+    - "Checkout architect"
+  approvers:
+    - "Head of engineering"
+  history:
+    - version: "1.0.0"
+      date: "2027-11-18"
+      author: "Lead of the ordering team"
+      changes: "Review one day before changes are frozen"
+---
+
+# Summary and Decision {#sec-summary_and_decision}
+
+**Go, with conditions, for the peak from Friday, 26 November, to 6 January.** Changes are frozen from tomorrow evening.
+
+Three weeks ago, this panel would have said "go" without conditions. Every layer had retries, a circuit breaker and a second model. Then the supplier became slow for an evening, and 2,400 customers looked at three dots for 35 minutes [@gate-handbook-9-6].
+
+Since then, two of three layers have lost their retries. One question causes at most two calls, and a test counts them. In the exercise of Tuesday, with a slow supplier for 5% of the questions, 99.6% received something useful within eight seconds [@gate-assumptions].
+
+**One item is not met.** The second model could carry 40% of the peak and not all of it. The panel accepts this for a reason: the way out is no longer the second model alone. Behind it stand answers from facts, and since November they are reached.
+
+<!-- standards -->
+
+# Scope and Service Description {#sec-scope_and_service}
+
+| | |
+| :--- | :--- |
+| **What it does** | Answers questions about orders and prepares returns, for customers and for employees of the contact centre |
+| **Usual load** | About 20,000 questions a day from both groups [@gate-assumptions] |
+| **Expected peak** | Three times that [@gate-handbook-9-6], about 60,000 on the strongest day |
+| **Goals** | 4 seconds for 95%, 99.5% useful outcomes, 5 cents for a solved concern [@gate-handbook-9-6] |
+| **Depends on** | Main supplier, second supplier, common access to models, Order service |
+| **Not part of this review** | The agent that decides on difficult returns; the behaviour of the shop itself |
+
+: The service {#tbl-service}
+
+```diagram
+type: dataflow
+id: fig-ways
+title: "Three ways to an answer, one deadline"
+alt: "The page sends a question with a deadline of eight seconds to the adapter. The guard in the adapter calls the main model once and repeats at most once. If the circuit breaker is open, the guard uses the second model as far as its quota lasts. Otherwise it takes facts from the Order service with a fixed sentence. Each way ends in an answer on the page."
+elements:
+  - {id: page, kind: external, label: "Page or contact centre", at: [0, 1]}
+  - {id: guard, kind: process, label: "Guard in the adapter", at: [1, 1]}
+  - {id: main, kind: external, label: "Main model", at: [2, 0]}
+  - {id: second, kind: external, label: "Second model", at: [2, 1]}
+  - {id: facts, kind: store, label: "Facts from the order", at: [2, 2]}
+relations:
+  - {from: page, to: guard, label: "Question, 8 s"}
+  - {from: guard, to: main, label: "1 call, 1 repetition"}
+  - {from: guard, to: second, label: "Breaker open"}
+  - {from: guard, to: facts, label: "Little time left"}
+```
+
+# Review Method {#sec-review_method}
+
+The panel met on 16 and 18 November. On Tuesday it watched the exercise, and on Thursday it read the checklist. The platform lead had asked for one change in the method: "Each of us had done it right" [@gate-handbook-9-6]. A list on which each team ticks its own layer would have been green in October.
+
+**We therefore follow one question through all layers,** and ask four things at each stop.
+
+| Layer | How many attempts? | How long at most? | Who pays for the quota? | What does it do when it is slow? |
+| :--- | ---: | :--- | :--- | :--- |
+| Page | 1 | 8 s | | Shows the answer from facts |
+| Runtime | 1 | What is left | | Passes on |
+| Adapter | 2 | What is left, 3 s for each | Assistant, own share | Opens the breaker |
+| Gateway | 1 | What is left | Separate shares | Passes on |
+| Library | 1 | What is left | | Ends the call |
+| **Together** | **2** | **8 s** | | |
+
+: One question on its way; the last line is a product and no sum [@gate-assumptions] {#tbl-path}
+
+In October, the second column had contained 3, 3 and 3. Nobody had seen them in one table.
+
+# Results by Pillar {#sec-results_by_pillar}
+
+<!-- readiness-summary -->
+
+**Reliability.** The exercise used the case of October and not the case of the textbook: a supplier that is slow and does not fail. The breaker opened after 20 seconds. For these seconds, 41 customers waited the full eight [@gate-assumptions].
+
+**Performance.** The load test repeats waiting times that were recorded in October, the bad evening included. An earlier test had used a stand-in that always answered after one second. It had confirmed our design each time.
+
+**Operational excellence.** The monthly exercises found something in five of nine [@gate-handbook-9-3]. Once, the second model answered in English, whatever the language of the customer. Once, the form led to a page that marketing had moved. A way out that nobody uses falls into disrepair, and OE-03 is open because we have still only repaired the last case and not the kind of case.
+
+# Open Items and Conditions {#sec-open_items}
+
+<!-- readiness-open-items -->
+
+1. **RE-04, the second model.** If the larger quota is not confirmed by Wednesday, 24 November, the guard sends at most 40% of the peak there. All other questions receive an answer from facts at once. Nobody waits for a model that has no room.
+2. **RE-05, the wave afterwards.** On Tuesday, 23 November, at six in the morning, the main model is blocked completely for ten minutes. We watch what arrives when it returns. The freeze permits this, since it changes no code.
+3. **OE-03, pages behind the way out.** A daily test opens the form and the order page in all languages, from 22 November.
+4. **OE-04, the evaluation.** During the freeze, nobody changes a prompt, so no condition for the peak follows. Two of the last five incidents would have been found by an evaluation that nobody had started [@gate-handbook-10-6]. The gate for pull requests is therefore the first work after the peak, and its design begins on 6 December.
+
+**The go/no-go rule.** An open item with high risk and the status "not met" blocks the launch, unless the panel names another protection that has been shown to work in its place. RE-04 is such a case: the answers from facts were shown in the exercise.
+
+**An objection on the record.** The platform lead wanted to reserve more capacity at the main supplier, for 28,000 euros. The panel declined [@gate-assumptions]. More capacity would not have helped on 28 October, because 27 calls for each question use up any quota. The reserve of 3.4 times the usual load is enough, as long as the count holds.
+
+# During the Peak {#sec-peak}
+
+| Signal | Level | What happens | Who decides |
+| :--- | :--- | :--- | :--- |
+| Calls for each question | Above 1.1 in five minutes | Alarm; repetition switched off | Automatic; on-call engineer is informed |
+| Useful outcomes | Below 99% in 15 minutes | Answers from facts for all simple questions | On-call engineer |
+| Cost | 150 euros in an hour | Alarm; look at the calls for each question | On-call engineer |
+| Way out in use | More than an hour | Note on the page; contact centre receives more staff | Head of the contact centre |
+| Address check | Any order that waits | The assistant gives up its share | On-call engineer |
+
+: Signals during the peak [@gate-assumptions] {#tbl-signals}
+
+**The way back.** Until 6 January, the code is frozen, and every part of the protection has a switch: repetition, second model, answers from facts, share of each quota. If the assistant as a whole does harm, the person on duty turns it off, and the page shows the state of the order and the form. This rollback was used in the exercise and took eight seconds [@gate-assumptions].
+
+**The first signal is new.** On a good day it stands at 1.01. On 28 October, it would have risen above 5 within two minutes, long before the first customer complained [@gate-assumptions].
+
+# Sign-off {#sec-sign_off}
+
+| Role | Decision |
+| :--- | :--- |
+| Lead of the ordering team | Go; owns the test that counts calls |
+| Lead of the platform team | Go; objection recorded above; owns RE-04 and RE-05 |
+| Checkout architect | Go; owns the page with all layers |
+| Head of the contact centre | Go; 14 more employees on the evenings of the first week |
+| Finance partner | Go |
+| On-call engineer of 28 October | Go; asked for the first signal in @tbl-signals |
+
+: Decisions on 18 November 2027 {#tbl-signoff}
+
+*Added on 14 January 2028.* On the strongest day, the assistant received 61,000 questions, with 99.6% useful outcomes. That includes an hour in which the supplier was disturbed. 95% of the questions were answered within 3.6 seconds, and a solved concern cost 4.1 cents [@gate-handbook-9-6]. The larger quota had been confirmed on 23 November. The exercise of that morning found a wave of delayed repetitions from the page of the contact centre, and it was removed the same day as an exception to the freeze [@gate-assumptions].

@@ -1,0 +1,9 @@
+id,action,type,priority,owner,due,status,ticket
+EG-01,"Run each case three times from the beginning and count every run; verified with a planted decline that the gate stops",prevent,p0,Owner of the gate,2028-06-07,done,ORD-841
+EG-02,"Permit one rerun whose results are added and replace nothing; the button is called ""Measure more""; verified when a fourth attempt is refused",prevent,p0,Owner of the gate,2028-06-07,done,ORD-842
+EG-03,"Treat a critical case that fails once in six runs as a failure; critical is only a case that main has passed in 100 runs in a row; verified for all 44",prevent,p0,Owner of the gate,2028-06-07,done,ORD-843
+EG-04,"Give each flaky case an owner and 14 days; afterwards it is repaired or removed by a decision of a specialist; verified by the share of red without a cause",process,p1,Ordering team,2028-07-14,open,ORD-844
+EG-05,"Turn a red critical case at night into a call to the author of the change and the person on duty, and not into a line in a channel; verified by a planted case",detect,p0,Platform team,2028-06-07,done,ORD-845
+EG-06,"Keep the longer period for all 1150 club members and write to them; verified by a sample of 40 returns",mitigate,p0,Head of the contact centre,2028-06-02,done,ORD-846
+EG-07,"Calculate the return period in code and give it to the model as a fact; verified when no prompt contains a number of days",prevent,p1,Ordering team,2028-07-07,open,ORD-847
+EG-08,"Show the number of attempts in each pull request and count them for the gate and never for a person; agreed with the works council",detect,p1,Platform team,2028-06-30,open,ORD-848

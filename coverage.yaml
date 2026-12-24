@@ -17,7 +17,6 @@ pending:
     - context-map
     - coverage-matrix
     - cycle
-    - dataflow
     - er-diagram
     - incident-timeline
     - layered-view

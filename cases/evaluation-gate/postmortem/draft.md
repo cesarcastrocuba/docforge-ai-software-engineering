@@ -1,0 +1,189 @@
+---
+title: "Incident Postmortem: Green at the Fourth Attempt"
+subtitle: "How a gate that found the fault was asked until it said something else"
+doc_type: "postmortem"
+incident_id: "AII-2028-09"
+service: "Order assistant"
+severity: "sev2"
+status: "final"
+authors:
+  - "Lead of the ordering team"
+  - "Engineer who made the change"
+  - "Owner of the evaluation gate"
+date: "2028-06-09"
+started: "2028-05-22T18:05:00+02:00"
+detected: "2028-05-30T09:15:00+02:00"
+mitigated: "2028-05-30T10:05:00+02:00"
+resolved: "2028-06-07T16:00:00+02:00"
+language: "en"
+diagram_style: classic
+data:
+  timeline: "data/timeline.csv"
+  actions: "data/actions.csv"
+document_control:
+  version: "1.1.0"
+  status: "Final"
+  owner: "Lead of the ordering team"
+  reviewers:
+    - "Platform team"
+    - "Contact centre"
+    - "Works council"
+    - "Checkout architect"
+  approvers:
+    - "Head of engineering"
+  history:
+    - version: "1.0.0"
+      date: "2028-06-09"
+      author: "Lead of the ordering team"
+      changes: "Final version after the review of 1 June"
+    - version: "1.1.0"
+      date: "2028-07-21"
+      author: "Owner of the evaluation gate"
+      changes: "Result of the first six weeks with the new rule"
+---
+
+# Summary {#sec-summary}
+
+From 22 to 30 May 2028, the order assistant told 1,150 club members that they had 30 days for a return. They have 60 [@gate-handbook-10-6].
+
+**The gate had found the fault, three times.** A change shortened the section on return periods in the prompt. The gate was red with three critical cases, all about club members. The run was repeated: red with two of them, then with one, then green. The rule said that the gate must be green, and it was.
+
+The night run found the decline within hours. Its report went to a channel in which nobody had answered a red message for weeks.
+
+<!-- postmortem-metrics -->
+
+<!-- standards -->
+
+The engineer who made the change is one of the authors, at their own wish. They did what everybody did. In the month before, six red runs had been followed by nine repetitions [@gate-handbook-10-6].
+
+# Impact {#sec-impact}
+
+| Measure | Value |
+| :--- | :--- |
+| Club members with a wrong period | 1,150 in eight days |
+| Of these, threw away the packaging or kept a product they had wanted to return | About 200 |
+| Damage, mostly returns without packaging | About 14,000 euros |
+| Customers without club membership | Not affected; their period is 30 days |
+
+: Impact from 22 to 30 May 2028 [@gate-handbook-10-6]; the last line is ours [@gate-assumptions] {#tbl-impact}
+
+**How we found the 1,150.** Every answer records its bundle. A search for answers about return periods to club members under this bundle gave 3,870. The answers were compared with 60 days by code, and two people read all that did not agree [@gate-assumptions]. The model was therefore right in about 70% of these conversations and wrong in 30%.
+
+**What we did for them.** All 1,150 received a message with the right period. Whoever had already let it pass received another 30 days, and packaging was not asked for [@gate-handbook-10-6] [@gate-assumptions]. 
+
+Eight days before, another incident with wrong periods had ended. It had a different cause: a new index that an old version could not read. We mention it because customers do not see two causes. Some read a wrong period twice in one month.
+
+# Contributing Factors {#sec-contributing_factors}
+
+| Factor | What we knew before | Why it did not help |
+| :--- | :--- | :--- |
+| Red without a cause | About one run in eight | "Surely chance" was usually right |
+| A button "Run again" | Everybody used it | Nobody had written what a repetition means |
+| Night run | Red on the first night | Its channel was full of messages about flaky cases |
+| Time of day | Half past five; a colleague was waiting | No reason, only a circumstance |
+| Period in the prompt | "Rules belong in code" is our own principle | This one had been overlooked in the refactoring |
+
+: Factors and the information available [@gate-handbook-10-6] [@gate-assumptions] {#tbl-factors}
+
+The fourth line is here so that nobody uses it as an explanation. At ten in the morning, the button would have been pressed as well.
+
+# Root Causes {#sec-root_causes}
+
+**We had a rule for green and none for red.** The gate answered the question "Does it pass?" and we asked it until it did. Whoever repeats until it is green measures persistence and not quality [@gate-handbook-10-6].
+
+After the change, each of the three cases was right in about 70% of the attempts. All three together pass in about one run of three.
+
+| | All three cases green by chance |
+| :--- | ---: |
+| One run, each case once | 34% |
+| Up to four runs until one is green | **81%** |
+| One run, each case three times, all must pass | 4% |
+| With one rerun, results added, all must pass | 0.2% |
+
+: How often a change passes that is right in only 70% of the attempts; calculated for independent runs [@gate-assumptions] {#tbl-chance}
+
+**The gate was not too strict and not too lenient. It was asked too often.** With four attempts, four of five such changes would have passed.
+
+**Why was red no longer a message?** Because it was right too rarely. In one month, about one run in eight was red without a cause. An engineer learned from this what everybody would learn. A gate that is wrong often trains people to pass it.
+
+## Why was the rule in the prompt? {#sec-why-prompt}
+
+Return periods had stood in the prompt as an explanation. The code calculated the period for the page of the return and did not give it to the assistant. The model read the section and drew the conclusion itself. Before the change, it did so almost always correctly, and "almost" was invisible. The shorter text left the club to a subordinate clause.
+
+# Trigger {#sec-trigger}
+
+A useful change: the section on return periods had 21 lines, and nine were enough. The gate had made such changes easier. Prompts were changed more often than before, because people dared to [@gate-handbook-10-6]. We want to keep that.
+
+# Resolution {#sec-resolution}
+
+| Option on 30 May | For | Against | Decision |
+| :--- | :--- | :--- | :--- |
+| Go back to the previous bundle | Practised, ten minutes | Four other changes since 22 May go back as well | Chosen |
+| Repair the sentence | Only this change is touched | Must pass a gate that we no longer trust | Rejected |
+| Switch off answers on periods | Safe | Every such question goes to a person | Kept ready for the case that going back failed |
+
+: Options at 09:55 [@gate-assumptions] {#tbl-options}
+
+The four other changes returned on 8 June, each through the new gate. One of them was stopped.
+
+# Detection {#sec-detection}
+
+| Who knew | When | What became of it |
+| :--- | :--- | :--- |
+| The gate | 22 May, 16:35 | Asked again |
+| The night run | 23 May, 03:40 | Not read |
+| An employee of the contact centre | 24 May | Corrected the customer, and recorded a misunderstanding |
+| A club member with a screenshot | 30 May, 09:15 | Heard |
+
+: Four chances [@gate-handbook-10-6] [@gate-assumptions] {#tbl-chances}
+
+**We were informed three times before we knew.** From the screenshot to the cause it took 40 minutes, because each answer carries the number of its bundle.
+
+# Action Items {#sec-action_items}
+
+<!-- postmortem-actions -->
+
+## The new rule of the gate {#sec-rule}
+
+It has five sentences and stands in the repository [@gate-handbook-10-6]:
+
+1. Every case runs three times in the first place.
+2. A rerun is possible once. Its results are added to the first ones and do not replace them.
+3. A case may be critical only if the main version has passed it in 100 runs in a row.
+4. A critical case that then fails once in six is a failure.
+5. Flaky cases have an owner and 14 days.
+
+**What the third sentence costs.** 100 passes in a row still allow a true rate of errors of up to about 3% [@gate-assumptions]. With 44 critical cases and three runs each, a case like this would sometimes stop a good change. That is acceptable: the person then measures more, and two failures in six are no longer chance.
+
+**An exception** needs a second person from the team that owns the rule, a reason in the pull request and an end date. There have been none so far.
+
+# Lessons Learned {#sec-lessons_learned}
+
+## What went well {#sec-went_well}
+
+- The gate had the right cases. Specialists had marked the period for club members as critical.
+- The bundle made the search and the way back quick.
+- The person who made the change told the story first, in the meeting of all five teams.
+
+## What went wrong {#sec-went_wrong}
+
+- We measured how many changes the gate had stopped, 11 in the first quarter, and never how often it was asked.
+- We built the night run so that nothing would escape us, and sent it to a place where nobody looks.
+- An employee knew it on the second day and had no form for "the assistant is wrong".
+
+## Where we got lucky {#sec-got_lucky}
+
+- 30 days in place of 60 can be corrected afterwards. A wrong statement on the safety of a product cannot.
+- The two club members wrote with a screenshot. Most people believe what they read.
+
+# Timeline {#sec-timeline}
+
+<!-- postmortem-timeline -->
+
+# Supporting Information {#sec-supporting_information}
+
+- List of the 1,150 answers with bundle and date, kept until 30 May 2029 for questions from customers.
+- The four runs of 22 May, with the result of each case.
+- Calculation of @tbl-chance.
+
+*Added on 21 July 2028.* Six weeks after the new rule, runs that are red without a cause have fallen from 12% to 2% [@gate-handbook-10-6]. Of the 37 flaky cases of the spring, 15 had a disputable answer, nine a check that was too narrow, and eight shared data with others. Only five really varied because of the model [@gate-handbook-10-5]. The button has been pressed 13 times in these weeks. In four of them, measuring more confirmed the red [@gate-assumptions].

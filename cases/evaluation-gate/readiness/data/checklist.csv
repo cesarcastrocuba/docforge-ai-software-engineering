@@ -1,0 +1,17 @@
+id,pillar,question,status,risk,evidence,owner,due
+RE-01,reliability,Does one question cause at most two calls to the supplier?,met,high,Test with a supplier that never answers is part of every build since 2027-11-08; 2 calls counted,Ordering team,
+RE-02,reliability,Does the circuit breaker open when the supplier is slow?,met,high,Exercise of 2027-11-16 with 12 seconds for 5% of the questions: open after 20 seconds,Ordering team,
+RE-03,reliability,Does an answer from facts arrive within the deadline?,met,high,Same exercise: 8 seconds at most and 99.6% useful outcomes in the group concerned,Ordering team,
+RE-04,reliability,Does the quota of the second model suffice for the full load?,not-met,high,Quota covers 40% of the expected peak; increase requested on 2027-11-10,Platform team,2027-11-24
+RE-05,reliability,Has recovery after a disturbance been observed?,partial,medium,Seen for 5% of the questions; not seen for a wave after a complete failure,Platform team,2027-11-23
+RE-06,reliability,Is the address check protected against the assistant?,met,high,Load test of 2027-11-15: own share of the quota; no order waited,Platform team,
+PE-01,performance-efficiency,Are 95% of the questions answered within 4 seconds at three times the load?,met,high,3.6 seconds in the load test of 2027-11-15 with recorded waiting times,Ordering team,
+PE-02,performance-efficiency,Does the reserved quota at the main supplier cover the peak?,met,high,Covers 3.4 times the usual load; confirmed by the supplier on 2027-11-12,Platform team,
+CO-01,cost-optimization,Does a solved concern cost at most 5 cents?,met,medium,4.1 cents in the first half of November,Finance partner,
+CO-02,cost-optimization,Does an alarm sound before a bad evening becomes expensive?,met,medium,Alarm at 150 euros in an hour; tested on 2027-11-16,Platform team,
+OE-01,operational-excellence,Does one page show every layer with its number of attempts?,met,high,Page of 2027-11-05; read aloud in the review,Checkout architect,
+OE-02,operational-excellence,Can the person on duty switch to answers from facts?,met,high,Switch used in the exercise of 2027-11-16; effective after 8 seconds,Ordering team,
+OE-03,operational-excellence,Does somebody check the pages to which the way out leads?,partial,medium,Form tested by hand; no test after changes by marketing,Ordering team,2027-11-22
+OE-04,operational-excellence,Is evaluation part of every change?,partial,medium,Started by hand before releases; the gate for pull requests is planned from December,Ordering team,2028-01-14
+SE-01,security,Do the records contain no personal text beyond 30 days?,met,medium,Deletion checked with a sample of 50 on 2027-11-09,Data protection officer,
+SU-01,sustainability,Do we avoid answers that nobody receives?,met,low,Calls are ended at the supplier when the deadline has passed,Ordering team,

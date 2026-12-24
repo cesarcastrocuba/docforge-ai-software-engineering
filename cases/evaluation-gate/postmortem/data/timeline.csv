@@ -1,0 +1,16 @@
+time,event,source
+2028-01-17T09:00:00+01:00,"The gate blocks pull requests from today: 120 cases, 44 of them critical",Release record
+2028-04-24T09:00:00+02:00,"First nightly report that nobody answers; seven flaky cases stand at its top",Channel of the nightly run
+2028-05-22T16:35:00+02:00,"A pull request shortens the section on return periods; first run red with three critical cases on club members",Pipeline
+2028-05-22T16:52:00+02:00,Second run red with two of the three cases,Pipeline
+2028-05-22T17:10:00+02:00,Third run red with one case,Pipeline
+2028-05-22T17:28:00+02:00,"Fourth run green; the change is merged at 17:31",Pipeline
+2028-05-22T18:05:00+02:00,The new prompt answers customers,Release record
+2028-05-23T03:40:00+02:00,"Nightly run red: the three cases pass in 5 of 9 attempts; the report goes to the channel",Pipeline
+2028-05-24T11:20:00+02:00,"Contact centre corrects the period for a club member; the case is recorded as a misunderstanding",Contact centre
+2028-05-30T09:15:00+02:00,"A club member sends a screenshot of the answer; a second one follows at 09:40",Contact centre
+2028-05-30T09:55:00+02:00,"On-call engineer finds the change of 22 May with the number of the bundle and goes back to the previous one",Records of the assistant
+2028-05-30T10:05:00+02:00,The previous prompt answers customers,Release record
+2028-05-31T14:00:00+02:00,"Search in the records ends: 1150 club members with a wrong period",Records of the assistant
+2028-06-02T12:00:00+02:00,All 1150 have received a message; the longer period holds,Contact centre
+2028-06-07T16:00:00+02:00,The new rule of the gate is in force,Repository
