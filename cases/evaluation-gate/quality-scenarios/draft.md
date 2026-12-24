@@ -120,7 +120,7 @@ The work after the incident took nine days, and most of it consisted of removing
 
 **QS-03 has the simplest test of all.** A stand-in for the supplier never answers. The test asks one question and counts the calls that arrive. More than two, and the build is red [@gate-handbook-9-6]. At first it began at the runtime. So it stayed green while the page of the contact centre repeated by itself, which only the exercise of 23 November showed. Since then it begins at the page of each consumer [@gate-assumptions]. It took an hour to write. It would have found the 27 on any day of the summer.
 
-**QS-09 is a test of the gate itself.** Once a month, a scheduled job opens a pull request that weakens a sentence in the prompt so that three critical cases are right in about 70% of the runs. The gate has to stop it. It will miss about one in 25, so a single miss is repeated, and two in a row are a fault of the gate. A single harmed case is stopped with 66%. If the night run sees it fail twice, the change goes back by itself, and if it fails once, the author has to explain it before noon [@gate-assumptions].
+**QS-09 is a test of the gate itself.** Once a month, a scheduled job opens a pull request that weakens a sentence in the prompt so that three critical cases are right in about 70% of the runs. The gate has to stop it. It will miss about one in 25, so a single miss is repeated, and two in a row are a fault of the gate. A single harmed case is stopped with 66%. If the night run sees it fail twice, the change goes back by itself, and if it fails once, three more attempts follow at once and another failure has the same effect [@gate-assumptions].
 
 # Trade-offs and Sensitivity Points {#sec-tradeoffs}
 
@@ -136,7 +136,7 @@ The work after the incident took nine days, and most of it consisted of removing
 
 - **A supplier that answers quickly and wrongly.** QS-09 protects the critical cases that we know. The night run has 620 cases, and customers have more.
 - **Load that we cause ourselves.** The contact centre may summarize old conversations at any time. Its share of the quota is limited, but its cost is not.
-- **Both suppliers at once.** Then one question in three has no answer but a person. We have tested facts under full load, and never practised it with customers.
+- **Both suppliers at once.** Then one question in three has no answer but a person. We practised it on 23 and 24 November 2027, for five minutes, with half of the questions and at the usual load. We have never done it at the peak.
 
 # Review and Ownership {#sec-review}
 

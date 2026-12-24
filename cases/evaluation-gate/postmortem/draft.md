@@ -69,7 +69,7 @@ The engineer who made the change is one of the authors, at their own wish. They 
 
 : Impact from 22 to 30 May 2028 [@gate-handbook-10-6]; the last two lines are ours [@gate-assumptions] {#tbl-impact}
 
-**How we found the 1,150.** The record of every answer holds the number of adapter, model and prompt. The index of the previous incident was not part of it, but the prompt was, and here that is enough. A search for answers about return periods to club members under this bundle gave 3,870. The answers were compared with 60 days by code, and two people read all that did not agree [@gate-assumptions]. The model was therefore right in about 70% of these conversations and wrong in 30%.
+**How we found the 1,150.** The record of every answer holds the number of adapter, model and prompt. The index of the previous incident was not part of it, but the prompt was, and here that is enough. A search found all answers about return periods to club members in these three countries under this bundle. Code compared them with 60 days, and two people read all that did not agree [@gate-assumptions].
 
 **What we did for them.** All 1,150 received a message with the right period. Whoever had already let it pass received another 30 days, and packaging was not asked for [@gate-handbook-10-6] [@gate-assumptions]. 
 
@@ -79,7 +79,7 @@ Eight days before, another incident with wrong periods had ended. It had a diffe
 
 | Factor | What we knew before | Why it did not help |
 | :--- | :--- | :--- |
-| Red without a cause | About one run in eight | "Surely chance" was usually right |
+| Red without a cause | About one run in eight | "Surely chance" was right half of the time |
 | A button "Run again" | Everybody used it | Nobody had written what a repetition means |
 | Night run | Red on the first night | Its channel was full of messages about flaky cases |
 | Time of day | Half past five; a colleague was waiting | No reason, only a circumstance |
@@ -105,7 +105,7 @@ After the change, each of the three cases was right in about 70% of the attempts
 
 **The first fault was one attempt for each case, and the second was that we could ask again.** With one run, one of three such changes would have passed. With four attempts, four of five such changes would have passed. **The new rule is no guarantee either.** If a change harms one case and not three, all three attempts pass with a chance of 34%. The night run asks each case three more times, which leaves 12%. Three harmed cases pass the gate in 4 of 100 changes.
 
-**Why was red no longer a message?** Because it was right too rarely. In one month, about one run in eight was red without a cause. An engineer learned from this what everybody would learn. A gate that is wrong often trains people to pass it.
+**Why was red no longer a message?** Because it was right too rarely. In one month, about one run in eight was red without a cause. That is three of the month's six red runs. In the first quarter, eight of eleven had still been justified [@gate-handbook-10-6]. An engineer learned from this what everybody would learn. A gate that is wrong often trains people to pass it.
 
 ## Why was the rule in the prompt? {#sec-why-prompt}
 
@@ -159,6 +159,8 @@ It has five sentences and stands in the repository [@gate-handbook-10-6]:
 **What a rerun can change.** For the 76 cases that are not critical, the share of right answers counts, and more attempts make it more exact. For a critical case, one failure is final. More attempts only show whether it was rare or frequent, and that helps whoever repairs the prompt.
 
 **What this costs.** 44 critical cases with three attempts each are 132 chances to fail. If each were wrong in only one of 200 attempts, almost half of all good changes would be stopped [@gate-assumptions]. The 100 passes in a row do not exclude that, since they permit an error rate of up to about 3%. So the rule is only bearable with critical cases that hardly ever vary. Whichever stops a good change is repaired, or a specialist takes the word "critical" from it.
+
+**By night, the rule is a little milder,** because a wrong return harms as well. The night run asks each case three times. If a critical case fails once, three more attempts follow at once. After a second failure, the previous bundle comes back by itself. A single failure in six is reported at 07:00 and does not take back a change that has already passed by day.
 
 **An exception** needs a second person from the team that owns the rule, a reason in the pull request and an end date. There have been none so far.
 
