@@ -8,7 +8,7 @@ assumptions:
     why: "The handbook gives months and durations, and no years."
     status: proposed
   - id: review
-    value: "70 pages and four repositories read; 34 questions, of which 23 were answered in writing, six crossed out and five discussed; five scenarios; modules in the figure; exercise with an error from 2025; findings, owners and dates; the last known price for up to ten minutes; ways around four of the rules; scope of the load test of July; margin of 30%"
+    value: "70 pages and four repositories read; 34 questions, of which 23 were answered in writing, six crossed out and five discussed; five scenarios; modules in the figure; exercise with an error from 2025; findings, owners and dates; the last known price for up to ten minutes; ways around four of the rules; scope of the load test of July; no restart since 2025; margin of 30%"
     used_in: [arch-review]
     why: "The handbook describes the method and three incidents, and no review of prices."
     status: proposed
@@ -18,12 +18,12 @@ assumptions:
     why: "The handbook gives the load, one hit rate, the loss and the reduction to a quarter."
     status: proposed
   - id: plan
-    value: "3,970 branches; nine ways past the interface; 56 of 60 statements right; masking of personal data; split of the budget; names, order, rules and dates of the slices; steps of a switch; 45,000 euros for longer support until January 2031; eleven hours a week and 40 questions; 20 hours of the retired engineer; 61 seasonal cases; drawers for unreached branches; dates and owners of the switching off; risks; target of two weeks for a new kind of price"
+    value: "3,970 branches; nine ways past the interface; restart in 47 minutes on 16 January 2029; 56 of 60 statements right; masking of personal data; split of the budget; names, order, rules and dates of the slices; steps of a switch; 45,000 euros for longer support until January 2031; eleven hours a week and 40 questions; 20 hours of the retired engineer; 61 seasonal cases; drawers for unreached branches; dates and owners of the switching off; risks; target of two weeks for a new kind of price"
     used_in: [case, migration-plan]
     why: "The handbook gives the three ways with their estimates, the numbers of rules and cases, the months and the two people."
     status: proposed
   - id: incident
-    value: "Times of 30 November; limit of two for each customer; 2,900 customers without an offer and its repetition with 214 larger orders; decision on the time until January; projection to the evening; end of the evening reading; check of the 417 explained branches and its state; reason for the higher cost; words of the head of the department; use of the 16 other branches; tasks with owners and dates; return of slice 8 on 9 January 2030; old module able to run until November 2030"
+    value: "Times of 30 November; limit of two for each customer; 2,900 customers without an offer and its repetition with 214 larger orders; decision on the time until January; projection to the evening; end of the evening reading; check of the 417 explained branches and its state; reason for the higher cost; words of the head of the department; use of the 16 other branches; tasks with owners and dates; return of slice 8 on 15 January 2030; old module able to run until 15 January 2031; end of calculating along on 6 November; 58 branches with a date or a campaign"
     used_in: [case, postmortem]
     why: "The handbook gives the branch, the orders, the loss, the time of the notice, the quotation and the new rule."
     status: proposed

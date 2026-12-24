@@ -36,7 +36,7 @@ document_control:
 
 # Executive Summary {#sec-executive_summary}
 
-**The architecture of prices is good enough for this Christmas and not for the one after next.** The old pricing module has to be replaced before the support of its runtime ends on 31 January 2030. The decision on the way should be made by 24 November.
+**The architecture of prices is good enough for this Christmas if two tests of next week pass, and it is not good enough for the one after next.** The old pricing module has to be replaced before the support of its runtime ends on 31 January 2030. The decision on the way should be made by 24 November.
 
 The review found a pattern behind the incidents of this year. Three things were in order on paper:
 
@@ -44,7 +44,7 @@ The review found a pattern behind the incidents of this year. Three things were 
 - The board of the architecture showed zero violations. The class for rounding existed ten times [@pri-handbook-17-6].
 - The old module is described as "stable". It is, because hardly anybody dares to change it [@pri-assumptions].
 
-**We therefore asked of each statement: how do we know?** Eight findings remain. Two are critical, and both concern the old module.
+**We therefore asked of each statement: how do we know?** Nine findings remain. Two are critical, and both concern the old module.
 
 # Scope and Method {#sec-scope_and_method}
 
@@ -166,11 +166,11 @@ The module consists of 84,000 lines and 310 database procedures. Two engineers k
 
 ## Statements without an origin {#sec-theme1}
 
-Finding AR-05 concerns more than a number. In July, the pipeline began to reject numbers without an origin in new records [@pri-handbook-16-6]. Eleven older ones have not been looked at. An engineer calculated with one sentence, reduced the database and saved about 2,200 euros a month. In the 50 minutes of the sale, an estimated 210,000 euros of turnover were lost [@pri-handbook-16-6]. At a margin of 30%, this is 63,000 euros, or 29 months of this saving [@pri-assumptions]. **They had done everything right.** They had relied on a signature.
+Finding AR-06 concerns more than a number. In July, the pipeline began to reject numbers without an origin in new records [@pri-handbook-16-6]. Eleven older ones have not been looked at. An engineer calculated with one sentence, reduced the database and saved about 2,200 euros a month. In the 50 minutes of the sale, an estimated 210,000 euros of turnover were lost [@pri-handbook-16-6]. At a margin of 30%, this is 63,000 euros, or 29 months of this saving [@pri-assumptions]. **They had done everything right.** They had relied on a signature.
 
 ## Counters that show zero {#sec-theme2}
 
-Finding AR-06: after 12 weeks, the rule on `pricing` still had four known exceptions, and no new violation appeared. In the same months, nine copies came into being. A counter says how often a rule was broken. It does not say whether the rule achieved its purpose. For this, one looks at the purpose: do order and invoice agree?
+Finding AR-07: after 12 weeks, the rule on `pricing` still had four known exceptions, and no new violation appeared. In the same months, nine copies came into being. A counter says how often a rule was broken. It does not say whether the rule achieved its purpose. For this, one looks at the purpose: do order and invoice agree?
 
 ## Knowledge that leaves {#sec-theme3}
 
@@ -190,10 +190,11 @@ Findings AR-01 and AR-02 belong together. The support ends in January 2030, but 
 # Recommendations {#sec-recommendations}
 
 1. **Decide by 24 November how the old module is replaced** (AR-01), and release its two experts at once (AR-02).
-2. **Before a mass change of prices, fill the cache and do not empty it** (AR-03). The test runs on 14 and 15 November with 7,000 requests a second. If it fails, prices for the days after Christmas are changed in four portions. In the same test, the cache is switched off once, to see whether the limit on requests holds (AR-04). Showing the last known price is built after the freeze, by 9 February.
+2. **Before a mass change of prices, fill the cache and do not empty it** (AR-03). The test runs on 14 and 15 November with 7,000 requests a second. If it fails, prices for the days after Christmas are changed in four portions. In the same test, the cache is switched off once, to see whether the limit on requests holds (AR-04). If it does not hold, the campaign of 24 November starts in four portions as well, and an engineer sits beside the limit. Showing the last known price is built after the freeze, by 9 February.
 3. **Leave the database at its full size** until a sale has been measured.
-4. **Mark in eleven old records** what was measured, what comes from a source and what was assumed (AR-05). "This has not been measured" is a good answer.
-5. **Compare order and invoice each night** (AR-07). It would have found the wrong rounding on 2 October.
+4. **Restart the old module once, in an exercise after the freeze** (AR-05), and restore it from its copy. Whatever replaces it will need a way back to it.
+5. **Mark in eleven old records** what was measured, what comes from a source and what was assumed (AR-06). "This has not been measured" is a good answer.
+6. **Compare order and invoice each night** (AR-08). It would have found the wrong rounding on 2 October.
 
 # Action Plan {#sec-action_plan}
 
@@ -209,4 +210,4 @@ The owners and dates stand in @sec-findings. The test for AR-03 comes first, bec
 4. What does a page show when neither cache nor database answers? *Nothing that we had decided.*
 5. If you could keep only one test, which would it be? *Order against invoice. It did not exist.*
 
-**What the agent did not find.** The agent noted that the hit rate had no source. It did not note that the old module was a risk, because the documents called it stable. This came from the operations lead, who had asked how often it had been restarted since 2025. The answer was: never, and nobody wanted to be the first [@pri-assumptions].
+**What the agent did not find.** The agent noted that the hit rate had no source. It did not note that the old module was a risk, because the documents called it stable. This came from the operations lead, who had asked how often it had been restarted since 2025. The answer was: never, and nobody wanted to be the first. It became AR-05 [@pri-assumptions].

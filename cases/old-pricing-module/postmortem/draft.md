@@ -14,7 +14,7 @@ date: "2029-12-07"
 started: "2029-11-30T00:00:00+01:00"
 detected: "2029-11-30T10:30:00+01:00"
 mitigated: "2029-11-30T10:49:00+01:00"
-resolved: "2030-01-09T09:00:00+01:00"
+resolved: "2030-01-15T11:00:00+01:00"
 language: "en"
 diagram_style: classic
 data:
@@ -54,7 +54,7 @@ What saved the day was a decision that two of us had wanted to save money on: th
 
 <!-- postmortem-metrics -->
 
-Resolving includes the freeze for Christmas: until 9 January, the old module answered for slice 8.
+Resolving includes the freeze for Christmas: until 15 January, the old module answered for slice 8.
 
 <!-- standards -->
 
@@ -84,9 +84,10 @@ Resolving includes the freeze for Christmas: until 9 January, the old module ans
 | Seasonal cases by hand | 61, for sales, clocks and taxes | The calendar of the business itself, with its campaigns |
 | The report | Complete and honest: "very likely" | 19 questions, written as one result |
 | Approval | The right people | An answer. Silence counted as one |
+| Old module calculating along | Two weeks after each switch, as planned | It ended on 6 November, and it compared prices only and no limits |
 | Evening figures of the business | Read for two weeks after each switch | The reading for slice 8 ended on 6 November, and quantity for each customer was not among the figures |
 
-: Seven steps [@pri-handbook-18-6] [@pri-assumptions] {#tbl-factors}
+: Eight steps [@pri-handbook-18-6] [@pri-assumptions] {#tbl-factors}
 
 # Root Causes {#sec-root_causes}
 
@@ -125,14 +126,14 @@ The engineer on duty switched back alone, 18 minutes after the call. The plan ha
 | Option for the time after | For | Against | Decision |
 | :--- | :--- | :--- | :--- |
 | Add the limit to the new module at once | Back on the plan | A change of prices during the freeze, in a hurry | Rejected |
-| Switch all eight slices back | Everything proved for years | Seven slices had worked for weeks | Rejected |
-| **Slice 8 stays with the old module until January** | Proved, no change during the peak | The end of the project moves by seven weeks | Chosen |
+| Switch all eight slices back | Everything proved for years | Seven more switches on the strongest day of the year, without a sign of an error. Each one stays possible within a minute | Rejected |
+| **Slice 8 stays with the old module until January** | Proved, no change during the peak | The end of the project moves by almost seven weeks | Chosen |
 
 : Options on 30 November [@pri-assumptions] {#tbl-options}
 
 # Detection {#sec-detection}
 
-A clerk in the warehouse noticed that a pallet was going to a private address [@pri-handbook-18-6]. It was half past ten, and the first such order was almost ten hours old. **All our screens were green.** They compared prices, and the prices were right.
+A clerk in the warehouse noticed that a pallet was going to a private address [@pri-handbook-18-6]. It was half past ten, and the first such order was almost ten hours old. **All our screens were green.** They watched prices, and the prices were right. The old module would have refused the first of these orders. It had stopped calculating along on 6 November.
 
 Would the figures of the evening have shown it? Hardly. The two weeks of reading after the last switch had ended on 6 November, and the quantity for each customer was not among the figures. By 20:00, at the same pace, there would have been about 9,800 such orders and a loss of 320,000 euros [@pri-assumptions].
 
@@ -154,7 +155,7 @@ Unreached branches are no longer called dead. They are called "not yet seen", an
 
 **For proof of non-use, the period is now 13 months** [@pri-handbook-18-6]. It would have shown type K, on 24 November 2028. It would not have shown the leap day. A longer period helps against the year and not against the calendar. This is why the question comes first and the period second.
 
-**And the other 417?** Agents had explained them, and the department had approved them by the same silence. When we checked such statements in spring, four of 60 were wrong. At this rate, some 28 of the 417 could be. K-08 therefore asks a named person about each of them, in groups with the same reason. The old module is not switched off before this is done.
+**And the other 417?** Agents had explained them, and the department had signed them slice by slice, in lists of 20. A signature under a list is more than silence and less than an answer. When we checked statements of agents in spring, four of 60 were wrong. At this rate, some 28 of the 417 could be. K-08 therefore asks a named person about each of them, in groups with the same reason. The old module is not switched off before this is done. First come the 58 that have to do with a date or a campaign: they are checked by 14 December, before Christmas. The head of engineering has accepted the risk of the others until March.
 
 # Lessons Learned {#sec-lessons_learned}
 
@@ -185,6 +186,6 @@ Unreached branches are no longer called dead. They are called "not yet seen", an
 - Final report on the old module, appendix D: the list of the 19 branches.
 - Telephone note of 30 November, with the consent of the retired engineer.
 
-*Added on 18 January 2030.* Slice 8 has been back in the new module since 9 January, with the limit. In the repetition of the offer, 214 orders asked for more than two, and all were limited [@pri-assumptions]. All eight slices are live. The replacement cost 1.18 million euros, of which 31,000 were for agents. The 80,000 above the plan went into slice 2, which took two more people for ten weeks. A new kind of price takes eight days instead of seven weeks [@pri-handbook-18-6]. The old module stays able to run until November 2030, one more last Friday in November included [@pri-assumptions].
+*Added on 18 January 2030.* Slice 8 has been back in the new module since Tuesday, 15 January, with the limit and after a week of calculating along. In the repetition of the offer, 214 orders asked for more than two, and all were limited [@pri-assumptions]. All eight slices are live. The replacement cost 1.18 million euros, of which 31,000 were for agents. The reserve of 90,000 and another 80,000 were needed: 110,000 for slice 2, which took two more people for ten weeks, and 60,000 for the return of slice 8 and the new checks [@pri-assumptions]. A new kind of price takes eight days instead of seven weeks [@pri-handbook-18-6]. The old module stays able to run until 15 January 2031, a full year after the last switch [@pri-assumptions].
 
-Two actions are still open. The counters will be 13 months old in February. The new check of the 417 explained branches is half done: 209 are confirmed, and three were wrong and have been taken over [@pri-assumptions].
+Two actions are still open. The counters will be 13 months old in February. The new check of the 417 explained branches is half done: 209 are confirmed, the 58 with a date or campaign among them. Three were wrong and have been taken over [@pri-assumptions].

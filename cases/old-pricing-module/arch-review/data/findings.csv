@@ -3,7 +3,8 @@ AR-01,Support for the runtime of the old module ends on 31 January 2030,critical
 AR-02,Two people know the old module and one of them leaves in the spring,critical,Maintainability,open,Pricing team lead,2028-11-27,Release both for half of their time and begin with the one who leaves
 AR-03,After a mass change of prices the shared cache is empty for exactly these products,high,Performance efficiency,open,Platform team lead,2028-11-16,Refill instead of delete and test with 7000 requests a second
 AR-04,Nobody has tested the limit on requests that applies when the cache is lost,high,Reliability,open,Platform team lead,2028-11-16,Test the limit now and show the last known price from February
-AR-05,Nobody knows which decisions rest on a number in a decision record,high,Reliability,open,Checkout architect,2028-12-15,Mark the origin in the eleven records from before July
-AR-06,A copy of forty lines satisfies the rule on pricing,high,Modifiability,mitigated,Pricing team lead,2028-10-20,Offer money.rounding and name it in the message of the rule
-AR-07,The report of new duplicates finds copies and not similar calculations,medium,Modifiability,open,Checkout architect,2028-12-15,Compare totals of order and invoice each night
-AR-08,Eleven old violations have no end date,medium,Modifiability,open,Checkout architect,2028-11-24,Owner and date for each or delete the rule
+AR-05,The old module has not been restarted since 2025 and no restore has been tried,high,Reliability,open,Operations lead,2029-01-19,Restart and restore in an exercise before the facade is built
+AR-06,Nobody knows which decisions rest on a number in a decision record,high,Reliability,open,Checkout architect,2028-12-15,Mark the origin in the eleven records from before July
+AR-07,A copy of forty lines satisfies the rule on pricing,high,Modifiability,mitigated,Pricing team lead,2028-10-20,Offer money.rounding and name it in the message of the rule
+AR-08,The report of new duplicates finds copies and not similar calculations,medium,Modifiability,open,Checkout architect,2028-12-15,Compare totals of order and invoice each night
+AR-09,Eleven old violations have no end date,medium,Modifiability,open,Checkout architect,2028-11-24,Owner and date for each or delete the rule

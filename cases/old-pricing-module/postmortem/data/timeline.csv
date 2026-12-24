@@ -12,4 +12,4 @@ time,event,source
 2029-11-30T12:15:00+01:00,"The head of the pricing department decides that all orders are delivered at the price shown",Minutes
 2029-11-30T19:40:00+01:00,"The retired engineer explains type K on the telephone",Telephone note
 2029-12-05T17:00:00+01:00,"All 18 other branches have an answer to the question when they live",Repository
-2030-01-09T09:00:00+01:00,"Slice 8 returns with the limit and three new cases",Switch log
+2030-01-15T11:00:00+01:00,"Slice 8 returns with the limit and three new cases",Switch log

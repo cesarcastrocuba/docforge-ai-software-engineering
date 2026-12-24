@@ -118,7 +118,7 @@ use is the subject of the postmortem.
   misunderstandings among the experts *(handbook 18.6; days assumed)*.
 - **30 November 2029.** 5,300 orders above a limit that no longer exists *(handbook 18.6; year
   assumed)*.
-- **9 January 2030.** The last slice returns with the limit. The replacement has cost 1.18 million
+- **15 January 2030.** The last slice returns with the limit. The replacement has cost 1.18 million
   euros, and a new kind of price takes eight days *(handbook 18.6; day assumed)*.
 
 ## Provenance
