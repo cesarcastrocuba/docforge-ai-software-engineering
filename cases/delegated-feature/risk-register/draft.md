@@ -127,11 +127,13 @@ T-01 is retained until spring. Joining the two reservations now would change cod
 | R-07 | Two people for each module explain it on a whiteboard; exercise in an unfamiliar module | Not begun | 2 × 3 |
 | R-08 | One function; a rule in the pipeline forbids access to the stock tables from elsewhere | No second calculation | 1 × 4 |
 | R-09 | Pause for a store; a limit of orders for each store and hour, first as rule 24 with the store organization by 20 October (above the limit, collection by rule 5), then built by the fulfilment team by 3 November; more people on four Saturdays; decision on I-02 | Not yet tested by a strong day | 3 × 4 |
-| R-10 | Retained: a code works once. Above 150 euros, the surname is needed as well | Two cases in seven weeks, with a loss of 94 euros together | 5 × 2 |
+| R-10 | Retained: a code works once, and the store organization carries the loss | Two cases in seven weeks, with a loss of 94 euros together | 5 × 2 |
 | R-11 | The text of 2027 was removed from the folder and stands in the archive | An agent had cited it on the first day | 1 × 3 |
 | R-12 | "Ready" follows the scan now; the question before approval also asks for contradictions | Old text as a test: the contradiction in ninth place | 2 × 4 |
 
 : Treatments and results; the residual scores are expected and not measured [@del-assumptions] {#tbl-treatment}
+
+**What is left to do for R-02 to R-05.** The treatments work in the repository of the ordering team. Until 10 November, they come to the other two. This is why their scores have not fallen yet.
 
 **Why R-06 goes down only to 12.** A person had read the change with the assumption about the holidays and had approved it. The change was small, and they had time. The task said that everything was in the specification, so nothing gave them a reason to use this time. The comment was honest, and they did not see that it was a decision. No limit of size helps against that. The list of assumptions is therefore a treatment for R-06 as well: it puts the decision in front of the person who has to take it.
 

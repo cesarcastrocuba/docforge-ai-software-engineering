@@ -130,7 +130,7 @@ A holiday that applies in one region. It was in the calendar of every household 
 
 : Options in the review of 4 October [@del-assumptions] {#tbl-options}
 
-**The store service now answers with one of three words** for each store and each date: open, with hours; closed; or unknown. Before, a normal Wednesday and a forgotten holiday looked the same, since neither had a special entry. Now "open" is answered only for a date that the store organization has confirmed for this store. Every other date is unknown. Rule 23 reads: "When the store service answers unknown or does not answer, the storefront MUST NOT offer collection on this date." Rule 18 now reads: "When an employee has scanned an order as ready, the customer receives a message with the day and the time from which it can be collected." If the collection time comes first, the customer reads that it will take longer.
+**The store service now answers with one of three words** for each store and each date: open, with hours; closed; or unknown. Before, a normal Wednesday and a forgotten holiday looked the same, since neither had a special entry. Now "open" is answered only for a date that the store organization has confirmed for this store. Every other date is unknown. The new answer stands beside the old one. The script found three other readers of the store service, and they keep the old answer until they change. Rule 23 reads: "When the store service answers unknown or does not answer, the storefront MUST NOT offer collection on this date." Rule 18 now reads: "When an employee has scanned an order as ready, the customer receives a message with the day and the time from which it can be collected." If the collection time comes first, the customer reads that it will take longer.
 
 # Detection {#sec-detection}
 
@@ -144,6 +144,8 @@ A holiday that applies in one region. It was in the calendar of every household 
 | A customer with a photo of the door | 14:25 | Heard |
 
 : Six chances [@del-assumptions] {#tbl-chances}
+
+**Nobody counted the calls about "ready".** In seven weeks, the contact centre heard them one by one, each time as a customer who had come too early. SC-07 now gives them a reason of their own.
 
 **The switch did not stop the messages.** It ends new orders only. Between 14:50 and 16:30, the clock sent "ready" to 21 more customers, although we knew better. SC-09 closes this gap.
 

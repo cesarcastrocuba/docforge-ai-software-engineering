@@ -223,14 +223,14 @@ The contracts, the two functions and the reservation are done first, then the ot
 | 4 `collection_time`, also for a paused store | Ordering | 4, 5, 6, 8 | @tbl-times, six hidden cases, one property |
 | 5 Opening hours from the store service | Ordering | 9 | Test against the service |
 | 6 Reservation with the payment | Ordering | 10, 11 | Interruption after each step; last item sold during the payment; 60 orders a minute; red class |
-| 7 Offer and collection time on the page | Storefront | 1, 2, 7 | Recorded page, screen reader; later collection without the two functions |
+| 7 Offer and collection time on the page | Storefront | 1, 2, 7 | Recorded page, screen reader; later collection without the two functions; 300 milliseconds with 200 pages a second |
 | 8 Choice of store, with what a paused store offers | Storefront | 8 | Pause seen within a minute |
 | 9 Pages to confirm, to cancel and to choose when an item is missing | Storefront | 12, 13, 16 | Cases from the counter; all languages; screen reader |
-| 10 Cancellation and payment back | Ordering | 13 | Red class: two people |
+| 10 Cancellation, payment back in full or in part, new collection time | Ordering | 13, 16 | One of two items; no answer for an hour; red class |
 | 11 List and pause on the device | Fulfilment | 8, 14, 15 | Recorded session in one store |
 | 12 Missing item; calls ordering for message, time and refund | Fulfilment | 16 | Cases from the counter; red class |
 | 13 Reminder in the store | Fulfilment | 17 | Clock moved in the test |
-| 14 Message to the customer | Ordering | 18 | Sent once, also after a restart |
+| 14 Messages to the customer, and the code | Ordering | 12, 16, 18 | Sent once, also after a restart |
 | 15 Handover | Fulfilment | 19 | Recorded session; second use refused; red class |
 | 16 Expiry | Ordering | 20, 21 | Clock moved; red class |
 | 17 Record of steps | Fulfilment | 22 | Search for names finds none |
@@ -270,7 +270,7 @@ One agent builds all parts in three repositories, and we look at the result. It 
 2. **Weeks 6 and 7,** after the agreement of the works council: three of the twelve stores of week 8, with employees as customers.
    Meanwhile, each of the 180 stores is instructed: half an hour for each shift, and one order prepared as an exercise. We expect six minutes of work for each order, or half an hour to an hour a day for a store.
 3. **Week 8,** to 11 August: twelve stores with customers, for one week.
-4. **Friday, 11 August:** the store organization and the head of engineering decide on the next step. They need all 17 tasks accepted, an answer to the two open questions or a rule for the time until it comes, a passed test with 60 orders a minute, 95% of the orders ready in time in the twelve stores, and the expiry shown with a moved clock, since no order of a customer is seven days old by then. Orders of employees that nobody collects are cancelled by hand until then. A store that has not done its exercise starts later.
+4. **Friday, 11 August:** the store organization and the head of engineering decide on the next step. They need all 17 tasks accepted, an answer to the two open questions or a rule for the time until it comes, a passed test with 60 orders a minute and 200 pages a second, 95% of the orders ready in time in the twelve stores, and the expiry shown with a moved clock, since no order of a customer is seven days old by then. Orders of employees that nobody collects are cancelled by hand until then. A store that has not done its exercise starts later.
 5. **Monday, 14 August:** all 180 stores. One switch for each store and one for all.
 
 We expect five to ten orders a day for each store, so one late order says nothing. If fewer than 90% of the last 30 orders of a store were ready in time, we talk with the store on the same day. Without a remedy within two days, its switch is turned off [@del-assumptions].
