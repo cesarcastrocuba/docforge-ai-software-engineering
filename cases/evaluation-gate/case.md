@@ -16,7 +16,7 @@ are illustrative and listed in `assumptions.yaml`.
 
 Quillmere Retail Group sells in stores and online. Its order assistant answers questions of customers
 and of employees in the contact centre. How it is built, and why its model stands behind a port, is
-the subject of the case [Unknown is a value](../order-assistant-component/case.md). This case is
+the subject of the case *Unknown is a value* in this repository. This case is
 about how well it works, and how the team knows.
 
 ## 2. Business context and drivers

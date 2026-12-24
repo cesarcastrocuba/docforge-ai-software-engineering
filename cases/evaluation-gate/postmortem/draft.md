@@ -45,7 +45,7 @@ document_control:
 
 # Summary {#sec-summary}
 
-From 22 to 30 May 2028, the order assistant told 1,150 club members that they had 30 days for a return. They have 60 [@gate-handbook-10-6]. All of them live outside the home market, where other customers have 30.
+From 22 to 30 May 2028, the order assistant told 1,150 club members that they had 30 days for a return. They have 60 [@gate-handbook-10-6]. All of them live in countries where other customers have 30.
 
 **The gate had found the fault, three times.** A change shortened the section on return periods in the prompt. The gate was red with three critical cases, all about club members. The run was repeated: red with two of them, then with one, then green. The rule said that the gate must be green, and it was.
 
@@ -64,12 +64,12 @@ The engineer who made the change is one of the authors, at their own wish. They 
 | Club members with a wrong period | 1,150 in eight days |
 | Of these, threw away the packaging or kept a product they had wanted to return | About 200 |
 | Damage, mostly returns without packaging | About 14,000 euros |
-| Customers without club membership outside the home market | Not affected; 30 days is their period |
+| Customers without club membership in these countries | Not affected; 30 days is their period |
 | Customers in the home market | Not affected; 60 days apply to everybody there |
 
 : Impact from 22 to 30 May 2028 [@gate-handbook-10-6]; the last two lines are ours [@gate-assumptions] {#tbl-impact}
 
-**How we found the 1,150.** The record of every answer holds the number of adapter, model and prompt. The index of the previous incident was not part of it, but the prompt was, and here that is enough. A search found all answers to club members outside the home market under this bundle that name a return period: 3,900, from the shop and from the contact centre together. That is about 480 a day of some 20,000 answers, because every answer about a return names the period. Code compared them with 60 days, and two people read all that did not agree [@gate-assumptions].
+**How we found the 1,150.** The record of every answer holds the number of adapter, model and prompt. The index of the previous incident was not part of it, but the prompt was, and here that is enough. A search found all answers to club members in these countries under this bundle that name a return period: 3,900, from the shop and from the contact centre together. That is about 480 a day of some 20,000 answers, because every answer about a return names the period. Code compared them with 60 days, and two people read all that did not agree [@gate-assumptions].
 
 **What we did for them.** All 1,150 received a message with the right period. Whoever had already let it pass received another 30 days, and packaging was not asked for [@gate-handbook-10-6] [@gate-assumptions]. 
 
@@ -150,7 +150,7 @@ It has five sentences and stands in the repository [@gate-handbook-10-6]:
 
 1. Every case runs three times in the first place.
 2. A rerun is possible once. Its results are added to the first ones and do not replace them. A new commit starts a new count only if it changes something that is evaluated.
-3. A case may be critical only if the main version has passed it in 100 runs in a row.
+3. A case may become critical only if the main version has passed it in 100 runs in a row. Afterwards, only a specialist can take the word away.
 4. A critical case that then fails once, in three attempts or in six, is a failure.
 5. Flaky cases have an owner and 14 days.
 
@@ -160,7 +160,7 @@ It has five sentences and stands in the repository [@gate-handbook-10-6]:
 
 **What this costs.** 44 critical cases with three attempts each are 132 chances to fail. If each were wrong in only one of 200 attempts, almost half of all good changes would be stopped [@gate-assumptions]. The 100 passes in a row do not exclude that, since they permit an error rate of up to about 3%. So the rule is only bearable with critical cases that hardly ever vary. Whichever stops a good change is repaired, or a specialist takes the word "critical" from it.
 
-**By night, the rule is a little milder,** because a wrong return harms as well. The night run asks each case three times. If a critical case fails once, three more attempts follow at once. After a second failure, the previous bundle comes back by itself. A single failure in six is reported at 07:00 and does not take back a change that has already passed by day.
+**By night, the rule is a little milder,** because a wrong return harms as well. The night run asks each case three times. If a critical case fails once, three more attempts follow at once. After a second failure, the previous bundle comes back by itself. A single failure in six is reported at 07:00 and does not take back a change that has already passed by day. The person on duty decides by noon: measure more, or go back. "Previous" means the last bundle that passed at night, and it has to pass the failed case now. If it does not, the reason is elsewhere, for example in the calendar, and an alarm sounds instead.
 
 **An exception** needs a second person from the team that owns the rule, a reason in the pull request and an end date. There have been none so far.
 
