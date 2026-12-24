@@ -1,0 +1,3 @@
+# Sources the example documents cite with [@id]. One registry for the repository,
+# with ids prefixed by case.
+sources: []

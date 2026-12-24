@@ -1,0 +1,25 @@
+name: Release
+
+# Runs when a tag vX.Y.Z is pushed, or by hand (workflow_dispatch from main). By hand, a tag that
+# does not exist yet is created on the dispatched commit of main; an existing tag is built as it is.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to create or finish, such as v1.0.5
+        required: true
+
+permissions: {}
+
+jobs:
+  release:
+    permissions:
+      contents: write # tag, release assets and the read branch
+      pages: write # deploy the site
+      id-token: write # deploy-pages proves the run's identity
+    uses: cesarcastrocuba/docforge/.github/workflows/reusable-cases-release.yml@7bcb8db77b04dee97996f6fdead9477b43b8aa1f # v0.13.0
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
+      quarto-version: "1.11.9"

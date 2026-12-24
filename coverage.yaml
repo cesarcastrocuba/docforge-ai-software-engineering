@@ -1,0 +1,38 @@
+# Document types of the AI pack, diagram types, styles and icon packs these cases do not use
+# yet. `docforge site coverage .` fails when an item is neither covered by a document nor
+# listed here, and when a covered item stays listed; each entry leaves this list when a case
+# uses it.
+#
+# Items that no case needs stay here: a diagram is drawn because a document needs it.
+pending:
+  document_types: [ai-impact-assessment, agent-mandate]
+  diagram_types:
+    - c4-context
+    - c4-container
+    - c4-component
+    - deployment
+    - sequence
+    - attack-tree
+    - capability-map
+    - class-diagram
+    - compare
+    - context-map
+    - coverage-matrix
+    - cycle
+    - dataflow
+    - er-diagram
+    - incident-timeline
+    - layered-view
+    - mindmap
+    - module-dependencies
+    - pyramid
+    - state-machine
+    - stats
+    - steps
+    - swimlane
+    - timeline
+    - units
+    - value-stream
+    - infra-model
+  styles: [classic, outline, cloud]
+  icon_packs: [aws, azure, gcp, k8s]

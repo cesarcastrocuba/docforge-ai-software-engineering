@@ -1,0 +1,10 @@
+{
+  "name": "docforge-ai-software-engineering-examples",
+  "title": "DocForge AI software engineering examples",
+  "family": "ai",
+  "summary": "Worked AI software engineering cases from the AI Software Engineering Handbook, with the documents a development team writes for each, built with DocForge.",
+  "site_url": "https://cesarcastrocuba.github.io/docforge-ai-software-engineering/",
+  "licence": "CC-BY-SA-4.0",
+  "docforge": "0.13.0",
+  "cases": []
+}
