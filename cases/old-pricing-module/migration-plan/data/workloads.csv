@@ -1,0 +1,13 @@
+id,name,strategy,wave,depends_on,complexity,owner,target
+PM-01,Facade for all access to prices,replatform,1,,medium,Platform team,In front of old and new module
+PM-02,Shelf prices in one country,refactor,2,PM-01,low,Pricing team,"New module, slice 1"
+PM-03,Discounts for wholesale,refactor,3,PM-02,high,Pricing team,"New module, slice 2"
+PM-04,Shelf prices in the other countries,refactor,4,PM-02,medium,Pricing team,"New module, slice 3"
+PM-05,Prices in the shop,refactor,5,PM-04,medium,Pricing team,"New module, slice 4"
+PM-06,Prices for club members,refactor,6,PM-05,medium,Pricing team,"New module, slice 5"
+PM-07,Campaigns,refactor,7,PM-05;PM-06,high,Pricing team,"New module, slice 6"
+PM-08,Taxes and currencies,refactor,8,PM-05,high,Pricing team,"New module, slice 7"
+PM-09,Limits and special cases,refactor,9,PM-07;PM-08,medium,Pricing team,"New module, slice 8"
+PM-10,Shared cache of the price service,retain,1,,low,Platform team,Unchanged behind the facade
+PM-11,Printed price lists from 2009,retire,2,PM-01,low,Pricing department,No successor; last reader asked
+PM-12,Spreadsheet of purchasing with direct access,replatform,2,PM-01,low,Purchasing,Small export of its own

@@ -1,0 +1,226 @@
+---
+title: "Migration Plan: The Old Pricing Module"
+subtitle: "Facade, recorded behaviour and eight slices"
+doc_type: "migration-plan"
+program: "Replacement of the pricing module of 2006"
+version: "2.0.0"
+status: "Approved"
+owner: "Pricing team lead"
+start: "2028-11-27"
+end: "2029-11-23"
+language: "en"
+diagram_style: classic
+date: "2029-04-27"
+data:
+  workloads: "data/workloads.csv"
+document_control:
+  version: "2.0.0"
+  status: "Approved"
+  owner: "Pricing team lead"
+  reviewers:
+    - "Checkout architect"
+    - "Platform team lead"
+    - "Pricing department"
+    - "Operations lead"
+    - "Finance partner"
+  approvers:
+    - "Head of engineering"
+    - "Head of the pricing department"
+  history:
+    - version: "1.0.0"
+      date: "2028-11-24"
+      author: "Pricing team lead"
+      changes: "Choice of the way; map, recording and facade approved"
+    - version: "2.0.0"
+      date: "2029-04-27"
+      author: "Pricing team lead"
+      changes: "Results of the map and the recording; eight slices with dates; approved before the first slice"
+---
+
+# Context and Scope {#sec-context_and_scope}
+
+The pricing module calculates prices for the stores, the shop and the wholesale business. It dates from 2006 and consists of 84,000 lines and 310 database procedures. Support for its runtime ends on 31 January 2030 [@pri-handbook-18-6] [@pri-assumptions]. A review in November 2028 called this the most urgent finding on prices, together with a second one: of the two engineers who know the module, one retires in the spring.
+
+**The plan has two parts.** First, we find out what the module does (November to April). Then we replace it in eight slices (May to October). Version 1.0 permitted the first part only. This version contains its results and asks for nothing that we do not know yet.
+
+**Not included:** new kinds of price, which wait until the end; the choice of prices by the department; the database of articles. From November to January, nothing that calculates a price is changed [@pri-handbook-18-6].
+
+<!-- standards -->
+
+# Baseline {#sec-baseline}
+
+| What we counted | Result | How we know |
+| :--- | ---: | :--- |
+| Rules found by agents in six weeks | 412 | Each with its place in the code [@pri-handbook-18-6] |
+| Confirmed by the department | 298 | Signed in portions of 20 [@pri-handbook-18-6] [@pri-handbook-18-1] |
+| Corrected | 61 | The code did something else than intended [@pri-handbook-18-6] |
+| Deleted | 53 | "We never wanted that" [@pri-handbook-18-6] [@pri-handbook-18-1] |
+| **Rules for the new module** | **359** | 298 + 61 |
+| Requests recorded, 8 January to 18 March | Ten weeks | At the boundary, personal data masked [@pri-handbook-18-6] [@pri-assumptions] |
+| Cases chosen from them | 14,000 | By variety and not by frequency [@pri-handbook-18-6] |
+| Branches that no recorded request reached | 436 of 3,970 | Counter on each branch [@pri-handbook-18-6] [@pri-assumptions] |
+| Questions to the engineer who retired on 29 March | 340 | Answers in the repository [@pri-handbook-18-6] [@pri-assumptions] |
+| Ways past the interface | 9 | Six in the code, three only in the logs of the database [@pri-assumptions] |
+
+: What the module does, as far as we know it {#tbl-baseline}
+
+**We checked the descriptions of the agents.** Of 60 statements, 56 were right. The four wrong ones all relied on a name: a procedure called `stdRound` had not rounded since 2014 [@pri-assumptions]. All 412 rules were therefore examined against the code before the department saw them.
+
+# Target {#sec-target}
+
+One new module with one interface. A rule stands in one place, has a name that the department uses, and has at least one example. Rounding comes from the shared `money.rounding`.
+
+**A slice is accepted** when four things are true:
+
+1. All its cases have been calculated by both modules, and each difference has a cause and a decision. The drawer "unknown" is empty [@pri-handbook-18-2].
+2. The department has signed the intended corrections.
+3. For a week, the new module has calculated along in production, and its answer was only compared.
+4. The switch back has been practised in the week before, with a clock.
+
+# Strategy by Workload {#sec-strategy_by_workload}
+
+Three ways were compared in November [@pri-handbook-18-6].
+
+| Way | Estimate | Assessment |
+| :--- | :--- | :--- |
+| Translate everything automatically and switch at Easter | 500,000 euros, 5 months | Rejected: nobody could say what would be the same |
+| Rebuild from new requirements | 2 million euros, 2 years | Rejected: ends ten months after the support, and brings too much of the old unknown |
+| **Facade, recorded behaviour, eight slices** | **1.1 million euros, 12 months** | Chosen |
+
+: Three ways {#tbl-ways}
+
+A rewrite had been estimated at 2.4 million in 2022 and rejected [@pri-handbook-18-6]. That was right, at the prices of 2022. What has become cheap since is the writing. Knowing and proving have not.
+
+| Where the money goes | Euros | Share |
+| :--- | ---: | ---: |
+| Knowing: map, rules, questions, time of the department | 270,000 | 25% |
+| Writing: eight slices, among it 30,000 for agents | 170,000 | 15% |
+| Proving: recording, comparison, calculating along | 330,000 | 30% |
+| Introducing: facade, switches, operation of both, support until January 2031 | 240,000 | 22% |
+| Reserve | 90,000 | 8% |
+| **Total** | **1,100,000** | **100%** |
+
+: Budget [@pri-handbook-18-6] [@pri-assumptions] {#tbl-budget}
+
+<!-- migration-inventory -->
+
+<!-- migration-strategy-summary -->
+
+# Waves and Schedule {#sec-waves_and_schedule}
+
+The first slice is small and leads through everything. **The second has the greatest risk,** so that we learn early whether it works [@pri-handbook-18-4]. Wholesale has the most rules and customers with contracts.
+
+| Wave | Slice | Rules | Switch, always a Tuesday |
+| ---: | :--- | ---: | :--- |
+| 1 | Facade; done on 23 February | | |
+| 2 | 1: shelf prices in one country | 22 | 8 May |
+| 3 | 2: discounts for wholesale | 96 | 29 May |
+| 4 | 3: shelf prices in the other countries | 41 | 19 June |
+| 5 | 4: prices in the shop | 38 | 24 July, after the summer sale |
+| 6 | 5: prices for club members | 47 | 14 August |
+| 7 | 6: campaigns | 52 | 4 September |
+| 8 | 7: taxes and currencies | 29 | 25 September |
+| 9 | 8: limits and special cases | 34 | 23 October |
+| | **Total** | **359** | |
+
+: Slices, rules and dates [@pri-assumptions] {#tbl-slices}
+
+A slice that is not accepted moves by three weeks, and the following ones move with it. **The last possible date is 13 November.** After this, changes are frozen, and what is missing waits until January. The old module can carry it, because support has been bought until 31 January 2031.
+
+<!-- migration-waves -->
+
+# Dependencies {#sec-dependencies}
+
+- **The department is the narrow place.** Its three people have eleven hours a week for this plan, agreed in writing. This is enough for 40 questions a week. No second migration uses the same people [@pri-handbook-18-5] [@pri-assumptions].
+- The engineer who stays is released for half of the time until October.
+- The one who retired may be called. They have offered it, and there is a contract for up to 20 hours [@pri-assumptions].
+- The shared cache is emptied slice by slice at a switch and never as a whole.
+
+# Cutover {#sec-cutover}
+
+@fig-side shows one slice during its week of calculating along.
+
+```diagram
+type: dataflow
+id: fig-side
+title: "Both calculate, and one answers"
+alt: "A request for a price goes to the facade. The facade asks the module that has the authority for this slice and returns its price. It sends the same request to the other module, whose answer goes only to the comparison. The comparison writes differences with their cause to a list that the department reads."
+elements:
+  - {id: caller, kind: external, label: "Stores, shop, wholesale", at: [0, 0]}
+  - {id: facade, kind: process, label: "Facade with switch", at: [0, 1]}
+  - {id: old, kind: process, label: "Old module", at: [0, 2]}
+  - {id: new, kind: process, label: "New module", at: [1, 1]}
+  - {id: comp, kind: process, label: "Comparison", at: [1, 2]}
+  - {id: list, kind: store, label: "Differences by cause", at: [2, 2]}
+  - {id: dep, kind: external, label: "Pricing department", at: [2, 1]}
+relations:
+  - {from: caller, to: facade, label: "Request"}
+  - {from: facade, to: caller, label: "Price"}
+  - {from: facade, to: old, label: "Asks"}
+  - {from: old, to: facade, label: "Answers"}
+  - {from: facade, to: new, label: "Same request"}
+  - {from: old, to: comp, label: "Price"}
+  - {from: new, to: comp, label: "Price"}
+  - {from: comp, to: list, label: "Difference"}
+  - {from: list, to: dep, label: "To decide"}
+```
+
+1. **Tuesday, 07:00:** the last comparison is green. The authority for the prices of this slice moves to the new module, and the old one receives copies from then on.
+2. **07:15:** 5% of the requests are answered by the new module.
+3. **09:00:** 50%, if no difference is without a cause.
+4. **11:00:** 100%. The old module now calculates along.
+5. **Every evening** for two weeks, the department reads the figures of the business: revenue, margin and discounts for each group of articles.
+
+# Rollback {#sec-rollback}
+
+**One switch for each slice leads back within a minute.** It works because the old module stays able to run and receives every change of a price as a copy. The decision may be made by the engineer on duty alone. They have to give no reason first.
+
+**The old module stays for a full year after the last slice,** until October 2030. That is the longest cycle of our business [@pri-handbook-18-2]. The support costs 45,000 euros for twelve months [@pri-assumptions]. Two colleagues would have preferred to save them.
+
+After 31 January 2030, the old module gets no connection to the outside and answers only the facade.
+
+# Validation and Acceptance {#sec-validation_and_acceptance}
+
+## Branches that no request has reached {#sec-unreached}
+
+The recording ran from January to March. What happens in other months is not in it. For each of the 436 branches, agents look for an explanation in the code, in the history and in the logs of the last six months. It ends in one of three drawers:
+
+| Drawer | What follows |
+| :--- | :--- |
+| Explained and needed | A case is written by hand and belongs to its slice |
+| Explained and not needed, for example a country that we have left | Not taken over; the department signs |
+| **No use found** | Listed in the final report on the old module; not taken over, if the department approves the report |
+
+: Three drawers {#tbl-drawers}
+
+The report is due on 5 October, before the last slice.
+
+## Seasonal cases {#sec-seasonal}
+
+By hand, we have added cases for the end of the year, both changes of clocks, the two sales and a change of the tax rate: 61 in total [@pri-assumptions].
+
+# Decommissioning {#sec-decommissioning}
+
+| What | Until | Who |
+| :--- | :--- | :--- |
+| Code and procedures into the archive | 1 November 2030 | Pricing team |
+| Database, after a copy for the tax authorities, ten years | 1 November 2030 | Platform team |
+| Accounts, jobs, dashboards, entry in the catalogue | 15 November 2030 | Platform team |
+| Contract for the runtime | Ends on 31 January 2031 | Finance partner |
+
+: Switching off {#tbl-off}
+
+# Risks {#sec-risks}
+
+| Risk | What we do | What remains |
+| :--- | :--- | :--- |
+| A rule stands neither in the code as we read it nor in anybody's memory | Calculating along; a year with the old module | We learn of it in operation |
+| The department agrees to everything because it is tired | Portions of 20; every tenth question has an answer we know to be wrong | Watched each month |
+| Slice 2 takes longer than three weeks | It comes early, and there are 90,000 euros in reserve | Slices 7 and 8 could move to January |
+| Prices are right and the business is wrong | Figures of the business every evening | Somebody has to read them |
+
+: Risks [@pri-assumptions] {#tbl-risks}
+
+# Communication {#sec-communication}
+
+Stores and wholesale hear about a slice a week before its switch, in two sentences. During the two weeks after it, one telephone number is answered by a person of the pricing team. The head of engineering receives one page a month: slices, differences without a cause, money.

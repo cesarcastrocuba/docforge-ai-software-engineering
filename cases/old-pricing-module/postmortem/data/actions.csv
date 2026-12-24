@@ -1,0 +1,8 @@
+id,action,type,priority,owner,due,status,ticket
+K-01,"Ask for each of the 18 other branches when it lives. Verified by a named person for each answer",prevent,p0,Pricing team lead,2029-12-05,done,PRC-201
+K-02,"Take over the limit for each customer and the two branches for the leap day. Verified by cases from the campaign of 2028 and by a clock set to 29 February",prevent,p0,Pricing team,2030-01-09,done,PRC-202
+K-03,"Replace the word dead by not yet seen in reports and templates. The pipeline rejects a report that names an unreached branch without a question",prevent,p1,Checkout architect,2029-12-14,done,PRC-203
+K-04,"Keep counters of branches for 13 months in all systems that are to be replaced. Verified by a query over the whole period",detect,p1,Platform team lead,2029-12-21,done,PRC-204
+K-05,"An approval needs an answer. Silence sends the question to the next person after five working days. Verified in the next three approvals",process,p1,Head of engineering,2029-12-14,done,PRC-205
+K-06,"Raise an alarm when a customer buys more than ten of an article that is sold below cost price. Verified with an order in the test shop",detect,p0,Pricing team,2029-12-07,done,PRC-206
+K-07,"Hold orders with more than ten of an article below cost price for one hour before they go to the warehouse. Verified with an order in the test shop",mitigate,p1,Fulfilment team,2029-12-14,done,PRC-207
