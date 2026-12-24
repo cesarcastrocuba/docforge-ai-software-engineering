@@ -29,6 +29,7 @@ document_control:
     - "Contact centre"
     - "Works council"
     - "Checkout architect"
+    - "Data protection officer"
   approvers:
     - "Head of engineering"
   history:
@@ -67,7 +68,7 @@ The engineer who made the change is one of the authors, at their own wish. They 
 
 : Impact from 22 to 30 May 2028 [@gate-handbook-10-6]; the last line is ours [@gate-assumptions] {#tbl-impact}
 
-**How we found the 1,150.** The record of every answer holds the number of adapter, model and prompt. A search for answers about return periods to club members under this bundle gave 3,870. The answers were compared with 60 days by code, and two people read all that did not agree [@gate-assumptions]. The model was therefore right in about 70% of these conversations and wrong in 30%.
+**How we found the 1,150.** The record of every answer holds the number of adapter, model and prompt. The index of the previous incident was not part of it, but the prompt was, and here that is enough. A search for answers about return periods to club members under this bundle gave 3,870. The answers were compared with 60 days by code, and two people read all that did not agree [@gate-assumptions]. The model was therefore right in about 70% of these conversations and wrong in 30%.
 
 **What we did for them.** All 1,150 received a message with the right period. Whoever had already let it pass received another 30 days, and packaging was not asked for [@gate-handbook-10-6] [@gate-assumptions]. 
 
@@ -101,7 +102,7 @@ After the change, each of the three cases was right in about 70% of the attempts
 
 : How often a change passes that is right in only 70% of the attempts; calculated for independent runs [@gate-assumptions] {#tbl-chance}
 
-**The gate was not too strict and not too lenient. It was asked too often.** With four attempts, four of five such changes would have passed. **The new rule is no guarantee either.** If a change harms one case and not three, all three attempts pass with a chance of 34%. The night run asks each case three more times, which leaves 12%. Three harmed cases pass the gate in 4 of 100 changes.
+**The first fault was one attempt for each case, and the second was that we could ask again.** With one run, one of three such changes would have passed. With four attempts, four of five such changes would have passed. **The new rule is no guarantee either.** If a change harms one case and not three, all three attempts pass with a chance of 34%. The night run asks each case three more times, which leaves 12%. Three harmed cases pass the gate in 4 of 100 changes.
 
 **Why was red no longer a message?** Because it was right too rarely. In one month, about one run in eight was red without a cause. An engineer learned from this what everybody would learn. A gate that is wrong often trains people to pass it.
 
@@ -152,6 +153,8 @@ It has five sentences and stands in the repository [@gate-handbook-10-6]:
 4. A critical case that then fails once, in three attempts or in six, is a failure.
 5. Flaky cases have an owner and 14 days.
 
+**An attempt without an answer is no result.** If the supplier fails or a call is lost, the gate recognizes this by the kind of error and asks again, apart from the count [@gate-handbook-10-5]. A wrong answer is never treated in this way.
+
 **What a rerun can change.** For the 76 cases that are not critical, the share of right answers counts, and more attempts make it more exact. For a critical case, one failure is final. More attempts only show whether it was rare or frequent, and that helps whoever repairs the prompt.
 
 **What this costs.** 44 critical cases with three attempts each are 132 chances to fail. If each were wrong in only one of 200 attempts, almost half of all good changes would be stopped [@gate-assumptions]. The 100 passes in a row do not exclude that, since they permit an error rate of up to about 3%. So the rule is only bearable with critical cases that hardly ever vary. Whichever stops a good change is repaired, or a specialist takes the word "critical" from it.
@@ -183,8 +186,8 @@ It has five sentences and stands in the repository [@gate-handbook-10-6]:
 
 # Supporting Information {#sec-supporting_information}
 
-- List of the 1,150 answers with bundle and date, kept until 30 May 2029 for questions from customers.
+- List of the 1,150 cases with order number, date, bundle and promised period, kept until 30 May 2029 for questions from customers. The texts themselves are deleted after 30 days as usual. The data protection officer agreed on 1 June [@gate-assumptions].
 - The four runs of 22 May, with the result of each case.
 - Calculation of @tbl-chance.
 
-*Added on 21 July 2028.* Six weeks after the new rule, runs that are red without a cause have fallen from 12% to 2% [@gate-handbook-10-6]. Of the 37 flaky cases of the spring, 15 had a disputable answer, nine a check that was too narrow, and eight shared data with others. Only five really varied because of the model [@gate-handbook-10-5]. The button has been pressed 13 times in these weeks. Four times, measuring more confirmed the red. The other nine times, a group of cases that are not critical had stood just below its limit, and six attempts put it above [@gate-assumptions]. The three open tasks are done. EG-07 was finished on 12 July, five days late. Until then, a check of the prompts in every build held the 60 days for club members in place [@gate-assumptions].
+*Added on 21 July 2028.* Six weeks after the new rule, runs that are red without a cause have fallen from 12% to 2% [@gate-handbook-10-6]. Of the 37 flaky cases of the spring, 15 had a disputable answer, nine a check that was too narrow, and eight shared data with others. Only five really varied because of the model [@gate-handbook-10-5]. That is one run of about 50. The button has been pressed five times in these weeks. Four times, measuring more confirmed the red. Once, a group of cases that are not critical had stood just below its limit, and all six attempts together put it above. We know that this is not quite neutral, because nobody measures a green group again [@gate-assumptions]. The three open tasks are done. EG-07 was finished on 12 July, five days late. Until then, a check of the prompts in every build held the 60 days for club members in place [@gate-assumptions].

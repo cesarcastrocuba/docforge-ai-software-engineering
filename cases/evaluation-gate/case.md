@@ -92,7 +92,7 @@ The calendar, the levels of the signals and the times of the incident are illust
 
 | Document | Date | Answers |
 | --- | --- | --- |
-| Readiness review | 18 November 2027, note of 14 January 2028 | Requirement 2 |
+| Readiness review | 18 November 2027, version 1.1 with a note of 14 January 2028 | Requirement 2 |
 | Quality scenarios 2.1 | 9 June 2028; earlier versions of 8 October and 12 November 2027 | Requirement 1 |
 | Postmortem 1.1 | 9 June 2028, result of 21 July | Requirement 3 |
 
