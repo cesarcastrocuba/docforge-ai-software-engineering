@@ -13,12 +13,12 @@ assumptions:
     why: "The handbook gives the number of rules, tables, questions and tasks, two rules, one example and three exclusions."
     status: proposed
   - id: risks
-    value: "Scale, scores, residual scores, owners and dates; first description of R-01; results of the treatments: four readers of the event, two expired lines, failure for a store that closes at 19:00, three proposed packages, median of 19 minutes, two cases of wrong handover, an agent that cited the text of 2027; 2.1% of the orders with a missing item; limit of orders for each store and hour; triggers"
+    value: "Scale, scores, residual scores, owners and dates; first description of R-01; results of the treatments: four readers of the event, two expired lines, failure for a store that closes at 19:00, three proposed packages, median of 19 minutes, two cases of wrong handover with a loss of 94 euros and the limit of 150 euros, an agent that cited the text of 2027; 2.1% of the orders with a missing item; limit of orders for each store and hour; triggers"
     used_in: [risk-register]
     why: "The handbook gives the earlier incidents and the remedies, and no register."
     status: proposed
   - id: incident
-    value: "Times of 26 to 28 September; task 5 on 26 June and its review; 58 customers at a door, 31 orders paid back, 3,400 euros, some 55,000 orders until then; choices and vouchers for customers; 97% ready in time until then; rule 18 and its contradiction, 3% late orders, 1,250 messages a day; 21 messages after the switch; 1,650 customers told too early and the text of the message until 6 October; the three answers of the store service; reminders on devices and the evening shift; calls to the contact centre; wording of rules 18 and 23; third part of the list of assumptions; 26 answers, the contradiction in ninth place; tasks with owners and dates; 34 comments, five decisions and the hour that exists twice"
+    value: "Times of 26 to 28 September; task 5 on 26 June and its review; 58 customers at a door, 31 orders paid back, 3,400 euros, some 55,000 orders until then; choices and vouchers for customers; 97% ready in time until then; rule 18 and its contradiction, 3% late orders, 1,250 messages a day; 21 messages after the switch; 1,650 customers told too early, what we did for them and the text of the message until 6 October; the three answers of the store service; reminders on devices and the evening shift; calls to the contact centre; wording of rules 18 and 23; third part of the list of assumptions; 26 answers, the contradiction in ninth place; tasks with owners and dates; 34 comments, five decisions and the hour that exists twice"
     used_in: [case, postmortem]
     why: "The handbook gives the 23 stores, the 190 orders, the comment, the quotation, the remedy and its first results."
     status: proposed

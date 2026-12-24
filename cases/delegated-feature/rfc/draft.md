@@ -49,7 +49,7 @@ A customer who orders in time collects the order in a store on the same day, two
 
 The behaviour stands in 22 rules, three tables of examples and a list of what is not included. A store manager can check them in 15 minutes. Agents will write most of the code, in 17 tasks. Each task names the rules it fulfils and the check that proves it.
 
-**We ask for two decisions by Friday, 16 June:** approval of the behaviour by the store organization, and approval of the three plans by the checkout architect.
+**We ask for three decisions by Friday, 16 June:** the rules for stores by the store organization, the three plans by the checkout architect, and the way of working with agents by the head of engineering. The product owner answers for the behaviour as a whole.
 
 <!-- standards -->
 
@@ -179,7 +179,7 @@ Furniture, chilled food and payment in the store [@del-handbook-12-6]. Also not:
 type: dataflow
 id: fig-owners
 title: "Each question has one owner"
-alt: "A customer chooses a store on the storefront. The storefront asks the availability function of fulfilment whether all items are in the store. Fulfilment asks the stock system what is on the shelf, and the order record what is reserved. The device in the store tells fulfilment when the store pauses. The storefront asks the collection time function of ordering when they can be collected, which in turn reads opening hours from the store service. After payment, the order goes to the ordering team's order record, and from there to the device in the store."
+alt: "A customer chooses a store on the storefront. The storefront asks the availability function of fulfilment whether all items are in the store, and receives yes, no or paused. Fulfilment asks the stock system what is on the shelf, and the order record what is reserved. The device in the store tells fulfilment when the store pauses. The storefront asks the collection time function of ordering when they can be collected, which in turn reads opening hours from the store service. After payment, the order goes to the ordering team's order record, and from there to the device in the store."
 elements:
   - {id: cust, kind: external, label: "Customer", at: [0, 0]}
   - {id: front, kind: process, label: "Storefront", at: [0, 1]}
@@ -192,7 +192,7 @@ elements:
 relations:
   - {from: cust, to: front, label: "Order, store"}
   - {from: front, to: avail, label: "Available?"}
-  - {from: avail, to: front, label: "Yes or no"}
+  - {from: avail, to: front, label: "Yes, no, paused"}
   - {from: avail, to: stock, label: "On the shelf?"}
   - {from: order, to: avail, label: "Reserved"}
   - {from: front, to: time, label: "When?"}
@@ -208,8 +208,8 @@ relations:
 | Team | Plan in short | Tasks |
 | :--- | :--- | ---: |
 | Fulfilment | One function `available(store, items)`, used by everybody; list and pause on the device; reminder; record of steps | 7 |
-| Ordering | One function `collection_time(store, now)`; reservation in the order's own transaction; messages; expiry | 7 |
-| Storefront | Asks both functions and calculates nothing; choice of store; confirmation | 3 |
+| Ordering | One function `collection_time(store, now, paused)`; reservation in the order's own transaction; messages; expiry | 7 |
+| Storefront | Asks both functions and calculates nothing; choice of store; pages after the order | 3 |
 
 : The plans; each has half a page in its repository [@del-handbook-12-6] [@del-assumptions] {#tbl-plans}
 
@@ -217,15 +217,15 @@ The contracts, the two functions and the reservation are done first, then the ot
 
 | Task | Team | Rules | Proof |
 | :--- | :--- | :--- | :--- |
-| 1 Contracts of both functions and of the new event | Ordering | 1, 4, 14 | Compatibility check; readers found by the script; red class |
-| 2 `available`, with reservations | Fulfilment | 1, 2 | @tbl-available, four hidden cases, one property |
+| 1 Contracts of both functions, of the new event, and of message, time and refund | Ordering | 1, 4, 14, 16 | Compatibility check; readers found by the script; red class |
+| 2 `available`, with reservations and pause | Fulfilment | 1, 2, 8 | @tbl-available, four hidden cases, one property |
 | 3 No answer from the stock system | Fulfilment | 3 | Stand-in that never answers |
-| 4 `collection_time` | Ordering | 4, 5, 6 | @tbl-times, six hidden cases, one property |
+| 4 `collection_time`, also for a paused store | Ordering | 4, 5, 6, 8 | @tbl-times, six hidden cases, one property |
 | 5 Opening hours from the store service | Ordering | 9 | Test against the service |
 | 6 Reservation with the payment | Ordering | 10, 11 | Interruption after each step; last item sold during the payment; 60 orders a minute; red class |
 | 7 Offer and collection time on the page | Storefront | 1, 2, 7 | Recorded page, screen reader; later collection without the two functions |
 | 8 Choice of store, with what a paused store offers | Storefront | 8 | Pause seen within a minute |
-| 9 Confirmation | Storefront | 12 | Text in all languages |
+| 9 Pages to confirm, to cancel and to choose when an item is missing | Storefront | 12, 13, 16 | Cases from the counter; all languages; screen reader |
 | 10 Cancellation and payment back | Ordering | 13 | Red class: two people |
 | 11 List and pause on the device | Fulfilment | 8, 14, 15 | Recorded session in one store |
 | 12 Missing item; calls ordering for message, time and refund | Fulfilment | 16 | Cases from the counter; red class |
