@@ -18,12 +18,12 @@ assumptions:
     why: "The handbook gives an improvement of 8 to 12 points for all three."
     status: proposed
   - id: scoring
-    value: "Criteria, weights, anchors, scores and sensitivity; 400 runs a week; 25 days at 640 euros for a change; 17 days and 1,400 euros for the evaluation; next steps with effort, owners and dates; risks; expiry on 30 September 2027"
+    value: "Criteria, weights, anchors, scores and sensitivity; 400 runs a week; 25 days at 640 euros for a change; 17 days and 1,400 euros for the evaluation; condition of ten points for 27 further days; next steps with effort, owners and dates; risks; expiry on 30 September 2027"
     used_in: [tech-eval]
     why: "A technology evaluation needs them; the handbook gives none."
     status: proposed
   - id: standards
-    value: "The 25 standards with owners, status and review dates; 17 of them in the first version; new checks and the old ones beside them until 30 September; 23 places with plain numbers in six repositories; 20 attempts to get past the checks, 18 stopped; calls that move money without calculating, their daily list and the date of 17 September 2027; licences for the other teams from the platform team; exemptions and their owners; way for urgent repairs; question about commits at night with the agreement of the works council on 14 July 2027; pilot for 400 changed lines; target of 85% who know the rules"
+    value: "The 25 standards with owners, status and review dates; 17 of them in the first version; new checks and the old ones beside them, two of them until 30 September; what each standard requires and who checks it; right of one engineer to pass the protection of branches, removed in October 2026; 23 places with plain numbers in six repositories; 20 attempts to get past the checks, 18 stopped; calls that move money without calculating, the search for three functions and the date of 17 September 2027; licences for the other teams from the platform team; exemptions and their owners; way for urgent repairs; question about commits at night with the agreement of the works council on 14 July 2027; pilot for 400 changed lines; target of 85% who know the rules"
     used_in: [case, tech-standards]
     why: "The handbook gives the eight sentences, their support and the rewritten last one, and says that two other sentences had also been tied to places."
     status: proposed

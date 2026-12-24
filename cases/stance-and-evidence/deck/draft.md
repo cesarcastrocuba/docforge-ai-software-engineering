@@ -16,7 +16,7 @@ Kicker: Management board and works council · 9 July 2027
 Correction, and what we ask you to decide
 
 Note:
-In May, a slide said that our own study confirmed 40% more output. It came from my report, and the report does not say that. Seven positions were removed from next year's plan. I want to show what we found, how the number left the building, and what follows. I ask for one decision today.
+In May, a slide said that our own study confirmed 40% more output. It came from my report, and the report does not say that. Seven positions were removed from next year's plan. I want to show what we found, how the number left the building, and what follows. I ask for one decision today, on the positions, and for two smaller things that follow from it.
 
 ---
 
@@ -38,7 +38,7 @@ items:
 Source: [@sta-handbook-3-6]
 
 Note:
-24 volunteers, eight weeks from January to March. For each task, a coin decided whether the agent could be used, so each person is compared with themselves. The range just includes zero. Writing became much faster and reviews took longer, and the customer waits for both. The people with an agent also made smaller changes, as we had recommended, so the 14% is the effect of both. Defects within 30 days were 11 with the agent and 9 without, which tells us nothing. Before the start we had written down 10% as the mark for a wider use. The estimate passes it, and the range does not. We had not said which of the two counts, and we chose the stricter reading afterwards. For August this is fixed: the whole range must lie below zero.
+24 volunteers, eight weeks from January to March. For each task, a coin decided whether the agent could be used, so each person is compared with themselves. The range just includes zero. Writing became much faster and reviews took longer, and the customer waits for both. The people with an agent also made smaller changes, as we had recommended, so the 14% is the effect of both. Defects within 30 days were 11 with the agent and 9 without, which tells us nothing. Before the start we had written down 10% as the mark for a wider use. The estimate passes it, and the range does not. We had not said which of the two counts, and we chose the stricter reading afterwards. For August both are required: the whole range below zero, and an estimate of at least 10%.
 
 ---
 
@@ -143,13 +143,14 @@ Kicker: The decision
 - We accept a risk nobody has measured
 
 ## What would change our mind
-- A gain in delivery, two quarters long
-- With reviews and defects included
+- A study of capacity itself
+- Demand, on-call, planning and repair
+- Agreed with the works council
 
 Source: [@sta-assumptions]
 
 Note:
-The supervisory board saw the slide, so it should see the correction, and I have written it on one page. The tax interface is a request of its own, because the colleague leaves whatever you decide. Four of the positions have only been blocked, so they can return this month. For three, the budget has been given to other areas. Finance proposes to return them with the next budget, and I would prefer it earlier. A plan with fewer people may be right one day. Then it should rest on delivery that has become faster and has stayed faster for two quarters.
+The supervisory board saw the slide, so it should see the correction, and I have written it on one page. The tax interface is a request of its own, because the colleague leaves whatever you decide. Four of the positions have only been blocked, so they can return this month. For three, the budget has been given to other areas. Finance proposes to return them with the next budget, and I would prefer it earlier. A plan with fewer people may be right one day. Then it should rest on a study of that question: how much work comes in, and who is on call, plans and repairs with fewer people. Faster delivery alone is not enough, and the result of August will not answer it either.
 
 ---
 

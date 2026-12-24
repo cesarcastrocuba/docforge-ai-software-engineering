@@ -35,3 +35,8 @@ sources:
     title: "Correct and incomplete: illustrative assumptions (cases/stance-and-evidence/assumptions.yaml)"
     publisher: "DocForge AI software engineering examples"
     date: "2026-12-24"
+  - id: sta-handbook-4-4
+    title: "AI Software Engineering Handbook, Section 4.4: Data, Licences and Confidentiality"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch04-principles-and-an-engineering-ai-stance.qmd"

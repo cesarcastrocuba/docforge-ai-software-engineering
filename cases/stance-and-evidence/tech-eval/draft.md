@@ -146,7 +146,7 @@ The weights were written down on 2 November, before the first run. **The public 
 
 The last four lines are the ones to remember. Agent C is the **serious second choice.** Its provider has announced a version for customers' own containers. Our contract ends in December 2027, and then the effort counts for less, since a new contract has to be made in any case. How much less is the question. If agent C runs in our container and uses our access to models, it comes close with the agreed weights, and **it leads as soon as the effort counts for less than about 12 points and not 20.** Both conditions are open today. Whoever compares again in 2027 should agree on this weight before the first run.
 
-**Is a change worth it for the cost?** The five teams start about 400 runs a week. Agent C would save 100 euros a week, about 5,000 a year. A change costs about 25 days of work, or 16,000 euros [@sta-assumptions].
+**Is a change worth it for the cost?** The five teams start about 400 runs a week. Agent C would save 100 euros a week, about 5,000 a year. A change costs about 25 days of work, or 16,000 euros [@sta-assumptions]. Two things are missing here: the prices of the licences, which agent C had not yet offered, and the 13 months for which we would pay two contracts. The second favours agent A until December 2027 and not beyond. The next comparison must contain both.
 
 # What a Solved Task Does Not Say {#sec-delivery}
 
@@ -174,7 +174,7 @@ A gain in total time is **probable and not proved**, since the range includes ze
 
 # Recommendation {#sec-recommendation}
 
-**Keep agent A as the common agent, and work on the repositories.** The 25 days that a change would cost pay for the descriptions and for the first two slow repositories. We ask for 27 more days for the other four, because their tests cost people time as well.
+**Keep agent A as the common agent, and work on the repositories.** The 25 days that a change would cost pay for the descriptions and for the first two slow repositories. We ask for 27 more days for the other four, because their tests cost people time as well. Our evidence for tests is one team, before and after. These days are therefore released only when the first two repositories show it: tests under ten minutes, and at least ten points more tasks solved at the first attempt [@sta-assumptions].
 
 ```diagram
 type: stats

@@ -56,6 +56,20 @@ An engineer reads one page: eight sentences, each with a reason. This document s
 
 The eight sentences apply to all 320 engineers. The approved tool is agent A for all of them. The checkout has 38 licences of its own, and the other teams receive theirs from the platform team [@sta-assumptions]. The checks run in the 40 repositories of the checkout, and other teams take them over by the end of the year. Until then there is a gap: a team outside the checkout that copies a calculation into its own repository meets no check. The enterprise policy on AI stands above this document and is not repeated here.
 
+| Standard | What it requires | Who checks it, and how |
+| :--- | :--- | :--- |
+| BUS-04 | A named person has read the change and says what could break | Reviewer; field in the template |
+| BUS-05 | A line in the commit if an agent wrote a substantial part | Author; a sample each quarter |
+| DAT-01 | Public and internal input: approved tool. Sensitive, such as fraud rules or unpatched weaknesses: only with the security office. Prohibited: credentials, data of customers and colleagues | Class stands in each repository |
+| DAT-02 | All calls to models pass the filter | Platform team; access to models |
+| TEC-01 | Internal code only in the approved tool | Platform team; others are blocked |
+| TEC-03 | Agents run in the container, without credentials and without a connection to production | Platform team; network rules |
+| TEC-04, TEC-06 | Each agent has an identity, an owner, an end date and no right to merge | Platform team; pipeline |
+| APP-03 | Calculating with `Money` or moving money needs a review by the payment team | Payment team; pipeline |
+| APP-05 | The expected values of a business rule come from a person | Checkout architect; mark on the test |
+
+: What the standards behind the sentences require [@sta-handbook-4-4] [@sta-handbook-4-6] [@sta-assumptions] {#tbl-requires}
+
 Questions go to one address, with an answer within two working days. In the first month there were 61, and in the sixth 14. After three months, 88% of the engineers said that they knew what they were allowed to do. Before, it had been 34% [@sta-handbook-4-6].
 
 <!-- standards -->
@@ -101,7 +115,7 @@ The agent worked for the storefront team, a neighbour that wanted a second curre
 
 : Six checks and what they rest on [@sta-handbook-4-6] [@sta-assumptions] {#tbl-blind}
 
-The last line has its own story. Before the identities existed, an engineer's script had let an agent merge 214 changes in 17 repositories, under the engineer's name and mostly at two in the morning. We had asked people which tools they used when they wrote code. The script did not write code when they did [@sta-handbook-1-6]. The background agent of the platform team, in contrast, has had an identity of its own since March 2026, and every one of its changes could be found at once.
+The last line has its own story. Before the identities existed, an engineer's script had let an agent merge 214 changes in 17 repositories, under the engineer's name and mostly at two in the morning. The branches were protected even then. The engineer, however, was one of the few with a right to pass the rule for updates of libraries, and the script had inherited it. That right was removed in October [@sta-assumptions]. We had asked people which tools they used when they wrote code. The script did not write code when they did [@sta-handbook-1-6]. The background agent of the platform team, in contrast, has had an identity of its own since March 2026, and every one of its changes could be found at once.
 
 **The question about commits at night** needed the agreement of the works council, which came on 14 July. It goes to the author alone: "Was this you, or a program?" No manager sees it, the answer is deleted after 30 days unless a program was found, and it may not be used to judge anybody [@sta-assumptions].
 
@@ -109,25 +123,28 @@ The last line has its own story. Before the identities existed, an engineer's sc
 
 **The new checks have limits too.** The type `Money` finds only what uses it. Amounts that are calculated as plain numbers remain invisible. A search on 12 July found 23 such places in six repositories. They are being converted, and until then they stand on a list that the check reads [@sta-assumptions].
 
-**How we test a check.** Once a quarter, somebody tries to get past it without bad intentions: rename a folder, move a function, add a branch, use a second tool. The result is written down. On 15 and 16 July, the four new checks were tried with 20 such changes. They stopped 18. One of the two others used an amount as a plain number. The other captured a payment a second time from outside `payment/`: it moved money and calculated nothing. Both are on the list of exemptions, with an owner and a date. The block on the network and the question about commits at night were not part of this test. They come first in October [@sta-assumptions].
+**How we test a check.** Once a quarter, somebody tries to get past it without bad intentions: rename a folder, move a function, add a branch, use a second tool. The result is written down. On 15 and 16 July, the four new checks were tried with 20 such changes. They stopped 18. One of the two others used an amount as a plain number. The other captured a payment a second time from outside `payment/`: it moved money and calculated nothing. The first is an exemption and the second a known gap (@sec-exemptions), each with an owner and a date. The block on the network and the question about commits at night were not part of this test. They come first in October [@sta-assumptions].
 
 # Phase-Out and Replacement {#sec-transitions}
 
 <!-- standards-transitions -->
 
-Three of the four deprecated checks run beside the new ones until 30 September and go on rejecting. The check on `payment/` still blocks, and a person from the payment team can now release the change. An agent may therefore propose one. **This check has a condition and no fixed end.** It stays until the new one also recognizes calls that move money without calculating, such as a second capture, and until a test has shown it. The payment team has planned that for 17 September; 30 September is the day on which we look, and not the day on which it goes. Protected branches stay after September as a second layer, because a missing right does not help if an agent uses the identity of a person. **Two checks at once cost some patience.** It costs less than discovering in August that the new one misses something.
+The four deprecated checks go on rejecting beside the new ones. Two of them, the filter in the tool and the test folders, end on 30 September. The check on `payment/` still blocks, and a person from the payment team can now release the change. An agent may therefore propose one. **This check has a condition and no fixed end.** It stays until the new one also recognizes calls that move money without calculating, such as a second capture, and until a test has shown it. The payment team has planned that for 17 September; 30 September is the day on which we look, and not the day on which it goes. Protected branches stay as a second layer, because a missing right does not help if an agent uses the identity of a person. **Two checks at once cost some patience.** It costs less than discovering in August that the new one misses something.
 
 # Exemptions {#sec-exemptions}
 
 | Exemption | Scope | Why | Owner | Ends |
 | :--- | :--- | :--- | :--- | :--- |
 | Tests by people for the old pricing module | One repository | Nobody knows all of its rules; tests record what it does today | Pricing team | 31 December 2027 |
-| Calls that move money without calculating, outside `payment/` | Three functions of the payment client, in all repositories | The new check does not see them. Until it does, the payment team reads a daily list of new callers | Payment team | 17 September 2027 |
 | Amounts as plain numbers | 23 places in six repositories | Conversion runs, two or three places a week | Payment team | 30 September 2027 |
 
 : Exemptions in force [@sta-assumptions] {#tbl-exemptions}
 
-An exemption has an end date and an owner. Without a new decision it ends on that day, and the check stops the next change. An urgent repair at night needs no exemption and has its own way: a second person on call approves, the reason is written into the change, and the payment team examines it by noon of the next working day. If they do not, the lead of the payment team and the head of engineering are told. Nobody takes back a repair without an examination.
+An exemption has an end date and an owner. Without a new decision it ends on that day, and the check stops the next change.
+
+**A known gap is something else.** Nobody has permitted it; the check cannot see it, and an end date alone would stop nothing. We have one: calls that move money without calculating, outside `payment/`. Until the check knows them, a search for the three functions of the payment client runs with every pull request and asks the payment team for a review before the merge. It is crude, since a renamed function would escape it. The payment team closes the gap by 17 September 2027. If it is late, the head of engineering decides, and the search goes on [@sta-assumptions].
+
+**Repairs at night.** An urgent repair needs no exemption and has its own way: a second person on call approves, the reason is written into the change, and the payment team examines it by noon of the next working day. If they do not, the lead of the payment team and the head of engineering are told. Nobody takes back a repair without an examination.
 
 # Governance and Review {#sec-governance}
 

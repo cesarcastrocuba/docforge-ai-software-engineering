@@ -110,7 +110,8 @@ in December 2026.
 
 - The common agent is neither the cheapest nor the first in a public ranking.
 - A gain of 14% is reported as "not proved", although it would have been welcome.
-- Old and new checks run side by side for ten weeks, and some changes are reported twice.
+- Old and new checks run side by side for ten weeks, two of them for longer, and some changes are
+  reported twice.
 
 ## What happened
 
