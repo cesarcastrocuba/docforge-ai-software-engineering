@@ -65,7 +65,7 @@ The 34 teams differ more from each other than from the checkout. Some have good 
 type: state-machine
 id: fig-stages
 title: "Four stages, with ways back"
-alt: "Four stages. Stage 1: assistants for individuals. Stage 2: delegated tasks. Stage 3: an adapted environment with rules and measurements. Stage 4: parallel and scheduled agents. A team moves forward when it shows that the conditions are met: from 1 to 2 with trusted tests and small tasks, from 2 to 3 with a measured state and owners for the rules, from 3 to 4 with a stable failure rate, a working stop and months of evidence. A trigger leads one stage back."
+alt: "Four stages. Stage 1: assistants for individuals. Stage 2: delegated tasks. Stage 3: an adapted environment with rules and measurements. Stage 4: parallel and scheduled agents. A team moves forward when it shows that the conditions are met: from 1 to 2 with trusted tests and two people who can explain each module, from 2 to 3 with a measured state and owners for the rules, from 3 to 4 with a stable failure rate, a working stop and months of evidence. A trigger leads one stage back."
 states:
   - {id: start, kind: initial, at: [0, 0]}
   - {id: s1, label: "1 Assistants", at: [0, 1]}
@@ -74,7 +74,7 @@ states:
   - {id: s4, label: "4 Parallel agents", at: [1, 1]}
 transitions:
   - {from: start, to: s1}
-  - {from: s1, to: s2, trigger: "tests trusted"}
+  - {from: s1, to: s2, trigger: "tests, two people"}
   - {from: s2, to: s1, trigger: "step back"}
   - {from: s2, to: s3, trigger: "rules owned"}
   - {from: s3, to: s2, trigger: "step back"}
@@ -114,12 +114,14 @@ Each line is a night, a weekend or a quarter that the 34 teams need not repeat.
 | Months | Plateau | Teams | Condition for the next step |
 | :--- | :--- | ---: | :--- |
 | January, February | Preparation | all 34 | Everybody knows the rules; data are available |
-| March to May | Wave 1 | 8 | Change failure rate not higher than before; two people can explain each module that agents change |
+| March to May | Wave 1 | 8 | Change failure rate not higher than before |
 | June to August | Wave 2 | 14 | Platform bears the load; community is active |
 | September to 9 November | Wave 3 | 12 | Each team has a multiplier |
 | From mid-November | No changes; evaluation | | Decision about the second year |
 
 : Plateaus [@ada-handbook-23-6] {#tbl-plateaus}
+
+**In every wave, a team enters stage two when two things are true:** its tests run without help, and two people can explain each module that agents change. The 21 teams without such tests begin with them (WP-12). This is work of their own areas, about four weeks for each team, and it is not in the 900,000 euros [@ada-assumptions].
 
 **A condition that is not met moves the wave and does not count as a delay.** This sentence was the hardest one to get through the board.
 
@@ -127,7 +129,7 @@ Each line is a night, a weekend or a quarter that the 34 teams need not repeat.
 
 ## Wave 1: what happened {#sec-wave1}
 
-Eight teams, March to May. The change failure rate was 4.1% before and 4.0% after. Seven reached stage two. One decided on stage one, since its system is replaced next year. Wave 2 began on 4 June as planned [@ada-assumptions].
+Eight teams, March to May. The change failure rate was 4.1% before and 4.0% after. Seven reached stage two and fulfilled both conditions. One decided on stage one, since its system is replaced next year. Wave 2 began on 4 June as planned [@ada-assumptions].
 
 ## Month seven: what happened {#sec-month7}
 
@@ -144,15 +146,17 @@ On Monday, 9 July, eight teams of the second wave began. In the same week, the p
 
 After three weeks, a multiplier in the merchandise team laid two runs beside each other, one from June and one from July. **The model had a different name.** The provider had set a new version as its default on the ninth. It had announced this by e-mail, to a collective address. Our tool was set to "latest" for 22 teams, because this was the default of the script with which it is installed. The script came from the checkout. There, somebody had changed the setting later, and nobody had thought of the script [@ada-handbook-23-6]. The gateway let it through, since it approves names, and "latest" was one [@ada-assumptions].
 
+**We had known this.** "Whether a provider changes what is behind a name, it does not see," says our reference architecture of July 2028. The sentence had an owner and no date. Nobody took it into version 1.0 of this plan.
+
 The new version was better. It took one of our sentences more literally: "Leave the code cleaner than you found it." With four altered lines, the share of rejected changes fell to 14% [@ada-handbook-23-6].
 
 **Our conditions had not helped.** The failure rate was unchanged, because the reviews had stopped the bad changes. The platform bore the load. The community was active, and it discussed the wrong question. We had asked of each wave whether the teams were ready. We had not asked whether the ground would stay where it was.
 
-| New condition for every wave | How it is checked |
+| New condition for every wave | What we do |
 | :--- | :--- |
-| Every version of models and tools is fixed in one place | A check in the pipeline refuses "latest" |
-| A new version runs through 60 tasks, then two teams, then everybody | A message two days in advance |
-| Ten of these tasks run every morning with the fixed version | Providers also change things under the same name |
+| Every version of models and tools is fixed in one place | The gateway accepts only exact versions, from 17 August. A check in the pipeline refuses "latest" |
+| A new version runs through 60 tasks, then two teams, then everybody | The platform team decides after each step and sends a message two days in advance |
+| Ten of these tasks run every morning with the fixed version | A fall by two tasks stops new versions and calls the platform team, since providers also change things under the same name |
 | Rejected changes above 25% for a week | Somebody compares two runs before anybody changes an instruction |
 
 : Added on 10 August [@ada-handbook-23-6]; the limit of 25% is ours [@ada-assumptions] {#tbl-new}
@@ -175,13 +179,14 @@ The new version was better. It took one of our sentences more literally: "Leave 
 
 : Budget [@ada-handbook-23-6] [@ada-assumptions] {#tbl-budget}
 
-Almost half is for the time of people. Six engineers can accompany twelve teams at the same time. This is why wave 2 has two groups: six teams in June and eight in July. **Month seven has cost about 95,000 euros** [@ada-handbook-23-6], almost all of it time, and it uses up the reserve nearly completely. We do not ask for more. If something else happens, wave 3 becomes smaller.
+Almost half is for the time of people. Of the 130,000 euros for the platform, 95,000 are for environments. The checkout needs about 100 euros for each engineer in a month. We expect half of this, because new teams begin with few runs [@ada-assumptions]. Six engineers can accompany twelve teams at the same time. This is why wave 2 has two groups: six teams in June and eight in July. **Month seven has cost about 95,000 euros** [@ada-handbook-23-6], almost all of it time, and it uses up the reserve nearly completely. We do not ask for more. If something else happens, wave 3 becomes smaller.
 
 # Dependencies and Risks {#sec-dependencies_and_risks}
 
 | Risk | What we do | What would tell us |
 | :--- | :--- | :--- |
 | The six engineers are missing in the checkout | At most three at the same time from one team | Lead time of the checkout |
+| Three people run a platform for 39 teams instead of five | Each area names who comes when its stop is pressed; a fourth person comes from operations in April | Requests older than five days |
 | Tests in 21 teams are too slow or missing | They begin with tests, and an agent helps with these | Share of runs that a team can check itself |
 | Confidence after month seven | A visit and an apology for the two teams that went back | Do they ask for a new date? |
 | A provider ends a version | A second model is tested each quarter | Morning tasks |

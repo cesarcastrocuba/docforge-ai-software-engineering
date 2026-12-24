@@ -9,7 +9,7 @@ ABB-07,Record of runs,abb,data,,"Who, what, with which versions, at what cost; o
 ABB-08,Stop,abb,business,,"Ends one run, one repository, one kind or everything",,current,On-call service
 SBB-01,Environments of a provider in our own cloud account,sbb,technology,ABB-01,"Bought; ready in 40 seconds",Container,current,Platform team
 SBB-02,One image for each kind of repository,sbb,technology,ABB-01,"Rebuilt daily and signed; also used on the computers of engineers",OCI image,current,Platform team
-SBB-03,Token broker,sbb,technology,ABB-02,"Own code; checks run and action and adds the credential",OpenID Connect,current,Platform team
+SBB-03,Token broker,sbb,technology,ABB-02,"Own code; gives a token for source control and adds every other credential itself",OpenID Connect,current,Platform team
 SBB-04,Network proxy,sbb,technology,ABB-03,"Separate lists for image build and for agents; reading and writing separately",HTTPS,current,Platform team
 SBB-05,Internal register with two instances,sbb,technology,ABB-04,"No way around it; packages wait for 30 days",Checksums,current,Platform team
 SBB-06,Model gateway of the company,sbb,application,ABB-05,"Shared with the systems for customers",HTTPS,current,AI platform team

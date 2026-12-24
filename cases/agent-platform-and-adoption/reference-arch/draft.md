@@ -67,7 +67,7 @@ After the first year with agents, each team had its own set-up. A survey found [
 
 # Principles Applied {#sec-principles_applied}
 
-1. **Nothing worth stealing.** No permanent secret is in an environment. A token lives for an hour at most [@ada-handbook-19-2].
+1. **Nothing worth stealing.** No permanent secret is in an environment. A token lives for an hour at most [@ada-handbook-19-2]. One token is in the environment, for source control, since the tools there need it. The broker keeps all others.
 2. **A safeguard that fails, fails closed.** If it cannot answer, the run stops and says why. This principle was added on 28 April.
 3. **What happens is written down elsewhere.** An agent cannot change its own record [@ada-handbook-19-5].
 4. **The proper way is the quickest.** If it is not, people find another one, and they are right.
@@ -115,7 +115,7 @@ This table did not exist in version 1.0. An incident in March wrote it.
 | :--- | :--- | :--- | :--- |
 | Environments | No unattended run starts. People work on their own computers, with the same image | Everybody | Twice a year |
 | Broker | No run starts; running ones lose their rights within an hour | Everybody | Monthly, together with the stop |
-| Register | The build fails and names the reason. **Never another source** | The run | One instance is switched off each quarter |
+| Register | The build fails and names the reason. **Never another source** | The run | Both are blocked for a test run each month, and the build must fail. One is switched off each quarter |
 | Network proxy | No way out | The run | Monthly |
 | Model gateway | The run waits for ten minutes and ends | The run | With the exercises of the gateway |
 | Catalogue | The run gets no tool that is not in its own repository | The run | Monthly |
@@ -126,7 +126,7 @@ This table did not exist in version 1.0. An incident in March wrote it.
 
 The register is the block at which it happened. In the seventh week, it was slow, and somebody added a line: after five seconds, ask the public one. It was meant for a day and stayed for eleven [@ada-handbook-19-6].
 
-**What the gateway does not do.** It approves models by name. Whether a provider changes what is behind a name, it does not see.
+**What the gateway does not do.** It approves models by name. Whether a provider changes what is behind a name, it does not see. This gap is known and has no date yet; its owner is the AI platform team.
 
 # Architecture Building Blocks {#sec-architecture_building_blocks}
 
@@ -194,7 +194,7 @@ A repository conforms when five questions have the answer yes. A script answers 
 
 # Governance {#sec-governance}
 
-**A change to the image, the lists or the register needs a second person** when it touches the network or packages [@ada-handbook-19-6]. The line of March had been a change to the image, and one person was enough.
+**A change to the image, the lists, the broker or the register needs a second person** when it touches the network or packages [@ada-handbook-19-6]. The line of March had been a change to the image, and one person was enough.
 
 A setting "for a day" gets a date in the file. When the date has passed, the build of the image breaks. The platform team reads the list of these settings every Friday. On 7 July, it has two entries [@ada-assumptions].
 

@@ -11,3 +11,5 @@ T-09,model,I,Code goes to a model that is not approved,low,medium,One address fo
 T-10,engineer,E,A run uses the rights of the person who started it,medium,high,Own identity for agents; rights from the kind of task; local work without the broker stays open,accepted,medium
 T-11,broker,E,Whoever controls the broker issues rights for all 40 repositories,low,high,Signing key in a key service and changed every 90 days; second person for changes; alarm on tokens without a task,mitigated,medium
 T-12,scm,T,A harmful change of an agent is merged because its reviewer overlooks it,medium,high,Review by a person who has not commissioned it; two for the red class; checks that agents cannot change,mitigated,medium
+T-13,build,T,A component with malicious code enters the image and so reaches every run,low,high,Own list of hosts for the build; components pinned with a checksum and older than 30 days; image signed; yesterday's image kept,mitigated,medium
+T-14,env,T,The answer of a tool contains an instruction,medium,medium,Tools only from the catalogue; owner and check for each; reading tools without any right to write,mitigated,medium

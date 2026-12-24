@@ -8,7 +8,7 @@ assumptions:
     why: "The handbook gives months and durations, and no years."
     status: proposed
   - id: platform
-    value: "Behaviour of the blocks in a failure and their tests; names and owners of the building blocks; a second token for one run in 25; goals of 60 seconds, 5%, 90% and 5,000 euros; half of the failed runs wait for a database, three in a hundred avoid the platform; variations with runs of four hours and special hardware; record kept for 12 months; provisional agreement on the names in the record; approval of models by name; settings for a day with a date, two of them on 7 July; no records before the platform"
+    value: "Behaviour of the blocks in a failure and their tests; names and owners of the building blocks; a second token for one run in 25; goals of 60 seconds, 5%, 90% and 5,000 euros; half of the failed runs wait for a database, three in a hundred avoid the platform; variations with runs of four hours and special hardware; record kept for 12 months; provisional agreement on the names in the record; approval of models by name, with an owner and no date; one token in the environment; settings for a day with a date, two of them on 7 July; no records before the platform"
     used_in: [case, reference-arch]
     why: "The handbook gives the blocks, four measures and the decisions, and no goals."
     status: proposed
@@ -18,7 +18,7 @@ assumptions:
     why: "The handbook gives the order of events, 37 minutes, 25 minutes, three hours and 14 runs."
     status: proposed
   - id: adoption
-    value: "Answers of the 34 teams to three questions; result of wave 1 with 4.1 and 4.0%; one team that stays at stage one; split of the budget and of the spending; limit of 25% for rejected changes; risks; two people for each module at the 29 teams; 3.6 for the understanding of the code; 18% without a change and 26 calls; reasons of those who were called; the two teams that went back; 380,000 euros for the second year and their split; 550,000 euros of working time for practice, at the hourly rate of Section 22.6; two groups in wave 2"
+    value: "Answers of the 34 teams to three questions; result of wave 1 with 4.1 and 4.0%; one team that stays at stage one; split of the budget and of the spending; limit of 25% for rejected changes; risks; two people for each module at the 29 teams; 3.6 for the understanding of the code; 18% without a change and 26 calls; reasons of those who were called; the two teams that went back; 380,000 euros for the second year and their split; 550,000 euros of working time for practice, at the hourly rate of Section 22.6; two groups in wave 2; tests in 21 teams, four weeks each; 95,000 euros for environments at half the use of the checkout; a fourth person for the platform; platform paid until 30 June 2030; rework in waves 1 and 2"
     used_in: [roadmap, deck]
     why: "The handbook gives the waves, their conditions, the total and the results after twelve months."
     status: proposed

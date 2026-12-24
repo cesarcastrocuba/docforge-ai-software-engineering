@@ -103,7 +103,7 @@ items:
 Source: [@ada-handbook-23-6]
 
 Note:
-The survey was open to people who wanted to be called, and all who said "worse" had agreed to it. There were 26 of them. The most frequent reason was not fear for the job. It was: I only read code now, and I used to write it. The second was that reviews are not planned as work. We can do something about the second one at once. For the first one, each engineer has two hours of practice a month, as in the checkout.
+The survey had no names. Whoever wanted a call could leave a number, and everybody who said "worse" did. There were 26 of them. The most frequent reason was not fear for the job. It was: I only read code now, and I used to write it. The second was that reviews are not planned as work. We can do something about the second one at once. For the first one, each engineer has two hours of practice a month, as in the checkout.
 
 ---
 
@@ -132,11 +132,11 @@ Kicker: What we do not know
 
 ## Does it last?
 - Rework after 30 days
-- Known for wave 1 only
-- Next figures in April
+- Unchanged in waves 1 and 2
+- Wave 3 known in April
 
 ## Who still understands the code?
-- Checkout: 4.1 of 5, then 3.8
+- Checkout: 4.1 of 5, down to 3.2, now 3.9
 - First survey of the 34 teams: 3.6
 - No value from before
 
@@ -166,14 +166,14 @@ Kicker: The decision
 - The next report in July
 
 ## If you say no
-- The platform goes on
-- Accompanying ends
-- We expect the gain to shrink, and cannot say how much
+- The platform is paid until 30 June
+- Then each area pays or stops
+- Accompanying ends now
 
 Source: [@ada-assumptions]
 
 Note:
-Please approve all three points or none. The practice is not in the 380,000. It is working time of the areas: 282 engineers, 24 hours a year each. I say it here so that nobody finds it later. The third point needs your support. In the checkout, somebody once made the number of runs a goal. The runs rose by 210% and the merged changes by 3%. If one of you wants to know whether an area uses agents enough, please ask what has become better there. I will answer that gladly. No figure about a person exists, and this is written into the agreement with the works council.
+If you say no, I expect the gain to shrink, and I cannot say how much. The 90,000 euros for people pay for two engineers, half of their time, who accompany teams and test new versions. Please approve all three points or none. The practice is not in the 380,000. It is working time of the areas: 282 engineers, 24 hours a year each. I say it here so that nobody finds it later. The third point needs your support. In the checkout, somebody once made the number of runs a goal. The runs rose by 210% and the merged changes by 3%. If one of you wants to know whether an area uses agents enough, please ask what has become better there. I will answer that gladly. We make no figures about persons. The record of runs knows who started them, for security only, and the agreement with the works council forbids any other use.
 
 ---
 

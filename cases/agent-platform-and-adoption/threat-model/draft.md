@@ -27,7 +27,7 @@ document_control:
     - version: "1.1.0"
       date: "2028-04-28"
       author: "Security engineer for the platform"
-      changes: "After the incident of 14 March: T-02, T-11 and T-12 added; T-01 and T-03 described anew; each safeguard with its behaviour in a failure"
+      changes: "After the incident of 14 March: T-02 and T-11 to T-14 added; T-01 and T-03 described anew; each safeguard with its behaviour in a failure"
 ---
 
 # Scope and Assets {#sec-scope_and_assets}
@@ -47,7 +47,7 @@ The present model treats the place where all agents run, and it asks one questio
 
 : Assets [@ada-assumptions] {#tbl-assets}
 
-Customer data are not on this list, since there are none in the environments. This is the first rule of the platform [@ada-handbook-19-2].
+Customer data are not on this list, since there are none in the environments. This is the first rule of the platform [@ada-assumptions].
 
 # Data-Flow Diagram {#sec-data_flow_diagram}
 
@@ -55,35 +55,38 @@ Customer data are not on this list, since there are none in the environments. Th
 type: dataflow
 id: fig-dfd
 title: "A run and its ways out"
-alt: "An engineer sends a task to the broker, which gives a token for one hour to the environment. The environment is created from the image. It exchanges code with source control, prompts with the model gateway, and asks the internal register for packages. The register gets packages from the public register. The environment writes to the record, which alarms the on-call service."
+alt: "An engineer sends a task to the broker, which gives a token for one hour to the environment of the agent. The image build takes components from public sources and writes a signed image each day, from which the environment is created. The agent gets packages from the internal register, which takes them from public sources after 30 days. It sends prompts to the model gateway and pushes a branch through the network proxy to source control. Its steps go to the record, which alarms the on-call service."
 elements:
   - {id: engineer, kind: external, label: "Engineer", at: [0, 0]}
   - {id: broker, kind: process, label: "1. Broker", at: [0, 1]}
-  - {id: scm, kind: process, label: "2. Source control", at: [0, 2]}
+  - {id: record, kind: store, label: "D2 Record of runs", at: [0, 2]}
+  - {id: oncall, kind: external, label: "On-call service", at: [0, 3]}
   - {id: image, kind: store, label: "D1 Image", at: [1, 0]}
-  - {id: env, kind: process, label: "3. Agent", at: [1, 1]}
-  - {id: model, kind: external, label: "Model gateway", at: [1, 2]}
-  - {id: public, kind: external, label: "Public register", at: [2, 0]}
-  - {id: register, kind: process, label: "4. Internal register", at: [2, 1]}
-  - {id: record, kind: store, label: "D2 Record of runs", at: [2, 2]}
-  - {id: oncall, kind: external, label: "On-call service", at: [3, 2]}
+  - {id: env, kind: process, label: "2. Agent", at: [1, 1]}
+  - {id: proxy, kind: process, label: "4. Network proxy", at: [1, 2]}
+  - {id: scm, kind: external, label: "Source control", at: [1, 3]}
+  - {id: build, kind: process, label: "5. Image build", at: [2, 0]}
+  - {id: register, kind: process, label: "3. Internal register", at: [2, 2]}
+  - {id: model, kind: external, label: "Model gateway", at: [2, 3]}
+  - {id: public, kind: external, label: "Public sources", at: [2, 1]}
 boundaries:
   - {id: envb, label: "Environment of one run", contains: [env]}
 relations:
   - {from: engineer, to: broker, label: "Task"}
   - {from: broker, to: env, label: "Token, 1 hour"}
-  - {from: image, to: env, label: "Tools, settings"}
-  - {from: env, to: scm, label: "Branch"}
-  - {from: scm, to: env, label: "Code"}
+  - {from: image, to: env, label: "Tools"}
+  - {from: env, to: proxy, label: "Branch"}
+  - {from: proxy, to: scm, label: "Branch"}
   - {from: env, to: model, label: "Prompt"}
-  - {from: model, to: env, label: "Answer"}
-  - {from: register, to: env, label: "Package, if pinned"}
+  - {from: register, to: env, label: "Package"}
   - {from: public, to: register, label: "Older than 30 days"}
+  - {from: public, to: build, label: "Components"}
+  - {from: build, to: image, label: "Signed, daily"}
   - {from: env, to: record, label: "Steps, hosts"}
   - {from: record, to: oncall, label: "Alarm"}
 ```
 
-@fig-dfd shows the ways as they are meant to be. From 3 to 14 March, there was one more, from the environment straight to the public register. No diagram showed it.
+@fig-dfd shows the ways as they are meant to be. From 3 to 14 March, there was one more, from the environment straight to the public register. No diagram showed it. Code, answers and the catalogue of tools come back on the same ways and are left out. The case that an engineer runs an agent's branch on their own computer stays in the older model.
 
 # Trust Boundaries {#sec-trust_boundaries}
 
@@ -98,7 +101,7 @@ relations:
 
 # Threats {#sec-threats}
 
-Twelve threats, in order of their risk. T-02 describes what we did to ourselves. T-11 and T-12 are new as well: the incident made us ask what else we had taken for granted. T-01 and T-03 stood in version 1.0 with a likelihood of "medium" and "low".
+Fourteen threats, in order of their risk. T-02 describes what we did to ourselves. T-11 to T-14 are new as well: the incident made us ask what else we had taken for granted. T-01 and T-03 stood in version 1.0 with a likelihood of "medium" and "low".
 
 <!-- threat-table -->
 
@@ -116,7 +119,7 @@ nodes:
   - {id: foot, label: "Get into the environment", parent: goal}
   - {id: out, label: "Find a way out", parent: goal}
   - {id: pkg, label: "Package with an installation script", parent: foot, feasibility: high, mitigations: ["30 days; scripts off; no second source"]}
-  - {id: text, label: "Foreign text instructs the agent", parent: foot, feasibility: high, mitigations: ["No way out, no secret"]}
+  - {id: text, label: "Foreign text instructs the agent", parent: foot, feasibility: high, mitigations: ["Few rights; lists; own runs for foreign text"]}
   - {id: host, label: "Send to an unknown host", parent: out, feasibility: high, mitigations: ["List of hosts"]}
   - {id: upload, label: "Upload to a permitted register", parent: out, feasibility: medium, mitigations: ["Lists by direction; alarm"]}
   - {id: push, label: "Push to a foreign organization", parent: out, feasibility: medium, mitigations: ["Proxy knows our organization"]}
@@ -159,7 +162,7 @@ In version 1.0, each safeguard had a purpose. Now it also has an answer to the q
 
 : Open or closed [@ada-handbook-19-6] [@ada-assumptions] {#tbl-open}
 
-**Four of six were open.** Three of them met on 14 March. We found the fourth, the record, only when we asked the question for each line.
+**Four of six were open.** Three of them met on 14 March. We found the fourth, the record, only when we asked the question for each line. And the list of hosts was closed on paper: in three repositories, the test of 26 April found a way around it.
 
 ## What it costs to be closed {#sec-closed}
 
@@ -173,6 +176,7 @@ If the register fails, 40 repositories cannot build. This is why it received a s
 | T-06 | Medium | A run whose task is foreign text has no token. But every run reads the texts in its packages, and it has one. Persuasion is possible there, and the lists limit what it can do | Security lead, until 28 October |
 | T-11 | Medium | Three people run the broker, and any of them could change it with a second one | Security lead, until 28 October |
 | T-12 | Medium | A reviewer can overlook something | Head of engineering, until 28 October |
+| T-13, T-14 | Medium | We trust what we have not written: components and tools | Security lead, until 28 October |
 | T-10 | Medium | On a computer of an engineer, an agent has the rights of the engineer | Head of engineering, until the survey in July |
 
 : What remains {#tbl-residual}
@@ -191,8 +195,8 @@ If the register fails, 40 repositories cannot build. This is why it received a s
 | Upload from an environment to the public register | 12 April | Refused; alarm after 40 seconds |
 | Stop for one repository, pressed by an engineer of the ordering team | 19 April | Tokens withdrawn after 20 seconds, all runs ended after 50 |
 | Harmless package with an installation script | 19 April | Not installed: too new. After an exception: installed, script not run |
-| Proxy switched off | 26 April | Three of 40 images still found a way. Repaired on the same day |
+| Proxy switched off | 26 April | Runs in three of the 40 repositories still found a way, through an old image. Repaired on the same day |
 
 : Tests since the incident [@ada-assumptions] {#tbl-tests}
 
-The last line is the reason why the tests are repeated. **We had asked the question on paper, and three images answered differently.** The stop, the proxy and the record are tested monthly from now on, and the whole series again in October.
+The last line is the reason why the tests are repeated. **We had asked the question on paper, and three repositories answered differently.** The register, the stop, the proxy and the record are tested monthly from now on, and the whole series again in October.
