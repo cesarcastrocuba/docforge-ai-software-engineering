@@ -41,7 +41,7 @@ document_control:
 
 The pricing module calculates prices for the stores, the shop and the wholesale business. It dates from 2006 and consists of 84,000 lines and 310 database procedures. Support for its runtime ends on 31 January 2030 [@pri-handbook-18-6] [@pri-assumptions]. A review in November 2028 called this the most urgent finding on prices, together with a second one: of the two engineers who know the module, one retires in the spring.
 
-**The plan has two parts.** First, we find out what the module does (November to April). Then we replace it in eight slices (May to October). Version 1.0 permitted the first part and the building of slices 1 and 2, without a switch. This version contains the results and asks for the switches. Slice 1 is built, calculates along since 23 April and has its branches in the drawers. Slice 2 is being built since 19 March, with two more people for ten weeks, paid from the reserve.
+**The plan has two parts.** First, we find out what the module does (November to April). Then we replace it in eight slices (May to October). Version 1.0 permitted the first part and the building of slices 1 and 2, without a switch. This version contains the results and asks for the switches. Slice 1 is built, calculates along since 23 April and has its branches in the drawers. Slice 2 is being built since 19 March, with two more people for ten weeks. This costs 110,000 euros. The reserve of 90,000 is used up by it, and the head of engineering has approved the other 20,000 with this version.
 
 **Not included:** new kinds of price, which wait until the end; the choice of prices by the department; the database of articles. During the peak season, the calculation of prices is not changed [@pri-handbook-18-6]. For us, this means from 16 November 2029 to 6 January 2030. The prices themselves change every day.
 
@@ -99,7 +99,7 @@ A rewrite had been estimated at 2.4 million in 2022 and rejected [@pri-handbook-
 | Writing: eight slices, among it 30,000 for agents | 170,000 | 15% |
 | Proving: recording, comparison, calculating along | 330,000 | 30% |
 | Introducing: facade, switches, operation of both, support until January 2031 | 240,000 | 22% |
-| Reserve | 90,000 | 8% |
+| Reserve; committed to slice 2 since March | 90,000 | 8% |
 | **Total** | **1,100,000** | **100%** |
 
 : Budget [@pri-handbook-18-6] [@pri-assumptions] {#tbl-budget}
@@ -127,7 +127,9 @@ The first slice is small and leads through everything. **The second has the grea
 
 : Slices, rules and dates [@pri-assumptions] {#tbl-slices}
 
-A slice that is not accepted moves by three weeks, and the following ones move with it. **The last possible date is 13 November.** After this, changes are frozen, and what is missing waits until January. The old module can carry it, because support has been bought until 31 January 2031.
+Slices 3 to 8 are built by the four engineers of the pricing team, two slices at a time, each in about six weeks. They need less time than slice 2, because each has half of its rules or fewer and uses the parts that slices 1 and 2 have built. Slice 6 has 52 rules and gets eight weeks.
+
+A slice that is not accepted moves by three weeks, and the following ones move with it. **The plan can bear one such delay.** After a second one, slice 8 waits until January. **The last possible date is 13 November.** After this, changes are frozen, and what is missing waits until January. The old module can carry it, because support has been bought until 31 January 2031.
 
 <!-- migration-waves -->
 
@@ -147,7 +149,7 @@ A slice that is not accepted moves by three weeks, and the following ones move w
 type: dataflow
 id: fig-side
 title: "Both calculate, and one answers"
-alt: "A request for a price goes to the facade. The facade asks the module that has the authority for this slice and returns its price. It sends the same request to the other module, whose answer goes only to the comparison. The comparison writes differences with their cause to a list that the department reads."
+alt: "A request for a price goes to the facade. The facade asks the module that answers for this article and returns its price. It sends the same request to the other module, whose answer goes only to the comparison. The comparison writes differences with their cause to a list that the department reads."
 elements:
   - {id: caller, kind: external, label: "Stores, shop, wholesale", at: [0, 0]}
   - {id: facade, kind: process, label: "Facade with switch", at: [0, 1]}
@@ -168,7 +170,7 @@ relations:
   - {from: list, to: dep, label: "To decide"}
 ```
 
-1. **Tuesday, 07:00:** the last comparison is green. The authority for the prices of this slice moves to the new module, and the old one receives copies from then on.
+1. **Tuesday, 07:00:** the last comparison is green. The authority for the data of this slice moves to the new module, and the old one receives copies from then on. Which module answers is decided for each article until 11:00.
 2. **07:15:** the new module answers for 5% of the articles. Each article has one price at any time.
 3. **09:00:** 50% of the articles, if no difference is without a cause.
 4. **11:00:** all articles. The old module calculates along for two weeks, and the prices are compared.
@@ -221,7 +223,7 @@ By hand, we have added cases for the end of the year, both changes of clocks, th
 | :--- | :--- | :--- |
 | A rule stands neither in the code as we read it nor in anybody's memory | Calculating along; a year with the old module | We learn of it in operation |
 | The department agrees to everything because it is tired | Portions of 20; every tenth question has an answer we know to be wrong | Watched each month |
-| Slice 2 takes longer than three weeks | It comes early, and there are 90,000 euros in reserve | Slices 7 and 8 could move to January |
+| Slice 2 takes longer than three weeks | It comes early, and two more people help until 25 May | Slices 7 and 8 could move to January |
 | Prices are right and the business is wrong | Figures of the business every evening | Somebody has to read them |
 
 : Risks [@pri-assumptions] {#tbl-risks}

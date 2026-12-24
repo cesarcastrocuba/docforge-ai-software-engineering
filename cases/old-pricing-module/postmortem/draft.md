@@ -54,7 +54,7 @@ What saved the day was a decision that two of us had wanted to save money on: th
 
 <!-- postmortem-metrics -->
 
-Resolving includes the freeze for Christmas: until 15 January, the old module answered for slice 8.
+Resolving includes the freeze for Christmas: until January, the old module answers for slice 8.
 
 <!-- standards -->
 
@@ -70,7 +70,7 @@ Resolving includes the freeze for Christmas: until 15 January, the old module an
 
 : Impact; the limit and the customers without an offer are ours [@pri-assumptions] {#tbl-impact}
 
-**All orders were delivered at the price shown** [@pri-handbook-18-6]. The head of the pricing department decided this at a quarter past twelve. For the 2,900 who came too late, the offer was repeated in January, with a limit [@pri-assumptions].
+**All orders were delivered at the price shown** [@pri-handbook-18-6]. The head of the pricing department decided this at a quarter past twelve. For the 2,900 who came too late, the offer will be repeated in January, with a limit [@pri-assumptions].
 
 # Contributing Factors {#sec-contributing_factors}
 
@@ -91,7 +91,9 @@ Resolving includes the freeze for Christmas: until 15 January, the old module an
 
 # Root Causes {#sec-root_causes}
 
-**We treated "not seen" as if it were "not there".** The recording and the logs together covered January to September. The branch lives in November. No amount of care inside these months could have shown it.
+**We treated "not seen" as if it were "not there".** The recording and the logs together covered January to September. The branch lives in November. No observation inside these months could have shown it.
+
+**But people could have.** The 436 branches were known on 18 March. The engineer who knew type K retired on 29 March, and the list of the 19 was written in October. He had a contract for up to 20 hours after that, of which six had been used. His colleague was there until the end and was not asked either. And when agents extracted 412 rules, this line was not among them, because no recorded request had reached it [@pri-assumptions]. Three times, the knowledge was in the house, and no step of the plan sent the question to it.
 
 **A question was written as a result.** The retired engineer had been asked 340 questions. "Type K? Of course," he said on the telephone. "Why did nobody ask me?" The report had marked the branch as a result, and nobody asks about a result [@pri-handbook-18-6].
 
@@ -127,7 +129,7 @@ The engineer on duty switched back alone, 18 minutes after the call. The plan ha
 | :--- | :--- | :--- | :--- |
 | Add the limit to the new module at once | Back on the plan | A change of prices during the freeze, in a hurry | Rejected |
 | Switch all eight slices back | Everything proved for years | Seven more switches on the strongest day of the year, without a sign of an error. Each one stays possible within a minute | Rejected |
-| **Slice 8 stays with the old module until January** | Proved, no change during the peak | The end of the project moves by almost seven weeks | Chosen |
+| **Slice 8 stays with the old module until January** | Proved, no change during the peak | The end of the project moves by more than seven weeks | Chosen |
 
 : Options on 30 November [@pri-assumptions] {#tbl-options}
 
