@@ -38,7 +38,7 @@ items:
 Source: [@sta-handbook-3-6]
 
 Note:
-24 volunteers, eight weeks from January to March. For each task, a coin decided whether the agent could be used, so each person is compared with themselves. The range just includes zero. Writing became much faster and reviews took longer, and the customer waits for both. Defects within 30 days were 11 with the agent and 9 without, which tells us nothing.
+24 volunteers, eight weeks from January to March. For each task, a coin decided whether the agent could be used, so each person is compared with themselves. The range just includes zero. Writing became much faster and reviews took longer, and the customer waits for both. The people with an agent also made smaller changes, as we had recommended, so the 14% is the effect of both. Defects within 30 days were 11 with the agent and 9 without, which tells us nothing.
 
 ---
 
@@ -62,7 +62,7 @@ People with an agent divided their work into smaller parts because we had recomm
 <!-- layout: content -->
 <!-- condensed: keep -->
 Kicker: How it travelled
-# Four correct steps ended in a wrong plan
+# One correct line, one wrong word, seven positions
 
 ```diagram
 type: steps
@@ -79,7 +79,7 @@ items:
 Source: [@sta-assumptions]
 
 Note:
-Nobody lied. The report was correct in every line, and the person who prepared the slide quoted it correctly. My mistake was the form. I published a number that can be misunderstood, without a sentence beside it. A number that can be misunderstood will be, if it is welcome. It took until the works council asked.
+Nobody lied. The report was correct in every line. The slide turned "merged pull requests" into "output", and that one word is the whole error. But I had made it easy. I published a number that can be misunderstood, without a sentence beside it. A number that can be misunderstood will be, if it is welcome. It took until the works council asked.
 
 ---
 
@@ -98,9 +98,9 @@ Kicker: What must not be concluded
 - People who did not volunteer
 
 ## We know
-- Writing is a small part of the way
-- Reviews need experienced people
-- They are the bottleneck now
+- Half of the gain in writing is lost later
+- Reviews take 31% longer
+- They need people who know the system
 
 Source: [@sta-handbook-3-6]
 
@@ -111,11 +111,11 @@ The heading is the sentence that should have been on page one of my report. If a
 
 <!-- layout: comparison -->
 Kicker: What would bring the gain
-# The way after writing is where the time is
+# The next gain lies after writing
 
 | Measure | Evidence of our own | State |
 | :--- | :--- | :--- |
-| Smaller changes | Reviews are the longest wait | Trial in two teams |
+| Smaller changes | Reviews take 31% longer | Trial in two teams |
 | Fast, reliable tests | 31% to 57% solved at the first attempt | Six repositories |
 | Descriptions of our own frameworks | 8 to 12 points more tasks solved | Five frameworks done |
 | Another, better agent | No clear difference between three | Not now |
@@ -135,11 +135,11 @@ Kicker: The decision
 - All seven positions back in the plan
 - Four can be filled at once
 - Three from October 2028 at the latest
+- Two weeks for a handover of the tax interface
 
 ## If you say no
-- Reviews get longer, not shorter
-- The tax interface has nobody
-- We cannot say what else breaks
+- Fewer people for longer reviews
+- We accept a risk nobody has measured
 
 ## What would change our mind
 - A gain in delivery, two quarters long
@@ -148,7 +148,7 @@ Kicker: The decision
 Source: [@sta-assumptions]
 
 Note:
-Four of the positions have only been blocked, so they can return this month. For three, the budget has been given to other areas. Finance proposes to return them with the next budget, and I would prefer it earlier. A plan with fewer people may be right one day. Then it should rest on delivery that has become faster and has stayed faster for two quarters.
+The tax interface is a request of its own, because the colleague leaves whatever you decide. Four of the positions have only been blocked, so they can return this month. For three, the budget has been given to other areas. Finance proposes to return them with the next budget, and I would prefer it earlier. A plan with fewer people may be right one day. Then it should rest on delivery that has become faster and has stayed faster for two quarters.
 
 ---
 
@@ -171,7 +171,7 @@ Kicker: What we have changed
 Source: [@sta-handbook-3-6]
 
 Note:
-These rules are in our standards since June. The third card is a request to you. I will answer within a day, and usually within an hour. No person can be identified in any of our data, as we promised to the works council before we began.
+I follow these rules since June, and they enter our standards on 23 July. The third card is a request to you. I will answer within a day, and usually within an hour. No person can be identified in any of our data, as we promised to the works council before we began.
 
 ---
 

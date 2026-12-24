@@ -13,7 +13,7 @@ assumptions:
     why: "The handbook says that three agents were tested with 48 tasks and that the first of the public list came last, since 14 tasks concerned an internal framework."
     status: proposed
   - id: comparison
-    value: "Three attempts per task; solved runs 84, 75 and 87 of 144, then 100, 92 and 99; 42 runs with the framework; 16 tasks kept aside with 27 and 32 of 48; ranges from pairs of tasks; nine tasks judged by the business; 1.10, 2.90 and 0.85 euros for a run; 11, 26 and 9 minutes; three days for the two pages"
+    value: "Three attempts per task; solved runs 84, 75 and 87 of 144, then 100, 92 and 99; 42 runs with the framework; 16 tasks kept aside with 27 and 32 of 48; ranges from pairs of tasks; nine tasks judged by the business; changes written by agent A left out; 1.10, 2.90 and 0.85 euros for a run; 11, 26 and 9 minutes; three days for the two pages"
     used_in: [tech-eval, deck]
     why: "The handbook gives an improvement of 8 to 12 points for all three."
     status: proposed
@@ -23,12 +23,12 @@ assumptions:
     why: "A technology evaluation needs them; the handbook gives none."
     status: proposed
   - id: standards
-    value: "The 25 standards with owners, status and review dates; 17 of them in the first version; new checks and the old ones beside them until 30 September; 23 places with plain numbers in six repositories; 20 attempts to get past the checks, 18 stopped; exemptions; pilot for 400 changed lines; target of 85% who know the rules"
+    value: "The 25 standards with owners, status and review dates; 17 of them in the first version; new checks and the old ones beside them until 30 September; 23 places with plain numbers in six repositories; 20 attempts to get past the checks, 18 stopped; exemptions and their owners; way for urgent repairs; question about commits at night with the agreement of the works council on 14 July 2027; pilot for 400 changed lines; target of 85% who know the rules"
     used_in: [case, tech-standards]
     why: "The handbook gives the eight sentences, their support and the rewritten last one, and says that two other sentences had also been tied to places."
     status: proposed
   - id: deck
-    value: "Dates of report, slide and question; order of the arguments; proposal for the seven positions; five frameworks described; trial of smaller changes in two teams"
+    value: "Dates of report, slide and question; order of the arguments; proposal for the seven positions; five frameworks described; trial of smaller changes in two teams; two weeks for a handover"
     used_in: [deck]
     why: "The handbook gives the experiment, the 40%, the seven positions and the rules for reports."
     status: proposed

@@ -19,6 +19,8 @@ document_control:
   reviewers:
     - "Checkout architect"
     - "Payment team"
+    - "Platform team"
+    - "Security office"
     - "Legal department"
     - "Works council"
     - "Data protection officer"
@@ -32,7 +34,7 @@ document_control:
     - version: "2.0.0"
       date: "2027-07-23"
       author: "Checkout architect"
-      changes: "After the wrong partial refunds of June: the sentence on payment code follows the type Money and no longer a folder; three other checks replaced for the same reason; each check names what would make it blind"
+      changes: "After the wrong partial refunds of June: the sentence on payment code follows the type Money and no longer a folder; three other checks replaced for the same reason; each check, old and new, names what would make it blind"
 ---
 
 # Purpose and Scope {#sec-purpose}
@@ -52,7 +54,7 @@ An engineer reads one page: eight sentences, each with a reason. This document s
 
 : The eight sentences since 23 July 2027; the last one is new [@sta-handbook-4-6] [@sta-assumptions] {#tbl-sentences}
 
-The eight sentences apply to all 320 engineers. The checks run in the 40 repositories of the checkout, and other teams take them over by the end of the year. The enterprise policy on AI stands above this document and is not repeated here.
+The eight sentences apply to all 320 engineers. The checks run in the 40 repositories of the checkout, and other teams take them over by the end of the year. Until then there is a gap: a team outside the checkout that copies a calculation into its own repository meets no check. The enterprise policy on AI stands above this document and is not repeated here.
 
 Questions go to one address, with an answer within two working days. In the first month there were 61, and in the sixth 14. After three months, 88% of the engineers said that they knew what they were allowed to do. Before, it had been 34% [@sta-handbook-4-6].
 
@@ -84,22 +86,26 @@ items:
   - {label: "25 June", text: "Repaired: one in 40 partial refunds was wrong"}
 ```
 
-The agent had set a default for the number of decimal places. Two people reviewed the change, and neither was from the payment team. Nobody broke a rule. The daily comparison with the bank found the difference, and the payment team then searched for two days in its own folder [@sta-handbook-4-6].
+The agent worked for the storefront team, a neighbour that wanted a second currency. It had set a default for the number of decimal places. Two people reviewed the change, and neither was from the payment team. Nobody broke a rule. The daily comparison with the bank found the difference, and the payment team then searched for two days in its own folder [@sta-handbook-4-6].
 
 **We had translated an intention into a place, because places are easy to check.** We therefore asked the same question about every check: what would have to be renamed for it to become blind?
 
-| Intention | Check until June | Blind if | Check from now on |
-| :--- | :--- | :--- | :--- |
-| Money is calculated by people who understand money | Folder `payment/` | Code moves | Use of the type `Money` in a calculation, in any folder |
-| Business rules are tested by people | Marked test folders | A test is written elsewhere | Mark on the test itself; author is a person |
-| Agents do not merge | Protected branches, by name | A branch has another name | The identity of an agent has no right to merge |
-| Customer data stay here | Filter in the approved tool | Another way to the model | Filter in the common access to models |
-| Agents cannot reach production | Container without credentials | Credentials arrive in a file | Unchanged, and the network permits no connection |
-| Every automatic contributor is known | Identity with an owner | A person lends their own | Unchanged, plus a weekly list of commits between 22:00 and 05:00 |
+| Intention | Check until June | Blind if | Check from now on | Blind if |
+| :--- | :--- | :--- | :--- | :--- |
+| Money is calculated by people who understand money | Folder `payment/` | Code moves | Use of the type `Money` in a calculation, in any folder | Amounts are plain numbers |
+| Business rules are tested by people | Marked test folders | A test is written elsewhere | Mark on the test itself; author is a person | A person commits what an agent wrote |
+| Agents do not merge | Protected branches, by name | A branch has another name | Every identity of an agent has no right to merge, on any branch | An agent uses the identity of a person |
+| Customer data stay here | Filter in the approved tool | Another way to the model | Filter in the common access to models | A tool with an account of its own |
+| Agents cannot reach production | Container without credentials | Credentials arrive in a file | The same, and the network permits no connection | A system in between has access |
+| Every automatic contributor is known | Identity with an owner | A person lends their own | The same, plus a question to the author of commits at night | The script runs by day |
 
 : Six checks and what they rest on [@sta-handbook-4-6] [@sta-assumptions] {#tbl-blind}
 
 The last line has its own story. Before the identities existed, an engineer's script had let an agent merge 214 changes in 17 repositories, under the engineer's name and mostly at two in the morning. We had asked people which tools they used when they wrote code. The script did not write code when they did [@sta-handbook-1-6]. The background agent of the platform team, in contrast, has had an identity of its own since March 2026, and every one of its changes could be found at once.
+
+**The question about commits at night** needed the agreement of the works council, which came on 14 July. It goes to the author alone: "Was this you, or a program?" No manager sees it, the answer is deleted after 30 days unless a program was found, and it may not be used to judge anybody [@sta-assumptions].
+
+**Agents had no right to merge before July either.** The rule dates from October 2026, when the script was found. What is new is that the right is missing in the identity and no longer in a list of branches.
 
 **The new checks have limits too.** The type `Money` finds only what uses it. Amounts that are calculated as plain numbers remain invisible. A search on 12 July found 23 such places in six repositories. They are being converted, and until then they stand on a list that the check reads [@sta-assumptions].
 
@@ -109,18 +115,18 @@ The last line has its own story. Before the identities existed, an engineer's sc
 
 <!-- standards-transitions -->
 
-The four deprecated checks run beside the new ones until 30 September. **Two checks at once cost some patience,** since a change in `payment/` is now reported twice. It costs less than discovering in August that the new one misses something.
+The four deprecated checks run beside the new ones until 30 September. The old ones only report and no longer reject, since the new sentence permits what the old one forbade. **Two checks at once cost some patience.** It costs less than discovering in August that the new one misses something.
 
 # Exemptions {#sec-exemptions}
 
-| Exemption | Scope | Why | Ends |
-| :--- | :--- | :--- | :--- |
-| Tests by people for the old pricing module | One repository | Nobody knows all of its rules; tests record what it does today | 31 December 2027 |
-| Amounts as plain numbers | 23 places in six repositories | Conversion runs, two or three places a week | 30 September 2027 |
+| Exemption | Scope | Why | Owner | Ends |
+| :--- | :--- | :--- | :--- | :--- |
+| Tests by people for the old pricing module | One repository | Nobody knows all of its rules; tests record what it does today | Pricing team | 31 December 2027 |
+| Amounts as plain numbers | 23 places in six repositories | Conversion runs, two or three places a week | Payment team | 30 September 2027 |
 
 : Exemptions in force [@sta-assumptions] {#tbl-exemptions}
 
-An exemption has an end date and an owner. Without a new decision it ends on that day, and the check stops the next change. An urgent repair at night needs no exemption: the person on call decides, and the payment team looks at the change the next morning.
+An exemption has an end date and an owner. Without a new decision it ends on that day, and the check stops the next change. An urgent repair at night needs no exemption and has its own way: a second person on call approves, the reason is written into the change, and the payment team examines it by noon of the next working day. If they do not, the change is taken back.
 
 # Governance and Review {#sec-governance}
 
