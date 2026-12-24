@@ -121,7 +121,7 @@ The campaign of the last Friday in November. It has taken place every year since
 
 # Resolution {#sec-resolution}
 
-The engineer on duty switched back alone, 18 minutes after the call. The plan had allowed this without asking anybody. The switch itself took less than a minute [@pri-handbook-18-6].
+The engineer on duty switched back alone, 18 minutes after the call. The plan had allowed this without asking anybody. The switch itself took less than a minute [@pri-handbook-18-6]. A limit is checked when an order is placed and is not in the cache, so there was no additional load.
 
 | Option for the time after | For | Against | Decision |
 | :--- | :--- | :--- | :--- |
@@ -145,6 +145,8 @@ Would the figures of the evening have shown it? Hardly. The two weeks of reading
 
 Unreached branches are no longer called dead. They are called "not yet seen", and each one needs an answer to the question of when it lives [@pri-handbook-18-6].
 
+**Why did no earlier slice stop?** The plan stops a slice when a branch without a use lies in its code. All 19 lay in the old file for special cases, which belongs to slice 8. Type K is a campaign, but this line is a limit and no price. So slice 6, campaigns, never touched it [@pri-assumptions].
+
 | Branch | When does it live? | Who knew | Decision |
 | :--- | :--- | :--- | :--- |
 | Limit for type K | Last Friday in November | Retired engineer, department | Taken over |
@@ -153,7 +155,7 @@ Unreached branches are no longer called dead. They are called "not yet seen", an
 
 : The 19 branches [@pri-handbook-18-6] [@pri-assumptions] {#tbl-nineteen}
 
-**For proof of non-use, the period is now 13 months** [@pri-handbook-18-6]. It would have shown type K, on 24 November 2028. It would not have shown the leap day. A longer period helps against the year and not against the calendar. This is why the question comes first and the period second.
+**For proof of non-use, the period is now 13 months** [@pri-handbook-18-6]. Only months with requests count. The period would have shown type K, on 24 November 2028. It would not have shown the leap day. A longer period helps against the year and not against the calendar. This is why the question comes first and the period second.
 
 **And the other 417?** Agents had explained them, and the department had signed them slice by slice, in lists of 20. A signature under a list is more than silence and less than an answer. When we checked statements of agents in spring, four of 60 were wrong. At this rate, some 28 of the 417 could be. K-08 therefore asks a named person about each of them, in groups with the same reason. The old module is not switched off before this is done. First come the 58 that have to do with a date or a campaign: they are checked by 14 December, before Christmas. The head of engineering has accepted the risk of the others until March.
 
@@ -186,6 +188,6 @@ Unreached branches are no longer called dead. They are called "not yet seen", an
 - Final report on the old module, appendix D: the list of the 19 branches.
 - Telephone note of 30 November, with the consent of the retired engineer.
 
-*Added on 18 January 2030.* Slice 8 has been back in the new module since Tuesday, 15 January, with the limit and after a week of calculating along. In the repetition of the offer, 214 orders asked for more than two, and all were limited [@pri-assumptions]. All eight slices are live. The replacement cost 1.18 million euros, of which 31,000 were for agents. The reserve of 90,000 and another 80,000 were needed: 110,000 for slice 2, which took two more people for ten weeks, and 60,000 for the return of slice 8 and the new checks [@pri-assumptions]. A new kind of price takes eight days instead of seven weeks [@pri-handbook-18-6]. The old module stays able to run until 15 January 2031, a full year after the last switch [@pri-assumptions].
+*Added on 18 January 2030.* Slice 8 has been back in the new module since Tuesday, 15 January, with the limit and after a week of calculating along. In the repetition of the offer, 214 orders asked for more than two, and all were limited [@pri-assumptions]. All eight slices are live. The replacement cost 1.18 million euros, of which 31,000 were for agents. The reserve of 90,000 and another 80,000 were needed: 110,000 for slice 2, which took two more people from 19 March to 25 May, and 60,000 for the return of slice 8 and the new checks [@pri-assumptions]. A new kind of price takes eight days instead of seven weeks [@pri-handbook-18-6]. The old module stays able to run until 15 January 2031, a full year after the last switch [@pri-assumptions].
 
-Two actions are still open. The counters will be 13 months old in February. The new check of the 417 explained branches is half done: 209 are confirmed, the 58 with a date or campaign among them. Three were wrong and have been taken over [@pri-assumptions].
+Two actions are still open. **The 13 months cannot be had for the old module any more:** two weeks after each switch, it received no requests for this slice, and a counter without requests proves nothing. The rule therefore holds for the next systems, and the merchandise system has been counting since December. For the old module, the names of K-08 and the year of K-10 take its place. The new check of the 417 explained branches is half done: 209 are confirmed, the 58 with a date or campaign among them. Three were wrong and have been taken over [@pri-assumptions].

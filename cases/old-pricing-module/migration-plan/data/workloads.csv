@@ -8,6 +8,7 @@ PM-06,Prices for club members,refactor,6,PM-05,medium,Pricing team,"New module, 
 PM-07,Campaigns,refactor,7,PM-05;PM-06,high,Pricing team,"New module, slice 6"
 PM-08,Taxes and currencies,refactor,8,PM-05,high,Pricing team,"New module, slice 7"
 PM-09,Limits and special cases,refactor,9,PM-07;PM-08,medium,Pricing team,"New module, slice 8"
-PM-10,Shared cache of the price service,retain,1,,low,Platform team,Unchanged in front of the facade
-PM-11,Printed price lists from 2009,retire,2,PM-01,low,Pricing department,No successor; last reader asked
-PM-12,Spreadsheet of purchasing with direct access,replatform,2,PM-01,low,Purchasing,Small export of its own
+PM-10,Shared cache of the price service,retain,1,,low,Platform team,In front of the facade; entries now name their module
+PM-11,Printed price lists from 2009,retire,1,PM-01,low,Pricing department,No successor; last reader asked
+PM-12,Spreadsheet of purchasing with direct access,replatform,1,PM-01,low,Purchasing,Small export of its own
+PM-13,Five store reports and two nightly exports with direct access,replatform,1,PM-01,low,Platform team,Read through the facade

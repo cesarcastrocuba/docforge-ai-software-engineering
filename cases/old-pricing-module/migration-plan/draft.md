@@ -41,7 +41,7 @@ document_control:
 
 The pricing module calculates prices for the stores, the shop and the wholesale business. It dates from 2006 and consists of 84,000 lines and 310 database procedures. Support for its runtime ends on 31 January 2030 [@pri-handbook-18-6] [@pri-assumptions]. A review in November 2028 called this the most urgent finding on prices, together with a second one: of the two engineers who know the module, one retires in the spring.
 
-**The plan has two parts.** First, we find out what the module does (November to April). Then we replace it in eight slices (May to October). Version 1.0 permitted the first part only. This version contains its results and asks for nothing that we do not know yet.
+**The plan has two parts.** First, we find out what the module does (November to April). Then we replace it in eight slices (May to October). Version 1.0 permitted the first part and the building of slices 1 and 2, without a switch. This version contains the results and asks for the switches. Slice 1 is built, calculates along since 23 April and has its branches in the drawers. Slice 2 is being built since 19 March, with two more people for ten weeks, paid from the reserve.
 
 **Not included:** new kinds of price, which wait until the end; the choice of prices by the department; the database of articles. During the peak season, the calculation of prices is not changed [@pri-handbook-18-6]. For us, this means from 16 November 2029 to 6 January 2030. The prices themselves change every day.
 
@@ -61,7 +61,7 @@ The pricing module calculates prices for the stores, the shop and the wholesale 
 | Branches that no recorded request reached | 436 of 3,970 | Counter on each branch [@pri-handbook-18-6] [@pri-assumptions] |
 | Questions to the engineer who retired on 29 March | 340 | Answers in the repository [@pri-handbook-18-6] [@pri-assumptions] |
 | Restart and restore of the old module, 16 January | 47 minutes | Exercise that the review had asked for [@pri-assumptions] |
-| Ways past the interface | 9 | Six in the code, three only in the logs of the database [@pri-assumptions] |
+| Ways past the interface | 9 | Six in the code, three only in the logs of the database. All nine go through the facade or have ended since 23 February (PM-11 to PM-13) [@pri-assumptions] |
 
 : What the module does, as far as we know it {#tbl-baseline}
 
@@ -136,7 +136,7 @@ A slice that is not accepted moves by three weeks, and the following ones move w
 - **The department is the narrow place.** Its three people have eleven hours a week for this plan, agreed in writing. This is enough for 40 questions a week. No second migration uses the same people [@pri-handbook-18-5] [@pri-assumptions].
 - The engineer who stays is released for half of the time until October.
 - The one who retired may be called. They have offered it, and there is a contract for up to 20 hours [@pri-assumptions].
-- The shared cache stands in front of the facade and is never emptied. Each entry carries the name of the module that calculated it. Before a switch, the entries of the new module are filled in, and those of the old one stay for two weeks. The review of November asked for this after the summer sale.
+- The shared cache stands in front of the facade and is never emptied. Each entry carries the name of the module that calculated it. Before a switch, the entries of the new module are filled in. For a year, both modules calculate each changed price, and both entries are replaced. The review of November asked for this after the summer sale.
 - Slices 1 to 6 take the tax from the old module, through the facade. Slice 7 replaces it for all.
 
 # Cutover {#sec-cutover}
@@ -176,9 +176,11 @@ relations:
 
 # Rollback {#sec-rollback}
 
-**One switch for each slice leads back within a minute.** It works because the old module stays able to run and receives every change of a price as a copy. The decision may be made by the engineer on duty alone. They have to give no reason first. The authority for the data returns with the switch. The changes since the last copy, at most a minute old, are applied before. The cache then delivers the entries of the old module, which are still there or are calculated on request.
+**One switch for each slice leads back within a minute.** It works because the old module stays able to run and receives every change of a price as a copy. The decision may be made by the engineer on duty alone. They have to give no reason first. The authority for the data returns with the switch. The changes since the last copy, at most a minute old, are applied before. The cache then delivers the entries of the old module, which are warm and current.
 
 **The old module stays for a full year after the last slice,** until October 2030. That is the longest cycle of our business [@pri-handbook-18-2]. The support costs 45,000 euros for twelve months [@pri-assumptions]. Two colleagues would have preferred to save them.
+
+A new kind of price that the old module does not know has no way back. During the year, the department signs this for each new kind.
 
 After 31 January 2030, the old module gets no connection to the outside and answers only the facade.
 

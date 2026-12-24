@@ -127,7 +127,7 @@ On 1 July, 40% of all prices changed at the same time, and the cache was emptied
 
 : Load on the database as a share of its limit, calculated by proportion [@pri-assumptions] {#tbl-load}
 
-The table is a calculation and not a measurement. The load test of July replayed real requests for three days [@pri-handbook-16-6]. It measured the hit rates and went up to 7,000 requests a second, with the full database and a warm cache. The limits of the smaller sizes were not part of it [@pri-assumptions]. Before anybody reduces the database again, they have to be measured. For this Christmas, the full size stays. It has been back since 1 July.
+The table is a calculation and not a measurement. It is also too kind: on 1 July, the quarter was at 101% of its calculated limit, and a third of the pages already had no price. The shares are therefore a lower bound. The load test of July replayed real requests for three days [@pri-handbook-16-6]. It measured the hit rates and went up to 7,000 requests a second, with the full database and a warm cache. The limits of the smaller sizes were not part of it [@pri-assumptions]. Before anybody reduces the database again, they have to be measured. For this Christmas, the full size stays. It has been back since 1 July.
 
 ## S2: the cache is lost {#sec-s2}
 
@@ -190,7 +190,7 @@ Findings AR-01 and AR-02 belong together. The support ends in January 2030, but 
 # Recommendations {#sec-recommendations}
 
 1. **Decide by 24 November how the old module is replaced** (AR-01), and release its two experts at once (AR-02).
-2. **Before a mass change of prices, fill the cache and do not empty it** (AR-03). The test runs on 14 and 15 November with 7,000 requests a second. If it fails, prices for the days after Christmas are changed in four portions. In the same test, the cache is switched off once, to see whether the limit on requests holds (AR-04). If it does not hold, the campaign of 24 November starts in four portions as well, and an engineer sits beside the limit. Showing the last known price is built after the freeze, by 9 February.
+2. **Before a mass change of prices, fill the cache and do not empty it** (AR-03). The test runs on 14 and 15 November with 7,000 requests a second. If it fails, prices for the campaign of 24 November and for the days after Christmas are changed in four portions. In the same test, the cache is switched off once, to see whether the limit on requests holds (AR-04). If it does not hold, it is set to 4,000 requests a second, which the database has carried before. Showing the last known price is built after the freeze, by 9 February.
 3. **Leave the database at its full size** until a sale has been measured.
 4. **Restart the old module once, in an exercise after the freeze** (AR-05), and restore it from its copy. Whatever replaces it will need a way back to it.
 5. **Mark in eleven old records** what was measured, what comes from a source and what was assumed (AR-06). "This has not been measured" is a good answer.

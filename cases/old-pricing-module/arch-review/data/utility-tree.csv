@@ -1,6 +1,6 @@
 id,attribute,refinement,scenario,importance,difficulty
 S1,Performance efficiency,Peak of a sale,"7,000 requests a second with 40% of all prices changed at the same minute: 95% within 50 ms",H,H
-S2,Reliability,Loss of the cache,"The shared cache stops at 4,000 requests a second: every page shows a price or says why not",H,M
+S2,Reliability,Loss of the cache,"The shared cache stops at 7,000 requests a second: every page shows a price or says why not",H,M
 S3,Functional correctness,One calculation,"The rounding of tax changes in one country: order and invoice agree to the cent on the same day",H,M
 S4,Maintainability,New kind of price,"The commercial department wants a new kind of price: in all channels within two weeks",M,H
 S5,Maintainability,Loss of a person,"The engineer who knows the old module leaves: an error in it is repaired within a day",H,H
