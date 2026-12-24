@@ -51,7 +51,7 @@ name. Code must return something, and the easy thing to return is something conv
 | Change a model in one place | Working time | Three weeks *(handbook 5.6)* | Days *(assumed)* |
 | Lose no process | Lost at a release | 1% *(handbook 8.6)* | 0 |
 | Pay once | Double refunds a month | 23 *(handbook 8.6)* | 0 |
-| Notice the unknown | Time until an alarm | 9 and 17 days *(handbook 5.6, 7.6)* | Third occurrence *(handbook 7.6)* |
+| Notice the unknown | An alarm for values the code does not know | None | Third occurrence *(handbook 7.6)* |
 
 ## 6. Scope
 

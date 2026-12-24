@@ -183,7 +183,7 @@ An adapter translates each way in which a call to the model can end. **The last 
 | Normal end, the question is clear and the order does not contain the answer | `NeedsPerson` | `not_answerable` |
 | End by length limit | `NeedsPerson` | `cut_off` |
 | Refusal by the model or a filter | `NeedsPerson` | `declined` |
-| Nothing within 7.5 seconds, overload or no quota, also after the one repetition | `Unavailable` | |
+| Any temporary error, after the repetition or without time for one: nothing within 7.5 seconds, connection lost, overload, no quota | `Unavailable` | |
 | Permanent error: credentials, invalid request, model withdrawn | `Unavailable`, with an alarm at once and without repetition | |
 | **Any other or missing reason** | **`NeedsPerson`, with an alarm** | **`unknown_end`** |
 
@@ -226,7 +226,7 @@ The library returns an object with about 20 fields, and the adapter needs six. *
 - The text of the model is input from outside. It is escaped before it appears on a page, and numbers of orders in it are compared with the order that went in [@ord-handbook-5-1].
 - The order is loaded with the rights of whoever asks. A request for another order ends before a model is called.
 - Text of customers may contain instructions. The port has no tool with an effect, so such a text can spoil an answer and move nothing.
-- **What leaves us:** the text of the question, up to six turns, and state, items and dates of the order. Name, address and payment data do not. The common access to models filters what customers type themselves. The supplier processes the text on our behalf, may not train with it and deletes it after 30 days. So do we, unless the question belongs to a return, for which the design of the runtime sets 90.
+- **What leaves us:** the text of the question, up to six turns, and state, items and dates of the order. Name, address and payment data do not. The common access to models filters what customers type themselves. The supplier processes the text on our behalf, may not train with it and deletes it after 30 days. So do we, unless the conversation led to a return or a refund, for which the design of the runtime sets 90.
 - Records hold the bundle, the outcome, the reason and the duration. The text is kept apart for 30 days.
 
 # Non-Functional Requirements and SLA {#sec-sla}
