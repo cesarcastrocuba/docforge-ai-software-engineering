@@ -30,7 +30,7 @@ document_control:
     - version: "1.0.0"
       date: "2028-11-24"
       author: "Pricing team lead"
-      changes: "Choice of the way; map, recording and facade approved"
+      changes: "Choice of the way; map, recording, facade and the building of slices 1 and 2 approved"
     - version: "2.0.0"
       date: "2029-04-27"
       author: "Pricing team lead"
@@ -41,7 +41,7 @@ document_control:
 
 The pricing module calculates prices for the stores, the shop and the wholesale business. It dates from 2006 and consists of 84,000 lines and 310 database procedures. Support for its runtime ends on 31 January 2030 [@pri-handbook-18-6] [@pri-assumptions]. A review in November 2028 called this the most urgent finding on prices, together with a second one: of the two engineers who know the module, one retires in the spring.
 
-**The plan has two parts.** First, we find out what the module does (November to April). Then we replace it in eight slices (May to October). Version 1.0 permitted the first part and the building of slices 1 and 2, without a switch. This version contains the results and asks for the switches. Slice 1 is built, calculates along since 23 April and has its branches in the drawers. Slice 2 is being built since 19 March, with two more people for ten weeks. This costs 110,000 euros. The reserve of 90,000 is used up by it, and the head of engineering has approved the other 20,000 with this version.
+**The plan has two parts.** First, we find out what the module does (November to April). Then we replace it in eight slices (May to October). Version 1.0 permitted the first part and the building of slices 1 and 2, without a switch. This version contains the results and asks for the switches. Slice 1 is built, calculates along since 23 April and has its branches in the drawers. Slice 2 is being built since 19 March, with two people of a supplier for twelve weeks, until 12 June. This costs 110,000 euros. The reserve of 90,000 is used up by it, and the head of engineering approved the other 20,000 on 16 March.
 
 **Not included:** new kinds of price, which wait until the end; the choice of prices by the department; the database of articles. During the peak season, the calculation of prices is not changed [@pri-handbook-18-6]. For us, this means from 16 November 2029 to 6 January 2030. The prices themselves change every day.
 
@@ -58,7 +58,7 @@ The pricing module calculates prices for the stores, the shop and the wholesale 
 | **Rules for the new module** | **359** | 298 + 61 |
 | Requests recorded, 8 January to 18 March | Ten weeks | At the boundary, personal data masked [@pri-handbook-18-6] [@pri-assumptions] |
 | Cases chosen from them | 14,000 | By variety and not by frequency [@pri-handbook-18-6] |
-| Branches that no recorded request reached | 436 of 3,970 | Counter on each branch [@pri-handbook-18-6] [@pri-assumptions] |
+| Branches that no recorded request reached | 436 of 3,970 | Counter on each branch, set by the profiler of the runtime without a restart; the nine ways past the interface were recorded at the database [@pri-handbook-18-6] [@pri-assumptions] |
 | Questions to the engineer who retired on 29 March | 340 | Answers in the repository [@pri-handbook-18-6] [@pri-assumptions] |
 | Restart and restore of the old module, 16 January | 47 minutes | Exercise that the review had asked for [@pri-assumptions] |
 | Ways past the interface | 9 | Six in the code, three only in the logs of the database. All nine go through the facade or have ended since 23 February (PM-11 to PM-13) [@pri-assumptions] |
@@ -93,17 +93,18 @@ Three ways were compared in November [@pri-handbook-18-6].
 
 A rewrite had been estimated at 2.4 million in 2022 and rejected [@pri-handbook-18-6]. That was right, at the prices of 2022. What has become cheap since is the writing. Knowing and proving have not.
 
-| Where the money goes | Euros | Share |
-| :--- | ---: | ---: |
-| Knowing: map, rules, questions, time of the department | 270,000 | 24% |
-| Writing: eight slices, among it 30,000 for agents | 170,000 | 15% |
-| Proving: recording, comparison, calculating along | 330,000 | 29% |
-| Introducing: facade, switches, operation of both, support until January 2031 | 240,000 | 21% |
-| Reserve; committed to slice 2 since March | 90,000 | 8% |
-| Additional for slice 2, approved with this version | 20,000 | 2% |
-| **Total** | **1,120,000** | **100%, rounded** |
+| Where the money goes | November 2028 | April 2029 | Share |
+| :--- | ---: | ---: | ---: |
+| Knowing: map, rules, questions, time of the department | 270,000 | 270,000 | 24% |
+| Writing: eight slices, among it 30,000 for agents | 170,000 | 250,000 | 22% |
+| Proving: recording, comparison, calculating along | 330,000 | 360,000 | 32% |
+| Introducing: facade, switches, operation of both, support until January 2031 | 240,000 | 240,000 | 21% |
+| Reserve | 90,000 | 0 | |
+| **Total** | **1,100,000** | **1,120,000** | **rounded** |
 
-: Budget [@pri-handbook-18-6] [@pri-assumptions] {#tbl-budget}
+: Budget and forecast [@pri-handbook-18-6] [@pri-assumptions] {#tbl-budget}
+
+Of the 110,000 euros for slice 2, 80,000 are for writing and 30,000 for proving. Writing is still less than a quarter.
 
 <!-- migration-inventory -->
 
@@ -129,6 +130,8 @@ The first slice is small and leads through everything. **The second has the grea
 : Slices, rules and dates [@pri-assumptions] {#tbl-slices}
 
 Slices 3 to 8 are built by the four engineers of the pricing team, two slices at a time, each in about six weeks. They need less time than slice 2, because each has about half of its rules or fewer and uses the parts that slices 1 and 2 have built. Slice 6 has 52 rules and gets eight weeks.
+
+**The dates of slice 2.** On 4 May, wholesale sees the prices that will change on purpose. By 11 May, the slice is built and its branches are in the drawers. On 18 May, the department signs. From 22 May, it calculates along, with a practised way back. The two people stay until two weeks after the switch.
 
 A slice that is not accepted moves by three weeks, and the following ones move with it. **The plan can bear one such delay.** After a second one, slice 8 waits until January. No switch falls into the summer sale: slice 3 would then wait until 24 July, and slice 4 until 14 August, so that slice 8 would come on 13 November. **The last possible date is 13 November.** After this, changes are frozen, and what is missing waits until January. The old module can carry it, because support has been bought until 31 January 2031.
 
@@ -227,7 +230,7 @@ By hand, we have added cases for the end of the year, both changes of clocks, th
 | A rule stands neither in the code as we read it nor in anybody's memory | Calculating along; a year with the old module | We learn of it in operation |
 | No reserve is left before the first switch | Every further euro is a decision of the head of engineering, with the finance partner, within a week | A second surprise costs time or scope |
 | The department agrees to everything because it is tired | Portions of 20; every tenth question has an answer we know to be wrong | Watched each month |
-| Slice 2 is not ready on 29 May | It comes early, and two more people help until 25 May; the switch on 29 May is covered by the four engineers | Slices 7 and 8 could move to January |
+| Slice 2 is not ready on 29 May | It comes early, and two more people help until 12 June | Slices 7 and 8 could move to January |
 | Prices are right and the business is wrong | Figures of the business every evening | Somebody has to read them |
 
 : Risks [@pri-assumptions] {#tbl-risks}
