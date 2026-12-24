@@ -68,9 +68,9 @@ Kicker: How it travelled
 type: steps
 id: fig-deck-way
 title: "From line 14 to seven positions"
-alt: "Four steps. The report of 19 March lists all values in an appendix. In May a slide says that an internal study confirms 40 percent more output. The plan for the coming year removes seven of 38 positions. In June the works council asks for the source."
+alt: "Four steps. The report of 9 April lists all values in an appendix. In May a slide says that an internal study confirms 40 percent more output. The plan for the coming year removes seven of 38 positions. In June the works council asks for the source."
 items:
-  - {label: "19 March", text: "The appendix lists all values"}
+  - {label: "9 April", text: "The appendix lists all values"}
   - {label: "May", text: "A slide: 40% more output"}
   - {label: "May", text: "Seven of 38 positions removed"}
   - {label: "4 June", text: "The works council asks for the source"}
@@ -105,7 +105,7 @@ Kicker: What must not be concluded
 Source: [@sta-handbook-3-6]
 
 Note:
-The heading is the sentence that should have been on page one of my report. The result does not answer this question in either direction. Reviews took longer, and they need people who know the system. Two colleagues whose positions were on the list have accepted offers elsewhere. One of them was the only person who knew the interface to the tax office.
+The heading is the sentence that should have been on page one of my report. The result does not answer this question in either direction. Reviews took longer, and they need people who know the system. Two people have accepted offers elsewhere since the list became known. Knowledge that rested on one position, such as the interface to the tax office, has to be handed over now.
 
 ---
 
@@ -117,13 +117,13 @@ Kicker: What would bring the gain
 | :--- | :--- | :--- |
 | Smaller changes | Not tested alone | Trial in two teams |
 | Fast, reliable tests | More tasks solved, in one team | Four of six repositories done |
-| Descriptions of our own frameworks | 8 to 12 points more tasks solved | Five frameworks done |
+| Descriptions of our own frameworks | 8 to 12 points, measured for one | Five frameworks done |
 | Another, better agent | No clear difference between three | Not now |
 
 Source: [@sta-assumptions]
 
 Note:
-In the second line, one team went from 31% to 57% solved tasks after its tests had become fast. The six repositories were promised for 31 March; two are late and are now due on 30 September. The figures come from the evaluation of three agents and from the teams' records. They count solved tasks and not delivered changes, so please do not add them to the 14%. They stand in Sections 2.4 and 2.5 of the handbook. We repeat the experiment in August, with smaller changes in both groups. It will show what the agent does under these conditions, and not what smaller changes do alone. I do not know what will come out, and I will not promise a number.
+In the second line, one team went from 31% to 57% of tasks solved at the first attempt after its tests had become fast. The first two repositories met the condition of the evaluation in February, with 14 points and a range from 4 to 24, so the other four were released. The six repositories were promised for 31 March; two are late and are now due on 30 September. The figures come from the evaluation of three agents and from the teams' records. They count solved tasks and not delivered changes, so please do not add them to the 14%. They stand in Sections 2.4 and 2.5 of the handbook. We repeat the experiment in August, with smaller changes in both groups. It will show what the agent does under these conditions, and not what smaller changes do alone. I do not know what will come out, and I will not promise a number.
 
 ---
 
@@ -132,9 +132,8 @@ Kicker: The decision
 # Return the seven positions to the plan, and decide again with evidence
 
 ## We ask for
-- All seven positions back in the plan
-- Four can be filled at once
-- Three from October 2028 at the latest
+- Four positions back now
+- Three with the budget from October 2028 at the latest
 - Two weeks to hand over the tax interface
 - A written correction to the supervisory board
 
@@ -150,7 +149,7 @@ Kicker: The decision
 Source: [@sta-assumptions]
 
 Note:
-The supervisory board saw the slide, so it should see the correction, and I have written it on one page. The tax interface is a request of its own, because the colleague leaves whatever you decide. Four of the positions have only been blocked, so they can return this month. For three, the budget has been given to other areas. Finance proposes to return them with the next budget, and I would prefer it earlier. A plan with fewer people may be right one day. Then it should rest on a study of that question: how much work comes in, and who is on call, plans and repairs with fewer people. Faster delivery alone is not enough, and the result of August will not answer it either.
+The supervisory board saw the slide, so it should see the correction, and I have written it on one page. The tax interface is a request of its own, because this handover is needed whatever you decide. Four of the positions have only been blocked, so they can return this month. For three, the budget has been given to other areas. Finance proposes to return them with the next budget, and I would prefer it earlier. A plan with fewer people may be right one day. Then it should rest on a study of that question: how much work comes in, and who is on call, plans and repairs with fewer people. Faster delivery alone is not enough, and the result of August will not answer it either.
 
 ---
 

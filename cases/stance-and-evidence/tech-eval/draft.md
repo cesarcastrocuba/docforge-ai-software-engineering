@@ -31,7 +31,7 @@ document_control:
       author: "Checkout architect"
       changes: "Comparison of three agents with 48 own tasks; recommendation"
     - version: "1.1.0"
-      date: "2027-03-26"
+      date: "2027-04-16"
       author: "Checkout architect"
       changes: "Section 7 added after the experiment with 212 tasks: a solved task is not a delivered change. Everything else stays as approved in November"
     - version: "1.2.0"
@@ -140,17 +140,17 @@ The weights were written down on 2 November, before the first run. **The public 
 | As agreed, with control 5 and effort 3 for C | **4.45** | 3.55 | 4.30 |
 | Effort without weight, C in our container (control 4) | 4.31 | 3.69 | 4.31 |
 | The same, and through our access to models (control 5) | 4.31 | 3.69 | **4.62** |
-| Effort at 10 instead of 20, with control 5 and effort 3 for C | 4.39 | 3.61 | **4.44** |
+| Effort at 10% and not 20%, with control 5 and effort 3 for C | 4.38 | 3.62 | **4.46** |
 
-: Totals under other weightings [@sta-assumptions] {#tbl-sensitivity}
+: Totals under other weightings; if one weight changes, the others keep their proportions [@sta-assumptions] {#tbl-sensitivity}
 
-The last four lines are the ones to remember. Agent C is the **serious second choice.** Its provider has announced a version for customers' own containers. Our contract ends in December 2027, and then the effort counts for less, since a new contract has to be made in any case. How much less is the question. If agent C runs in our container and uses our access to models, it comes close with the agreed weights, and **it leads as soon as the effort counts for less than about 12 points and not 20.** Both conditions are open today. Whoever compares again in 2027 should agree on this weight before the first run.
+The last four lines are the ones to remember. Agent C is the **serious second choice.** Its provider has announced a version for customers' own containers. Our contract ends in December 2027, and then the effort counts for less, since a new contract has to be made in any case. How much less is the question. If agent C runs in our container and uses our access to models, it comes close with the agreed weights, and **it leads as soon as the effort counts for less than about 13% and not 20%.** Both conditions are open today. Whoever compares again in 2027 should agree on this weight before the first run.
 
 **Is a change worth it for the cost?** The five teams start about 400 runs a week. Agent C would save 100 euros a week, about 5,000 a year. A change costs about 25 days of work, or 16,000 euros [@sta-assumptions]. Two things are missing here: the prices of the licences, which agent C had not yet offered, and the 13 months for which we would pay two contracts. The second favours agent A until December 2027 and not beyond. The next comparison must contain both.
 
 # What a Solved Task Does Not Say {#sec-delivery}
 
-*Added on 26 March 2027.*
+*Added on 16 April 2027.*
 
 From 11 January to 5 March, 24 volunteers worked on 212 tasks with agent A or without an agent. A coin in the ticket system decided for each task [@sta-handbook-3-6].
 
@@ -174,7 +174,7 @@ A gain in total time is **probable and not proved**, since the range includes ze
 
 # Recommendation {#sec-recommendation}
 
-**Keep agent A as the common agent, and work on the repositories.** The 25 days that a change would cost pay for the descriptions and for the first two slow repositories. We ask for 27 more days for the other four, because their tests cost people time as well. Our evidence for tests is one team, before and after. These days are therefore released only when the first two repositories show it: tests under ten minutes, and at least ten points more tasks solved at the first attempt [@sta-assumptions].
+**Keep agent A as the common agent, and work on the repositories.** The 25 days that a change would cost pay for the descriptions and for the first two slow repositories. We ask for 27 more days for the other four, because their tests cost people time as well. Our evidence for tests is one team, before and after. These days are therefore released only when the first two repositories show it: tests under ten minutes, and more tasks solved at the first attempt. For this, 20 fixed tasks from each of the two repositories run three times before and after. The gain must be at least ten points, and its range must lie above zero [@sta-assumptions].
 
 ```diagram
 type: stats

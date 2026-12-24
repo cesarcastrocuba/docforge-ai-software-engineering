@@ -34,7 +34,7 @@ document_control:
     - version: "2.0.0"
       date: "2027-07-23"
       author: "Checkout architect"
-      changes: "After the wrong partial refunds of June: the sentence on payment code follows the type Money and no longer a folder; two other sentences and the filter for customer data have new checks for the same reason; each check, old and new, names what would make it blind"
+      changes: "After the wrong partial refunds of June: the sentence on payment code follows the type Money and no longer a folder; two other sentences and the filter for customer data have new checks for the same reason; six checks, old and new, name what would make them blind"
 ---
 
 # Purpose and Scope {#sec-purpose}
@@ -102,7 +102,7 @@ items:
 
 The agent worked for the storefront team, a neighbour that wanted a second currency. It had set a default for the number of decimal places. Two people reviewed the change, and neither was from the payment team. Nobody broke a rule. The daily comparison with the bank found the difference, and the payment team then searched for two days in its own folder [@sta-handbook-4-6].
 
-**We had translated an intention into a place, because places are easy to check.** We therefore asked the same question about every check: what would have to be renamed for it to become blind?
+**We had translated an intention into a place, because places are easy to check.** We therefore asked the same question about the six checks that follow an intention: what would have to be renamed for it to become blind?
 
 | Intention | Check until June | Blind if | Check from now on | Blind if |
 | :--- | :--- | :--- | :--- | :--- |
@@ -142,7 +142,17 @@ The four deprecated checks go on rejecting beside the new ones. Two of them, the
 
 An exemption has an end date and an owner. Without a new decision it ends on that day, and the check stops the next change.
 
-**A known gap is something else.** Nobody has permitted it; the check cannot see it, and an end date alone would stop nothing. We have one: calls that move money without calculating, outside `payment/`. Until the check knows them, a search for the three functions of the payment client runs with every pull request and asks the payment team for a review before the merge. It is crude, since a renamed function would escape it. The payment team closes the gap by 17 September 2027. If it is late, the head of engineering decides, and the search goes on [@sta-assumptions].
+**A known gap is something else.** Nobody has permitted it; the check cannot see it, and an end date alone would stop nothing. We have three.
+
+| Gap | Until it is closed | Owner | Until |
+| :--- | :--- | :--- | :--- |
+| Calls that move money without calculating, outside `payment/` | Search in every pull request | Payment team | 17 September 2027 |
+| A new amount as a plain number | A question in the template; the search of 12 July is repeated each month | Payment team | Reviewed on 22 October 2027 |
+| An agent uses the identity of a person | Protected branches; the question about commits at night | Platform team | Stays open; reviewed each quarter |
+
+: Known gaps [@sta-assumptions] {#tbl-gaps}
+
+Until the check knows the calls that move money, a search for the three functions of the payment client runs with every pull request and asks the payment team for a review before the merge. It is crude, since a renamed function would escape it. If the payment team is late, the head of engineering decides, and the search goes on [@sta-assumptions].
 
 **Repairs at night.** An urgent repair needs no exemption and has its own way: a second person on call approves, the reason is written into the change, and the payment team examines it by noon of the next working day. If they do not, the lead of the payment team and the head of engineering are told. Nobody takes back a repair without an examination.
 

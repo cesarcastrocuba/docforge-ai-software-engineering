@@ -102,7 +102,7 @@ in December 2026.
 
 | Document | Date | Answers |
 | --- | --- | --- |
-| Technology evaluation 1.2 | 27 November 2026, additions of 26 March and 16 July 2027 | Requirement 1 |
+| Technology evaluation 1.2 | 27 November 2026, additions of 16 April and 16 July 2027 | Requirement 1 |
 | Presentation | 9 July 2027 | Requirement 3 |
 | Engineering AI standards 2.0 | 23 July 2027 | Requirement 2 |
 
