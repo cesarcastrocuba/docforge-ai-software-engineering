@@ -45,7 +45,7 @@ document_control:
 
 # Summary {#sec-summary}
 
-From 22 to 30 May 2028, the order assistant told 1,150 club members that they had 30 days for a return. They have 60 [@gate-handbook-10-6]. All of them live in the three countries where other customers have 30.
+From 22 to 30 May 2028, the order assistant told 1,150 club members that they had 30 days for a return. They have 60 [@gate-handbook-10-6]. All of them live outside the home market, where other customers have 30.
 
 **The gate had found the fault, three times.** A change shortened the section on return periods in the prompt. The gate was red with three critical cases, all about club members. The run was repeated: red with two of them, then with one, then green. The rule said that the gate must be green, and it was.
 
@@ -64,16 +64,16 @@ The engineer who made the change is one of the authors, at their own wish. They 
 | Club members with a wrong period | 1,150 in eight days |
 | Of these, threw away the packaging or kept a product they had wanted to return | About 200 |
 | Damage, mostly returns without packaging | About 14,000 euros |
-| Customers without club membership in these three countries | Not affected; 30 days is their period |
+| Customers without club membership outside the home market | Not affected; 30 days is their period |
 | Customers in the home market | Not affected; 60 days apply to everybody there |
 
 : Impact from 22 to 30 May 2028 [@gate-handbook-10-6]; the last two lines are ours [@gate-assumptions] {#tbl-impact}
 
-**How we found the 1,150.** The record of every answer holds the number of adapter, model and prompt. The index of the previous incident was not part of it, but the prompt was, and here that is enough. A search found all answers about return periods to club members in these three countries under this bundle. Code compared them with 60 days, and two people read all that did not agree [@gate-assumptions].
+**How we found the 1,150.** The record of every answer holds the number of adapter, model and prompt. The index of the previous incident was not part of it, but the prompt was, and here that is enough. A search found all answers to club members outside the home market under this bundle that name a return period: 3,900, from the shop and from the contact centre together. That is about 480 a day of some 20,000 answers, because every answer about a return names the period. Code compared them with 60 days, and two people read all that did not agree [@gate-assumptions].
 
 **What we did for them.** All 1,150 received a message with the right period. Whoever had already let it pass received another 30 days, and packaging was not asked for [@gate-handbook-10-6] [@gate-assumptions]. 
 
-Eight days before, another incident with wrong periods had ended. It had a different cause: a new index that an old version could not read. There, customers in the same three countries had read 60 in place of 30, the rule of the home market. We mention it because customers do not see two causes. They saw a shop whose periods were too long in one week and too short in the next.
+Eight days before, another incident with wrong periods had ended. It had a different cause: a new index that an old version could not read. There, customers in three countries had read 60 in place of 30, the rule of the home market. We mention it because customers do not see two causes. They saw a shop whose periods were too long in one week and too short in the next.
 
 # Contributing Factors {#sec-contributing_factors}
 
@@ -103,7 +103,7 @@ After the change, each of the three cases was right in about 70% of the attempts
 
 : How often a change passes that is right in only 70% of the attempts; calculated for independent runs [@gate-assumptions] {#tbl-chance}
 
-**The first fault was one attempt for each case, and the second was that we could ask again.** With one run, one of three such changes would have passed. With four attempts, four of five such changes would have passed. **The new rule is no guarantee either.** If a change harms one case and not three, all three attempts pass with a chance of 34%. The night run asks each case three more times, which leaves 12%. Three harmed cases pass the gate in 4 of 100 changes.
+**The first fault was one attempt for each case, and the second was that we could ask again.** With one run, one of three such changes would have passed. With four attempts, four of five such changes would have passed. **The new rule is no guarantee either.** If a change harms one case and not three, all three attempts pass with a chance of 34%. The night run asks each case three more times, which leaves 12% unseen. Three harmed cases pass the gate in 4 of 100 changes.
 
 **Why was red no longer a message?** Because it was right too rarely. In one month, about one run in eight was red without a cause. That is three of the month's six red runs. In the first quarter, eight of eleven had still been justified [@gate-handbook-10-6]. An engineer learned from this what everybody would learn. A gate that is wrong often trains people to pass it.
 
@@ -149,7 +149,7 @@ The four other changes were submitted again on 8 June. Three passed the new gate
 It has five sentences and stands in the repository [@gate-handbook-10-6]:
 
 1. Every case runs three times in the first place.
-2. A rerun is possible once. Its results are added to the first ones and do not replace them.
+2. A rerun is possible once. Its results are added to the first ones and do not replace them. A new commit starts a new count only if it changes something that is evaluated.
 3. A case may be critical only if the main version has passed it in 100 runs in a row.
 4. A critical case that then fails once, in three attempts or in six, is a failure.
 5. Flaky cases have an owner and 14 days.
@@ -189,7 +189,7 @@ It has five sentences and stands in the repository [@gate-handbook-10-6]:
 
 # Supporting Information {#sec-supporting_information}
 
-- List of the 1,150 cases with order number, date, bundle and promised period, kept until 30 May 2029 for questions from customers. The texts themselves are deleted after 30 days as usual. The data protection officer agreed on 1 June [@gate-assumptions].
+- List of the 1,150 cases with order number, date, bundle and promised period, kept until 30 May 2029 for questions from customers. The texts themselves are deleted as usual, after 30 days, or 90 if a return or a refund followed. The data protection officer agreed on 1 June [@gate-assumptions].
 - The four runs of 22 May, with the result of each case.
 - Calculation of @tbl-chance.
 

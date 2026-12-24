@@ -13,5 +13,5 @@ OE-01,operational-excellence,Does one page show every layer with its number of a
 OE-02,operational-excellence,Can the person on duty switch to answers from facts?,met,high,Switch used in the exercise of 2027-11-16; effective after 8 seconds,Ordering team,
 OE-03,operational-excellence,Does somebody check the pages to which the way out leads?,partial,medium,Form tested by hand; no test after changes by marketing,Ordering team,2027-11-22
 OE-04,operational-excellence,Is evaluation part of every change?,partial,medium,Started by hand before releases; the gate for pull requests is planned from December,Ordering team,2028-01-14
-SE-01,security,Do the records contain no personal text beyond 30 days?,met,medium,Deletion checked with a sample of 50 on 2027-11-09,Data protection officer,
+SE-01,security,"Do the records contain no personal text beyond 30 days, or 90 after a return or refund?",met,medium,Deletion checked with a sample of 50 on 2027-11-09,Data protection officer,
 SU-01,sustainability,Do we avoid answers that nobody receives?,met,low,Calls are ended at the supplier when the deadline has passed,Ordering team,

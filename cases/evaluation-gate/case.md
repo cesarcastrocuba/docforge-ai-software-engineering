@@ -98,7 +98,7 @@ The calendar, the levels of the signals and the times of the incident are illust
 
 ## Trade-offs accepted
 
-- Two calls at most in place of 27, or of 54 for an employee, mean that a single lost call is seen more often.
+- Two calls at most in place of 27, or of 54 for an employee, mean that two lost calls in a row are seen by the customer.
 - The gate takes nine minutes and not six, because each case runs three times.
 - A strict rule for critical cases sometimes stops a good change.
 

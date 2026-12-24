@@ -39,7 +39,7 @@ document_control:
 
 # Business Drivers {#sec-business_drivers}
 
-The assistant answers customers in the web shop and employees in the contact centre. In the week before Christmas, it receives three times the usual load. The business and the team agreed on three figures: four seconds for 95% of the questions, 99.5% useful outcomes, and five cents for a solved concern at most [@gate-handbook-9-6].
+The assistant answers customers in the web shop and employees in the contact centre. From the end of November to Christmas, it receives three times the usual load. The business and the team agreed on three figures: four seconds for 95% of the questions, 99.5% useful outcomes, and five cents for a solved concern at most [@gate-handbook-9-6].
 
 Nobody has ever disputed these figures. **Both corrections of this document concern something that no figure mentioned: how often we do a thing.** In October 2027, one question became up to 27 calls. In May 2028, one change was evaluated four times until it was green. Each time, every single step was allowed.
 
@@ -130,12 +130,13 @@ The work after the incident took nine days, and most of it consisted of removing
 
 **Speed against care.** The limit of 90 words saved a second, and users liked the shorter answers better [@gate-handbook-9-1]. A shorter answer also has less room for an exception to a rule. In February 2028, a new model filled the room that we had not given it, and its answers broke off. Since then, the length belongs to the bundle, and each new model is tested with long questions.
 
-**The gate costs time and money on every change.** Three runs for each case take nine minutes in place of six. QS-06 permits ten minutes. A run costs about 11 euros in place of 3.70. With some 36 runs a month, that is 400 euros in place of 90 in the spring, when there were 24, and the finance partner agreed. Testing the 44 critical cases 100 times cost 140 euros, once [@gate-handbook-10-6] [@gate-assumptions]. If the gate becomes slower, people begin to collect changes, and then nobody sees any more which of them did the damage.
+**The gate costs time and money on every change.** Three runs for each case take nine minutes in place of six. QS-06 permits ten minutes. A run costs about 11 euros in place of 3.70. We expect some 36 runs a month, more than before, since every change that touches a tool now counts too. That would be 400 euros in place of 90 in the spring, when there were 24, and the finance partner agreed. Testing the 44 critical cases 100 times cost 140 euros, once. Since then the night run counts on, with three attempts a night, and a change of model starts the count again [@gate-handbook-10-6] [@gate-assumptions]. If the gate becomes slower, people begin to collect changes, and then nobody sees any more which of them did the damage.
 
 # What These Scenarios Do Not Cover {#sec-gaps}
 
 - **A supplier that answers quickly and wrongly.** QS-09 protects the critical cases that we know. The night run has 620 cases, and customers have more.
 - **Load that we cause ourselves.** The contact centre may summarize old conversations at any time. Its share of the quota is limited, but its cost is not.
+- **The loop of the agent.** It makes up to three attempts of its own to get a proposal from the model. It has its own share of the quota and its own count, which the design of the runtime describes.
 - **Both suppliers at once.** Then one question in three has no answer but a person. We practised it on 23 and 24 November 2027, for five minutes, with half of the questions and at the usual load. We have never done it at the peak.
 
 # Review and Ownership {#sec-review}
