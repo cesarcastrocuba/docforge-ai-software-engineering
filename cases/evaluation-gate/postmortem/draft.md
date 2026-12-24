@@ -173,7 +173,7 @@ It has five sentences and stands in the repository [@gate-handbook-10-6]:
 
 - We measured how many changes the gate had stopped, 11 in the first quarter, and never how often it was asked.
 - We built the night run so that nothing would escape us, and sent it to a place where nobody looks.
-- An employee knew it on the second day and had no form for "the assistant is wrong".
+- An employee knew it on the second day and had no form for "the assistant is wrong". EG-09 is the button that was missing. It would have saved six days, more than any other task.
 
 ## Where we got lucky {#sec-got_lucky}
 
@@ -190,4 +190,4 @@ It has five sentences and stands in the repository [@gate-handbook-10-6]:
 - The four runs of 22 May, with the result of each case.
 - Calculation of @tbl-chance.
 
-*Added on 21 July 2028.* Six weeks after the new rule, runs that are red without a cause have fallen from 12% to 2% [@gate-handbook-10-6]. Of the 37 flaky cases of the spring, 15 had a disputable answer, nine a check that was too narrow, and eight shared data with others. Only five really varied because of the model [@gate-handbook-10-5]. That is one run of about 50. The button has been pressed five times in these weeks. Four times, measuring more confirmed the red. Once, a group of cases that are not critical had stood just below its limit, and all six attempts together put it above. We know that this is not quite neutral, because nobody measures a green group again [@gate-assumptions]. The three open tasks are done. EG-07 was finished on 12 July, five days late. Until then, a check of the prompts in every build held the 60 days for club members in place [@gate-assumptions].
+*Added on 21 July 2028.* Six weeks after the new rule, runs that are red without a cause have fallen from 12% to 2% [@gate-handbook-10-6]. Of the 37 flaky cases of the spring, 15 had a disputable answer, nine a check that was too narrow, and eight shared data with others. Only five really varied because of the model [@gate-handbook-10-5]. That is one run of about 50. The button has been pressed five times in these weeks. Four times, measuring more confirmed the red. Once, a group of cases that are not critical had stood just below its limit, and all six attempts together put it above. We know that this is not quite neutral, because nobody measures a green group again [@gate-assumptions]. The four open tasks are done. EG-07 was finished on 12 July, five days late. Until then, a check of the prompts in every build held the 60 days for club members in place [@gate-assumptions].

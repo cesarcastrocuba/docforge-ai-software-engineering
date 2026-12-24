@@ -7,3 +7,4 @@ EG-05,"Go back to the previous bundle by itself if a critical case fails twice i
 EG-06,"Keep the longer period for all 1150 club members and write to them; verified by a sample of 40 returns",mitigate,p0,Head of the contact centre,2028-06-02,done,ORD-846
 EG-07,"Calculate the return period in code and give it to the model as a fact; verified when no prompt contains a number of days",prevent,p1,Ordering team,2028-07-07,done,ORD-847
 EG-08,"Show the number of attempts in each pull request and count them for the gate and never for a person; agreed with the works council",detect,p1,Platform team,2028-06-30,done,ORD-848
+EG-09,"Put a button ""This is wrong"" beside each answer in the contact centre; it sends the number of the record to the person on duty, who looks at it within two hours; verified by a planted wrong answer each month",detect,p0,Head of the contact centre,2028-06-23,done,ORD-849

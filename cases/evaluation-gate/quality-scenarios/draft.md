@@ -100,14 +100,14 @@ The evening cost 1,900 euros for answers that nobody received. Every layer had b
 
 ## What we removed {#sec-removed}
 
-The work after the incident took nine days, and most of it consisted of removing things [@gate-handbook-9-6]. One repetition was overlooked.
+The work after the incident took nine days, and most of it consisted of removing things [@gate-handbook-9-6]. One repetition was overlooked: for an employee of the contact centre, the 27 calls could be 54.
 
 | Layer | Until October | Since 12 November |
 | :--- | :--- | :--- |
 | Library | Three attempts of ten seconds | None; it receives the time that is left |
 | Gateway | Three attempts | None; separate shares of the quota |
-| Adapter | Nothing | **One repetition,** only if time is left, and never for more than 10% of the calls |
-| Page of the contact centre | One repetition after ten seconds, unknown to us until 23 November | None since 23 November |
+| Adapter | Nothing | **One repetition,** only if time is left, and never for more than 10% of the questions |
+| Page of the contact centre | One repetition after ten seconds, also when facts had come; unknown to us until 23 November | None since 23 November |
 | Runtime | Three attempts, then the second model | One call of the adapter |
 | Circuit breaker | Counts errors | Counts slow answers as errors |
 | Deadline | Each layer its own | Eight seconds from the page, passed on to everybody |
@@ -120,17 +120,17 @@ The work after the incident took nine days, and most of it consisted of removing
 
 **QS-03 has the simplest test of all.** A stand-in for the supplier never answers. The test asks one question and counts the calls that arrive. More than two, and the build is red [@gate-handbook-9-6]. At first it began at the runtime. So it stayed green while the page of the contact centre repeated by itself, which only the exercise of 23 November showed. Since then it begins at the page of each consumer [@gate-assumptions]. It took an hour to write. It would have found the 27 on any day of the summer.
 
-**QS-09 is a test of the gate itself.** Once a month, somebody weakens a sentence in the prompt so that three critical cases are right in about 70% of the runs, and opens a pull request. The gate has to stop it. It will miss about one in 25, so a single miss is repeated, and two in a row are a fault of the gate [@gate-assumptions].
+**QS-09 is a test of the gate itself.** Once a month, somebody weakens a sentence in the prompt so that three critical cases are right in about 70% of the runs, and opens a pull request. The gate has to stop it. It will miss about one in 25, so a single miss is repeated, and two in a row are a fault of the gate. A single harmed case is stopped with 66%. If the night run sees it fail twice, the change goes back by itself, and if it fails once, the author has to explain it before noon [@gate-assumptions].
 
 # Trade-offs and Sensitivity Points {#sec-tradeoffs}
 
-**Fewer repetitions mean more failures on good days.** With three layers, a single lost call was almost always repaired. With one repetition, about one question in 400 ends with an answer from facts [@gate-assumptions]. That is within the 99.5%. We prefer a small, steady loss to a rare and complete one.
+**Fewer repetitions mean more failures on good days.** With three layers, a single lost call was almost always repaired. With one repetition, about one question in 400 ends with an answer from facts [@gate-assumptions]. For questions on the state of an order, this is still useful. For the others it is a failure, and it fits within the 0.5% that we permit ourselves. We prefer a small, steady loss to a rare and complete one.
 
 **The deadline is a sensitivity point.** The parts of an answer took 5.8 seconds for the slowest 5% before we changed them, and 3.7 after it [@gate-handbook-9-1]. The first attempt may take four seconds, which is enough for more than 95% of all answers. A repetition needs about three. With a deadline of eight, there is time for one. With six, there would be none, and QS-03 and QS-04 would have to be calculated again.
 
 **Speed against care.** The limit of 90 words saved a second, and users liked the shorter answers better [@gate-handbook-9-1]. A shorter answer also has less room for an exception to a rule. In February 2028, a new model filled the room that we had not given it, and its answers broke off. Since then, the length belongs to the bundle, and each new model is tested with long questions.
 
-**The gate costs time on every change.** Three runs for each case take nine minutes in place of six [@gate-assumptions]. QS-06 permits ten. If the gate becomes slower, people begin to collect changes, and then nobody sees any more which of them did the damage.
+**The gate costs time and money on every change.** Three runs for each case take nine minutes in place of six, and about 11 euros in place of 3.70. That is some 270 euros a month for pull requests in place of 90, and the finance partner agreed. Testing the 44 critical cases 100 times cost 140 euros, once [@gate-handbook-10-6] [@gate-assumptions]. QS-06 permits ten. If the gate becomes slower, people begin to collect changes, and then nobody sees any more which of them did the damage.
 
 # What These Scenarios Do Not Cover {#sec-gaps}
 
