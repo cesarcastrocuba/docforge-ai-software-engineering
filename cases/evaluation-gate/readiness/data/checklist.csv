@@ -1,6 +1,6 @@
 id,pillar,question,status,risk,evidence,owner,due
 RE-01,reliability,Does one question cause at most two calls to the supplier?,met,high,Test with a supplier that never answers is part of every build since 2027-11-08; 2 calls counted,Ordering team,
-RE-02,reliability,Does the circuit breaker open when the supplier is slow?,met,high,Exercise of 2027-11-16 with 12 seconds for 5% of the questions: open after the third slow answer,Ordering team,
+RE-02,reliability,Does the circuit breaker open when the supplier is slow?,met,high,Exercise of 2027-11-16 with 12 seconds for 5% of the questions: open after the third question without an answer in time,Ordering team,
 RE-03,reliability,Does an answer from facts arrive within the deadline?,met,high,Same exercise: 8 seconds at most and 249 of 250 useful outcomes; whole peak in the load test of 2027-11-15,Ordering team,
 RE-04,reliability,Does the quota of the second model suffice for the full load?,not-met,high,Quota covers 40% of the expected peak; increase requested on 2027-11-10,Platform team,2027-11-24
 RE-05,reliability,Has recovery after a disturbance been observed?,partial,medium,Seen for 5% of the questions; the block of 10 June met almost nobody and the outage of 21 September met the old code,Platform team,2027-11-23
