@@ -236,7 +236,7 @@ The library returns an object with about 20 fields, and the adapter needs six. *
 | :--- | :--- | :--- |
 | Time until an outcome | 4 seconds for 95% [@ord-handbook-9-6]; `Unavailable` counts as missed | At the caller |
 | Cost per solved question | Below five cents [@ord-handbook-9-6] | Record of each call |
-| Useful outcomes | 99.5% [@ord-handbook-9-6] | `Answered`, `NotUnderstood` and `NeedsPerson` with the reasons `requested`, `declined` and `not_answerable`; everything else counts as a failure |
+| Useful outcomes | 99.5% [@ord-handbook-9-6] | `Answered`, `NotUnderstood` and `NeedsPerson` with the reasons `requested`, `declined` and `not_answerable`; everything else counts as a failure, except calls that a caller's own limit stops, which are counted apart |
 | All failures together | Alarm above 0.5% in a day, or above 2% in an hour with at least five | For each adapter |
 | `declined`, `not_answerable` | Alarm if a share doubles against the week before | For each adapter |
 | A new unknown state | Alarm at the third occurrence of the same word | At once |
@@ -244,7 +244,7 @@ The library returns an object with about 20 fields, and the adapter needs six. *
 
 : Targets; the alarm for a new state is the handbook's [@ord-handbook-7-6], the other alarms are ours since version 2.0 [@ord-assumptions] {#tbl-sla}
 
-**A rise can be a fault.** In February, 64% answered questions were a record. In early 2027, zero rejected states were a success. Since then, an alarm also sounds if `Answered` rises by more than three points in a week, or if a reason in `NeedsPerson` falls to zero, above all `unknown_state`. The daily `BANANA` counts neither here nor for the alarm after the third occurrence. The first question is then what we have stopped seeing.
+**A rise can be a fault.** In February, 64% answered questions were a record. In early 2027, zero rejected states were a success. Since then, an alarm also sounds if `Answered` rises by more than three points in a week, or if a reason in `NeedsPerson` that normally occurs every day falls to zero, above all `unknown_state`. For `unknown_end`, zero is the healthy value. The daily `BANANA` counts neither here nor for the alarm after the third occurrence. The first question is then what we have stopped seeing.
 
 # Versioning and Deprecation {#sec-versioning}
 
