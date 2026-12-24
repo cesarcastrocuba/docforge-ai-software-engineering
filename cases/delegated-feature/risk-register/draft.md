@@ -104,7 +104,7 @@ A-02 is still open for 168 stores. The feature has worked there for seven weeks,
 
 # Issues {#sec-issues}
 
-**I-01 is late, and it costs more than it seems.** As long as nobody pays for a missing item, no store has a reason to correct its stock. In August and September, 2.1% of the orders had at least one missing item [@del-assumptions]. **I-02 is as old.** A manager who does not know whether a pause counts against the store will wait too long. Until the decision, a pause does not count.
+**I-01 is late, and it costs more than it seems.** As long as nobody pays for a missing item, no store has a reason to correct its stock. In August and September, 2.1% of the orders had at least one missing item [@del-assumptions]. **I-02 is as old.** A manager who does not know whether a pause counts against the store will wait too long. The trigger for open questions in @tbl-triggers is new, and both are its first cases: the two heads decide by 20 October. Until then, a pause does not count.
 
 # Dependencies {#sec-dependencies}
 

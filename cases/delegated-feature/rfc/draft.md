@@ -67,9 +67,10 @@ This time, agents write most of the code. That makes the old mistake cheaper to 
 
 ## Words {#sec-words}
 
-- **Available** means: on the shelf of the chosen store, according to the stock system, minus everything reserved, minus one item as a reserve.
+- **Available** means: on the shelf of the chosen store, according to the stock system, minus everything reserved, minus one item as a reserve. Furniture and chilled food are never available in this sense.
 - **Ready** means: an employee has put the order on the collection shelf and has scanned it.
 - **Collection time** is the earliest time that we promise: on the same day, two hours after the order is placed; otherwise by rule 5.
+- **Later collection** is the collection of today: delivered to the store, after two or three days.
 - **Placed** means: when the customer sees the collection time before the payment. This time is held for 15 minutes.
 
 ## Rules {#sec-rules}
@@ -88,14 +89,14 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 | 5 | When it is placed later, or on a day on which the store is closed, the collection time MUST be one hour after opening on the next day on which the store is open, and 10:00 at the earliest. |
 | 6 | When the order is placed after midnight and before the store opens, rule 5 applies as in the evening. The next day is then the day that has just begun. |
 | 7 | The storefront MUST show the collection time before the customer pays. |
-| 8 | A store MUST be able to pause the same day by itself, on its device, for the rest of the day at most. Meanwhile, it offers the later collection. |
+| 8 | A store MUST be able to pause the same day by itself, on its device, for the rest of the day at most. Meanwhile, it offers collection on the next day on which it is open, by rule 5. |
 | 9 | The opening hours are taken from the store service [@del-handbook-12-6]. |
 
 ### Order
 
 | No. | Rule |
 | ---: | :--- |
-| 10 | With the payment, the order service MUST reserve the items in the store. Both are checked again just before. When an item is no longer available, or the 15 minutes are over, nothing is charged, and the customer sees the new offer. |
+| 10 | With the payment, the order service MUST reserve the items in the store. Availability and collection time are checked again just before the payment. When an item is no longer available, or the 15 minutes are over, nothing is charged, and the customer sees the new offer. |
 | 11 | A reservation MUST end when the order is collected, cancelled or expired. |
 | 12 | The confirmation MUST name store, collection time and opening hours of this day, and a code. |
 | 13 | The customer MAY cancel until the order is collected. The payment goes back at once. |
@@ -128,13 +129,14 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 | 18:00 | 20:00 | **Tomorrow from 10:00.** "More than two hours" excludes the limit |
 | 18:30 | 20:00 | Tomorrow from 10:00 |
 | 18:30, store opens at 11:00 tomorrow | 20:00 | Tomorrow from 12:00 |
+| 13:00, store paused at 12:30 | 20:00 | Tomorrow from 10:00 |
 | 23:59 or 07:15, store opens at 09:00 | 20:00 | From 10:00 on the day that begins |
 | Saturday 19:00 | 20:00, closed on Sunday | Monday from 10:00 |
 | Sunday 12:00 | Closed on Sunday | Monday from 10:00 |
 
 : Collection times, for rules 4 to 6 [@del-handbook-12-3] [@del-handbook-12-6] [@del-assumptions] {#tbl-times}
 
-The third line took a quarter of an hour. The store manager said: "Nobody will open the door at eight" [@del-handbook-12-3].
+The third line took a quarter of an hour. The store manager said: "Nobody will open the door at eight" [@del-handbook-12-3]. The second line leaves one minute to collect. The store organization accepts this, because the page shows the closing time and the order waits for seven days [@del-assumptions].
 
 | On the shelf | Reserved | Ordered | Available? |
 | ---: | ---: | ---: | :--- |
@@ -142,6 +144,7 @@ The third line took a quarter of an hour. The store manager said: "Nobody will o
 | 5 | 1 | 4 | No |
 | 1 | 0 | 1 | No: the last item often lies in somebody's basket |
 | No answer | | 1 | No |
+| 9, chilled food | 0 | 1 | No: later collection |
 
 : Availability, for rules 1 to 3 [@del-assumptions] {#tbl-available}
 
@@ -166,29 +169,32 @@ Cases from the counter, for rules 15 to 21 [@del-assumptions]:
 
 ## Not included {#sec-not_included}
 
-Furniture, chilled food and payment in the store [@del-handbook-12-6]. Also not: a new design of the page for stores, a search for "stores near me", new kinds of notification, and collection from lockers [@del-assumptions]. Agents complete things. Whatever stands here is not built, even if it looks useful.
+Furniture, chilled food and payment in the store [@del-handbook-12-6]. Also not: a new design of the page for stores, a search for "stores near me", notifications other than those of rules 12, 16, 17, 18 and 20, and collection from lockers [@del-assumptions]. Agents complete things. Whatever stands here is not built, even if it looks useful.
 
 ## One owner for each answer {#sec-owners}
 
-@fig-owners shows who answers which question. In 2027, each team calculated availability for itself.
+@fig-owners shows who answers which question. In 2027, each team calculated availability for itself. Ordering owns the reservations, the messages and the money, and fulfilment calls its functions.
 
 ```diagram
 type: dataflow
 id: fig-owners
 title: "Each question has one owner"
-alt: "A customer chooses a store on the storefront. The storefront asks the availability function of fulfilment whether all items are in the store. The device in the store tells fulfilment when the store pauses. The storefront asks the collection time function of ordering when they can be collected, which in turn reads opening hours from the store service. After payment, the order goes to the ordering team's order record, and from there to the device in the store."
+alt: "A customer chooses a store on the storefront. The storefront asks the availability function of fulfilment whether all items are in the store. Fulfilment asks the stock system what is on the shelf, and the order record what is reserved. The device in the store tells fulfilment when the store pauses. The storefront asks the collection time function of ordering when they can be collected, which in turn reads opening hours from the store service. After payment, the order goes to the ordering team's order record, and from there to the device in the store."
 elements:
   - {id: cust, kind: external, label: "Customer", at: [0, 0]}
   - {id: front, kind: process, label: "Storefront", at: [0, 1]}
   - {id: avail, kind: process, label: "Fulfilment", at: [1, 0]}
-  - {id: time, kind: process, label: "Ordering", at: [1, 1]}
-  - {id: hours, kind: external, label: "Store service: opening hours", at: [2, 1]}
-  - {id: order, kind: store, label: "Order and reservation", at: [1, 2]}
-  - {id: device, kind: external, label: "Device in the store", at: [2, 2]}
+  - {id: stock, kind: external, label: "Stock system", at: [2, 0]}
+  - {id: time, kind: process, label: "Ordering", at: [1, 2]}
+  - {id: hours, kind: external, label: "Store service: opening hours", at: [2, 2]}
+  - {id: order, kind: store, label: "Order and reservation", at: [1, 1]}
+  - {id: device, kind: external, label: "Device in the store", at: [2, 1]}
 relations:
   - {from: cust, to: front, label: "Order, store"}
   - {from: front, to: avail, label: "Available?"}
   - {from: avail, to: front, label: "Yes or no"}
+  - {from: avail, to: stock, label: "On the shelf?"}
+  - {from: order, to: avail, label: "Reserved"}
   - {from: front, to: time, label: "When?"}
   - {from: time, to: front, label: "Time"}
   - {from: time, to: hours, label: "Date"}
@@ -212,7 +218,7 @@ The contracts, the two functions and the reservation are done first, then the ot
 | Task | Team | Rules | Proof |
 | :--- | :--- | :--- | :--- |
 | 1 Contracts of both functions and of the new event | Ordering | 1, 4, 14 | Compatibility check; readers found by the script; red class |
-| 2 `available`, with reservations | Fulfilment | 1, 2 | @tbl-available, four hidden cases |
+| 2 `available`, with reservations | Fulfilment | 1, 2 | @tbl-available, four hidden cases, one property |
 | 3 No answer from the stock system | Fulfilment | 3 | Stand-in that never answers |
 | 4 `collection_time` | Ordering | 4, 5, 6 | @tbl-times, six hidden cases, one property |
 | 5 Opening hours from the store service | Ordering | 9 | Test against the service |
@@ -222,7 +228,7 @@ The contracts, the two functions and the reservation are done first, then the ot
 | 9 Confirmation | Storefront | 12 | Text in all languages |
 | 10 Cancellation and payment back | Ordering | 13 | Red class: two people |
 | 11 List and pause on the device | Fulfilment | 8, 14, 15 | Recorded session in one store |
-| 12 Missing item | Fulfilment | 16 | Cases from the counter; red class |
+| 12 Missing item; calls ordering for message, time and refund | Fulfilment | 16 | Cases from the counter; red class |
 | 13 Reminder in the store | Fulfilment | 17 | Clock moved in the test |
 | 14 Message to the customer | Ordering | 18 | Sent once, also after a restart |
 | 15 Handover | Fulfilment | 19 | Recorded session; second use refused; red class |
@@ -261,8 +267,9 @@ One agent builds all parts in three repositories, and we look at the result. It 
 
 1. **Weeks 1 to 5,** from 19 June: contracts, both functions and reservation, then the red tasks, then the rest. Expiry may follow until week 8, because it is needed only on the eighth day. Everything is switched off for customers.
 2. **Weeks 6 and 7:** three of the twelve stores of week 8, with employees as customers.
+   Meanwhile, each of the 180 stores is instructed: half an hour for each shift, and one order prepared as an exercise. We expect six minutes of work for each order, or about an hour a day for a store.
 3. **Week 8,** to 11 August: twelve stores with customers, for one week.
-4. **Friday, 11 August:** the store organization and the head of engineering decide on the next step. They need all 17 tasks accepted, 95% of the orders ready in time in the twelve stores, and the expiry shown with a moved clock, since no order is seven days old by then.
+4. **Friday, 11 August:** the store organization and the head of engineering decide on the next step. They need all 17 tasks accepted, 95% of the orders ready in time in the twelve stores, and the expiry shown with a moved clock, since no order is seven days old by then. A store that has not done its exercise starts later.
 5. **Monday, 14 August:** all 180 stores. One switch for each store and one for all.
 
 We expect five to ten orders a day for each store, so one late order says nothing. If fewer than 90% of the last 30 orders of a store were ready in time, we talk with the store on the same day. Without a remedy within two days, its switch is turned off [@del-assumptions].
@@ -272,7 +279,7 @@ We expect five to ten orders a day for each store, so one late order says nothin
 - The code for collection says nothing about the customer and works once.
 - The device in the store shows first name, initial and order, and no address.
 - An identity document is looked at and never recorded.
-- Steps are recorded without the name of the employee, as agreed with the works council. Times are evaluated for each store and not for a person [@del-assumptions].
+- Steps are recorded without the name of the employee, as proposed to the works council. Times are evaluated for each store and not for a person [@del-assumptions].
 
 # Open Questions {#sec-open_questions}
 

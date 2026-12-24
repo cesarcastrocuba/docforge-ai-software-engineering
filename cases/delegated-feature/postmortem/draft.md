@@ -64,6 +64,7 @@ The time to detect counts from the first order for the holiday. The first custom
 | Paid back on request | 31 orders |
 | Cost of vouchers, deliveries and calls | About 3,400 euros |
 | Share of all orders until then | 190 of some 55,000, or 0.3% |
+| **Customers told "ready" too early since 14 August** | About 1,650 of 55,000, or 3% (see @sec-ready) |
 
 : Impact; all values but the first are ours [@del-assumptions] {#tbl-impact}
 
@@ -112,7 +113,7 @@ While we were looking for the holiday, the contact centre asked another question
 
 The specification has a definition: ready means that an employee has scanned the order. A page later, rule 18 says that the message is sent when the collection time has come. **The text contradicted itself, and an agent was obliged to stop at a contradiction.** It did not notice, and neither did we. The message had been wrong before, for each order that was late. That was 3% of all orders, and we had taken their calls for impatience [@del-assumptions].
 
-This finding is worth more than the first. A holiday comes once a year. "Ready" was sent some 1,250 times a day.
+This finding is worth more than the first. A holiday comes once a year. "Ready" was sent some 1,250 times a day. From 28 September to 6 October, until SC-03 was done, the message read: "We expect your order to be ready from …".
 
 # Trigger {#sec-trigger}
 
