@@ -103,7 +103,7 @@ use is the subject of the postmortem.
 
 - Twelve months and 1.1 million euros, where a translation promised five months and 500,000 euros.
 - The old module runs for a year longer than it is needed.
-- The database of prices stays larger than on most days necessary.
+- The database of prices stays larger than is necessary on most days.
 
 ## What happened
 

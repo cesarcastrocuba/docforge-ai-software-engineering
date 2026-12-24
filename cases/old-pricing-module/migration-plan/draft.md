@@ -97,11 +97,11 @@ A rewrite had been estimated at 2.4 million in 2022 and rejected [@pri-handbook-
 | :--- | ---: | ---: |
 | Knowing: map, rules, questions, time of the department | 270,000 | 24% |
 | Writing: eight slices, among it 30,000 for agents | 170,000 | 15% |
-| Proving: recording, comparison, calculating along | 330,000 | 30% |
+| Proving: recording, comparison, calculating along | 330,000 | 29% |
 | Introducing: facade, switches, operation of both, support until January 2031 | 240,000 | 21% |
 | Reserve; committed to slice 2 since March | 90,000 | 8% |
 | Additional for slice 2, approved with this version | 20,000 | 2% |
-| **Total** | **1,120,000** | **100%** |
+| **Total** | **1,120,000** | **100%, rounded** |
 
 : Budget [@pri-handbook-18-6] [@pri-assumptions] {#tbl-budget}
 
@@ -130,7 +130,7 @@ The first slice is small and leads through everything. **The second has the grea
 
 Slices 3 to 8 are built by the four engineers of the pricing team, two slices at a time, each in about six weeks. They need less time than slice 2, because each has about half of its rules or fewer and uses the parts that slices 1 and 2 have built. Slice 6 has 52 rules and gets eight weeks.
 
-A slice that is not accepted moves by three weeks, and the following ones move with it. **The plan can bear one such delay.** After a second one, slice 8 waits until January. **The last possible date is 13 November.** After this, changes are frozen, and what is missing waits until January. The old module can carry it, because support has been bought until 31 January 2031.
+A slice that is not accepted moves by three weeks, and the following ones move with it. **The plan can bear one such delay.** After a second one, slice 8 waits until January. No switch falls into the summer sale: slice 3 would then wait until 24 July, and slice 4 until 14 August, so that slice 8 would come on 13 November. **The last possible date is 13 November.** After this, changes are frozen, and what is missing waits until January. The old module can carry it, because support has been bought until 31 January 2031.
 
 <!-- migration-waves -->
 
@@ -172,7 +172,7 @@ relations:
 ```
 
 1. **Tuesday, 07:00:** the last comparison is green. The authority for the data of this slice moves to the new module, and the old one receives copies from then on. Which module answers is decided for each article until 11:00.
-2. **07:15:** the new module answers for 5% of the articles. Each article has one price at any time.
+2. **07:15:** the new module answers for 5% of the articles. Each article has one price at any time. Discounts, member prices, campaigns and limits depend on a customer or an order. In slices 2, 5, 6 and 8, customers are therefore divided and not articles, and an order is never calculated by two modules.
 3. **09:00:** 50% of the articles, if no difference is without a cause.
 4. **11:00:** all articles. The old module calculates along for two weeks, and the prices are compared.
 5. **Every evening** for two weeks, the department reads the figures of the business: revenue, margin and discounts for each group of articles.
@@ -180,6 +180,8 @@ relations:
 # Rollback {#sec-rollback}
 
 **One switch for each slice leads back within a minute.** It works because the old module stays able to run and receives every change of a price as a copy. The decision may be made by the engineer on duty alone. They have to give no reason first. The authority for the data returns with the switch. The changes since the last copy, at most a minute old, are applied before. The cache then delivers the entries of the old module, which are warm and current.
+
+**A rule may change during the year as well,** for example a tax rate. Until the end of the year, each change of a rule is made and tested in both modules. The engineer who stays does this for the old one, with one day a week after October. A way back also brings back the 53 rules that we have deleted and the 61 that we have corrected. The department knows this list, and the service desk has it for such a day [@pri-assumptions].
 
 **The old module stays for a full year after the last slice,** until October 2030. That is the longest cycle of our business [@pri-handbook-18-2]. The support costs 45,000 euros for twelve months [@pri-assumptions]. Two colleagues would have preferred to save them.
 
@@ -211,7 +213,7 @@ By hand, we have added cases for the end of the year, both changes of clocks, th
 
 | What | Until | Who |
 | :--- | :--- | :--- |
-| Code and procedures into the archive | 1 November 2030 | Pricing team |
+| Code and procedures into the archive | A year after the last switch, 1 November 2030 at the earliest | Pricing team |
 | Database, after a copy for the tax authorities, ten years | 1 November 2030 | Platform team |
 | Accounts, jobs, dashboards, entry in the catalogue | 15 November 2030 | Platform team |
 | Contract for the runtime | Ends on 31 January 2031 | Finance partner |
@@ -225,7 +227,7 @@ By hand, we have added cases for the end of the year, both changes of clocks, th
 | A rule stands neither in the code as we read it nor in anybody's memory | Calculating along; a year with the old module | We learn of it in operation |
 | No reserve is left before the first switch | Every further euro is a decision of the head of engineering, with the finance partner, within a week | A second surprise costs time or scope |
 | The department agrees to everything because it is tired | Portions of 20; every tenth question has an answer we know to be wrong | Watched each month |
-| Slice 2 takes longer than three weeks | It comes early, and two more people help until 25 May; the switch on 29 May is covered by the four engineers | Slices 7 and 8 could move to January |
+| Slice 2 is not ready on 29 May | It comes early, and two more people help until 25 May; the switch on 29 May is covered by the four engineers | Slices 7 and 8 could move to January |
 | Prices are right and the business is wrong | Figures of the business every evening | Somebody has to read them |
 
 : Risks [@pri-assumptions] {#tbl-risks}
