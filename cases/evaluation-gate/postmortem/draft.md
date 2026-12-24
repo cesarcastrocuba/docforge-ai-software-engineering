@@ -45,7 +45,7 @@ document_control:
 
 # Summary {#sec-summary}
 
-From 22 to 30 May 2028, the order assistant told 1,150 club members that they had 30 days for a return. They have 60 [@gate-handbook-10-6].
+From 22 to 30 May 2028, the order assistant told 1,150 club members that they had 30 days for a return. They have 60 [@gate-handbook-10-6]. All of them live in the three countries where other customers have 30.
 
 **The gate had found the fault, three times.** A change shortened the section on return periods in the prompt. The gate was red with three critical cases, all about club members. The run was repeated: red with two of them, then with one, then green. The rule said that the gate must be green, and it was.
 
@@ -64,15 +64,16 @@ The engineer who made the change is one of the authors, at their own wish. They 
 | Club members with a wrong period | 1,150 in eight days |
 | Of these, threw away the packaging or kept a product they had wanted to return | About 200 |
 | Damage, mostly returns without packaging | About 14,000 euros |
-| Customers without club membership | Not affected; their period is 30 days |
+| Customers without club membership in these three countries | Not affected; 30 days is their period |
+| Customers in the home market | Not affected; 60 days apply to everybody there |
 
-: Impact from 22 to 30 May 2028 [@gate-handbook-10-6]; the last line is ours [@gate-assumptions] {#tbl-impact}
+: Impact from 22 to 30 May 2028 [@gate-handbook-10-6]; the last two lines are ours [@gate-assumptions] {#tbl-impact}
 
 **How we found the 1,150.** The record of every answer holds the number of adapter, model and prompt. The index of the previous incident was not part of it, but the prompt was, and here that is enough. A search for answers about return periods to club members under this bundle gave 3,870. The answers were compared with 60 days by code, and two people read all that did not agree [@gate-assumptions]. The model was therefore right in about 70% of these conversations and wrong in 30%.
 
 **What we did for them.** All 1,150 received a message with the right period. Whoever had already let it pass received another 30 days, and packaging was not asked for [@gate-handbook-10-6] [@gate-assumptions]. 
 
-Eight days before, another incident with wrong periods had ended. It had a different cause: a new index that an old version could not read. We mention it because customers do not see two causes. Some read a wrong period twice in one month.
+Eight days before, another incident with wrong periods had ended. It had a different cause: a new index that an old version could not read. There, customers in the same three countries had read 60 in place of 30, the rule of the home market. We mention it because customers do not see two causes. They saw a shop whose periods were too long in one week and too short in the next.
 
 # Contributing Factors {#sec-contributing_factors}
 
@@ -124,7 +125,7 @@ A useful change: the section on return periods had 21 lines, and nine were enoug
 
 : Options at 09:55 [@gate-assumptions] {#tbl-options}
 
-The four other changes returned on 8 June, each through the new gate. One of them was stopped.
+The four other changes were submitted again on 8 June. Three passed the new gate, and one was stopped.
 
 # Detection {#sec-detection}
 
@@ -173,7 +174,7 @@ It has five sentences and stands in the repository [@gate-handbook-10-6]:
 
 - We measured how many changes the gate had stopped, 11 in the first quarter, and never how often it was asked.
 - We built the night run so that nothing would escape us, and sent it to a place where nobody looks.
-- An employee knew it on the second day and had no form for "the assistant is wrong". EG-09 is the button that was missing. It would have saved six days, more than any other task.
+- An employee knew it on the second day and had no form for "the assistant is wrong". EG-09 is the button that was missing. It would have saved six days even if the gate and the night run had both missed the fault.
 
 ## Where we got lucky {#sec-got_lucky}
 
@@ -190,4 +191,4 @@ It has five sentences and stands in the repository [@gate-handbook-10-6]:
 - The four runs of 22 May, with the result of each case.
 - Calculation of @tbl-chance.
 
-*Added on 21 July 2028.* Six weeks after the new rule, runs that are red without a cause have fallen from 12% to 2% [@gate-handbook-10-6]. Of the 37 flaky cases of the spring, 15 had a disputable answer, nine a check that was too narrow, and eight shared data with others. Only five really varied because of the model [@gate-handbook-10-5]. That is one run of about 50. The button has been pressed five times in these weeks. Four times, measuring more confirmed the red. Once, a group of cases that are not critical had stood just below its limit, and all six attempts together put it above. We know that this is not quite neutral, because nobody measures a green group again [@gate-assumptions]. The four open tasks are done. EG-07 was finished on 12 July, five days late. Until then, a check of the prompts in every build held the 60 days for club members in place [@gate-assumptions].
+*Added on 21 July 2028.* Six weeks after the new rule, runs that are red without a cause have fallen from 12% to 2% [@gate-handbook-10-6], which is one of about 50 runs [@gate-assumptions]. Of the 37 flaky cases of the spring, 15 had a disputable answer, nine a check that was too narrow, and eight shared data with others. Only five really varied because of the model [@gate-handbook-10-5]. The button has been pressed five times in these weeks. Four times, measuring more confirmed the red. Once, a group of cases that are not critical had stood just below its limit, and all six attempts together put it above. We know that this is not quite neutral, because nobody measures a green group again [@gate-assumptions]. The four open tasks are done. EG-07 was finished on 12 July, five days late. Until then, a check of the prompts in every build held the 60 days for club members in place [@gate-assumptions].

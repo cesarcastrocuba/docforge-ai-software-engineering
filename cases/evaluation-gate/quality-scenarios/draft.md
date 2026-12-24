@@ -61,11 +61,11 @@ The last column was the hardest. "Everywhere" had been our answer to availabilit
 
 <!-- utility-tree -->
 
-QS-03, QS-04 and QS-09 are rated high in importance and in difficulty. All three are about a protection, and all three can only be shown by letting something fail on purpose.
+QS-03, QS-04, QS-09 and QS-10 are rated high in importance and in difficulty. All four are about a protection, and all four can only be shown by letting something fail on purpose.
 
 # Quality Attribute Scenarios {#sec-scenarios}
 
-QS-01, QS-02, QS-04, QS-06, QS-07 and QS-08 are those of October. QS-03 and QS-05 followed in November, and QS-09 in June.
+QS-01, QS-02, QS-04, QS-06, QS-07 and QS-08 are those of October. QS-03, QS-05 and QS-10 followed in November, and QS-09 in June.
 
 <!-- scenario-catalog -->
 
@@ -130,7 +130,7 @@ The work after the incident took nine days, and most of it consisted of removing
 
 **Speed against care.** The limit of 90 words saved a second, and users liked the shorter answers better [@gate-handbook-9-1]. A shorter answer also has less room for an exception to a rule. In February 2028, a new model filled the room that we had not given it, and its answers broke off. Since then, the length belongs to the bundle, and each new model is tested with long questions.
 
-**The gate costs time and money on every change.** Three runs for each case take nine minutes in place of six, and about 11 euros in place of 3.70. That is some 270 euros a month for pull requests in place of 90, and the finance partner agreed. Testing the 44 critical cases 100 times cost 140 euros, once [@gate-handbook-10-6] [@gate-assumptions]. QS-06 permits ten. If the gate becomes slower, people begin to collect changes, and then nobody sees any more which of them did the damage.
+**The gate costs time and money on every change.** Three runs for each case take nine minutes in place of six. QS-06 permits ten minutes. A run costs about 11 euros in place of 3.70. With some 36 runs a month, that is 400 euros in place of 90 in the spring, when there were 24, and the finance partner agreed. Testing the 44 critical cases 100 times cost 140 euros, once [@gate-handbook-10-6] [@gate-assumptions]. If the gate becomes slower, people begin to collect changes, and then nobody sees any more which of them did the damage.
 
 # What These Scenarios Do Not Cover {#sec-gaps}
 
@@ -143,7 +143,7 @@ The work after the incident took nine days, and most of it consisted of removing
 | Scenarios | Owner | Reviewed |
 | :--- | :--- | :--- |
 | QS-01, QS-02, QS-07, QS-08 | Ordering team | Every quarter |
-| QS-03, QS-04, QS-05 | Ordering team and platform team together | Every quarter, and each October before the peak |
+| QS-03, QS-04, QS-05, QS-10 | Ordering team and platform team together | Every quarter, and each October before the peak |
 | QS-06, QS-09 | Owner of the gate | Every month with the planted decline |
 
 : Owners [@gate-assumptions] {#tbl-owners}
