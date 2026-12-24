@@ -84,7 +84,7 @@ Resolving includes the freeze for Christmas: until 9 January, the old module ans
 | Seasonal cases by hand | 61, for sales, clocks and taxes | The calendar of the business itself, with its campaigns |
 | The report | Complete and honest: "very likely" | 19 questions, written as one result |
 | Approval | The right people | An answer. Silence counted as one |
-| Evening figures of the business | Revenue, margin, discounts | Quantity for each customer |
+| Evening figures of the business | Read for two weeks after each switch | The reading for slice 8 ended on 6 November, and quantity for each customer was not among the figures |
 
 : Seven steps [@pri-handbook-18-6] [@pri-assumptions] {#tbl-factors}
 
@@ -134,7 +134,7 @@ The engineer on duty switched back alone, 18 minutes after the call. The plan ha
 
 A clerk in the warehouse noticed that a pallet was going to a private address [@pri-handbook-18-6]. It was half past ten, and the first such order was almost ten hours old. **All our screens were green.** They compared prices, and the prices were right.
 
-Would the figures of the evening have shown it? Yes, in the evening. By then, there would have been about 12,000 such orders and a loss of nearly 400,000 euros, if the pace had stayed the same [@pri-assumptions].
+Would the figures of the evening have shown it? Hardly. The two weeks of reading after the last switch had ended on 6 November, and the quantity for each customer was not among the figures. By 20:00, at the same pace, there would have been about 9,800 such orders and a loss of 320,000 euros [@pri-assumptions].
 
 # Action Items {#sec-action_items}
 
@@ -153,6 +153,8 @@ Unreached branches are no longer called dead. They are called "not yet seen", an
 : The 19 branches [@pri-handbook-18-6] [@pri-assumptions] {#tbl-nineteen}
 
 **For proof of non-use, the period is now 13 months** [@pri-handbook-18-6]. It would have shown type K, on 24 November 2028. It would not have shown the leap day. A longer period helps against the year and not against the calendar. This is why the question comes first and the period second.
+
+**And the other 417?** Agents had explained them, and the department had approved them by the same silence. When we checked such statements in spring, four of 60 were wrong. At this rate, some 28 of the 417 could be. K-08 therefore asks a named person about each of them, in groups with the same reason. The old module is not switched off before this is done.
 
 # Lessons Learned {#sec-lessons_learned}
 
@@ -183,4 +185,6 @@ Unreached branches are no longer called dead. They are called "not yet seen", an
 - Final report on the old module, appendix D: the list of the 19 branches.
 - Telephone note of 30 November, with the consent of the retired engineer.
 
-*Added on 18 January 2030.* Slice 8 has been back in the new module since 9 January, with the limit. In the repetition of the offer, 214 orders asked for more than two, and all were limited [@pri-assumptions]. The replacement is complete. It cost 1.18 million euros, of which 31,000 were for agents, and a new kind of price takes eight days instead of seven weeks [@pri-handbook-18-6]. The old module stays able to run until November 2030, one more last Friday in November included [@pri-assumptions].
+*Added on 18 January 2030.* Slice 8 has been back in the new module since 9 January, with the limit. In the repetition of the offer, 214 orders asked for more than two, and all were limited [@pri-assumptions]. All eight slices are live. The replacement cost 1.18 million euros, of which 31,000 were for agents. The 80,000 above the plan went into slice 2, which took two more people for ten weeks. A new kind of price takes eight days instead of seven weeks [@pri-handbook-18-6]. The old module stays able to run until November 2030, one more last Friday in November included [@pri-assumptions].
+
+Two actions are still open. The counters will be 13 months old in February. The new check of the 417 explained branches is half done: 209 are confirmed, and three were wrong and have been taken over [@pri-assumptions].

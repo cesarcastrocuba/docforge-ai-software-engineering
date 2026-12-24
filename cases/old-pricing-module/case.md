@@ -73,7 +73,7 @@ or a question cannot be heard.
 
 ## 9. Constraints
 
-- From November to January, no change to prices *(handbook 18.6)*.
+- In the peak season, the calculation of prices is not changed *(handbook 18.6)*.
 - The department has eleven hours a week for questions *(assumed)*.
 - Prices that have been displayed are honoured *(handbook 18.6)*.
 

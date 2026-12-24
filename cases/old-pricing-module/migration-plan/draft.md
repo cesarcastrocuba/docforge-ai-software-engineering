@@ -43,7 +43,7 @@ The pricing module calculates prices for the stores, the shop and the wholesale 
 
 **The plan has two parts.** First, we find out what the module does (November to April). Then we replace it in eight slices (May to October). Version 1.0 permitted the first part only. This version contains its results and asks for nothing that we do not know yet.
 
-**Not included:** new kinds of price, which wait until the end; the choice of prices by the department; the database of articles. From November to January, nothing that calculates a price is changed [@pri-handbook-18-6].
+**Not included:** new kinds of price, which wait until the end; the choice of prices by the department; the database of articles. During the peak season, the calculation of prices is not changed [@pri-handbook-18-6]. For us, this means from 16 November 2029 to 6 January 2030. The prices themselves change every day.
 
 <!-- standards -->
 
@@ -70,12 +70,13 @@ The pricing module calculates prices for the stores, the shop and the wholesale 
 
 One new module with one interface. A rule stands in one place, has a name that the department uses, and has at least one example. Rounding comes from the shared `money.rounding`.
 
-**A slice is accepted** when four things are true:
+**A slice is accepted** when five things are true:
 
 1. All its cases have been calculated by both modules, and each difference has a cause and a decision. The drawer "unknown" is empty [@pri-handbook-18-2].
 2. The department has signed the intended corrections.
 3. For a week, the new module has calculated along in production, and its answer was only compared.
 4. The switch back has been practised in the week before, with a clock.
+5. Each unreached branch of the slice is in one of the drawers of @tbl-drawers.
 
 # Strategy by Workload {#sec-strategy_by_workload}
 
@@ -134,7 +135,8 @@ A slice that is not accepted moves by three weeks, and the following ones move w
 - **The department is the narrow place.** Its three people have eleven hours a week for this plan, agreed in writing. This is enough for 40 questions a week. No second migration uses the same people [@pri-handbook-18-5] [@pri-assumptions].
 - The engineer who stays is released for half of the time until October.
 - The one who retired may be called. They have offered it, and there is a contract for up to 20 hours [@pri-assumptions].
-- The shared cache is emptied slice by slice at a switch and never as a whole.
+- The shared cache is never emptied. At a switch, the prices of the slice are calculated by the module that answers from then on, and they replace the old entries within ten minutes. The review of November asked for this after the summer sale.
+- Slices 1 to 6 take the tax from the old module, through the facade. Slice 7 replaces it for all.
 
 # Cutover {#sec-cutover}
 
@@ -173,7 +175,7 @@ relations:
 
 # Rollback {#sec-rollback}
 
-**One switch for each slice leads back within a minute.** It works because the old module stays able to run and receives every change of a price as a copy. The decision may be made by the engineer on duty alone. They have to give no reason first.
+**One switch for each slice leads back within a minute.** It works because the old module stays able to run and receives every change of a price as a copy. The decision may be made by the engineer on duty alone. They have to give no reason first. The authority for the data returns with the switch. The changes since the last copy, at most a minute old, are applied before, and the prices of the slice in the cache are replaced.
 
 **The old module stays for a full year after the last slice,** until October 2030. That is the longest cycle of our business [@pri-handbook-18-2]. The support costs 45,000 euros for twelve months [@pri-assumptions]. Two colleagues would have preferred to save them.
 
@@ -193,7 +195,7 @@ The recording ran from January to March. What happens in other months is not in 
 
 : Three drawers {#tbl-drawers}
 
-The report is due on 5 October, before the last slice.
+The drawers are filled slice by slice, two weeks before each switch. A branch without a use belongs to no slice. All of them are collected for one report on 5 October, before the last slice.
 
 ## Seasonal cases {#sec-seasonal}
 
