@@ -55,6 +55,16 @@ This port lets the Order service ask a question about an order and receive an ou
 
 <!-- standards -->
 
+| | Chat | Assistant of the contact centre |
+| :--- | :--- | :--- |
+| Who asks | Customer | Employee, for a customer who is on the line |
+| Which orders | Those of the session | The order that the employee has opened, with the rights of their role; each access is recorded with their name |
+| `NeedsPerson` | An employee takes over | The screen shows the reason, and the employee answers from the order |
+| `NotUnderstood` | The customer is asked once | The employee rephrases |
+| Limit | Ten questions a minute for a customer | 30 a minute for an employee |
+
+: The two consumers [@ord-assumptions] {#tbl-consumers}
+
 # Interaction Diagram {#sec-interaction}
 
 @fig-cut shows the case of February, with the behaviour of version 2.0.
@@ -103,8 +113,8 @@ Outcome = Answered | NeedsPerson | NotUnderstood | Unavailable
 | :--- | :--- |
 | Idempotency | `answer` has no effect, so it may be repeated. Two calls can give two texts, and the caller shows only the first |
 | Timeout | Four seconds at the caller, 3.5 in the adapter for everything, the repetition included |
-| Rate limit | 20 calls at a time for each instance and ten a minute for each customer; above that `Unavailable`, at once |
-| Authentication | None at the port, which is a call inside the service. The adapter identifies itself at the common access to models with a certificate of its own |
+| Rate limit | 20 calls at a time for each instance, and the limits of @tbl-consumers; above that `Unavailable`, at once |
+| Authentication | None at the port, which is a call inside the service. Both consumers have checked their user and the access to the order before it. The adapter identifies itself at the common access to models with a certificate of its own |
 
 : Behaviour of a call [@ord-assumptions] {#tbl-call}
 
@@ -118,7 +128,7 @@ Outcome = Answered | NeedsPerson | NotUnderstood | Unavailable
 | :--- | :--- |
 | `question.text` | Up to 2,000 characters, as the customer wrote it |
 | `question.turns` | Up to six earlier turns |
-| `order` | Loaded by code with the identity from the session. **The model never names a customer** [@ord-handbook-5-3] |
+| `order` | Loaded by code before the call, with the rights of the customer or the employee (@tbl-consumers). **The model never names a customer** [@ord-handbook-5-3] |
 | `order.state` | A value of our list, or `unknown` with the original word |
 
 : Input {#tbl-in}
@@ -176,7 +186,7 @@ Some calls end before a model is asked, or inside the adapter:
 | What happens | Outcome | Reason |
 | :--- | :--- | :--- |
 | The order belongs to somebody else | None. The service refuses the request before the port, as for every page | |
-| Question longer than 2,000 characters | `NotUnderstood` | |
+| Question longer than 2,000 characters | None. The consumer rejects it with a message of its own | |
 | State of the order unknown, and the question is about it | `NeedsPerson` | `unknown_state` |
 | Rate limit reached | `Unavailable` | |
 | Error in the adapter itself | `NeedsPerson`, with an alarm | `unknown_end` |
@@ -205,9 +215,9 @@ The library returns an object with about 20 fields, and the adapter needs six. *
 # Security {#sec-security}
 
 - The text of the model is input from outside. It is escaped before it appears on a page, and numbers of orders in it are compared with the order that went in [@ord-handbook-5-1].
-- The order is loaded with the rights of the customer. A request for another order ends before a model is called.
+- The order is loaded with the rights of whoever asks. A request for another order ends before a model is called.
 - Text of customers may contain instructions. The port has no tool with an effect, so such a text can spoil an answer and move nothing.
-- **What leaves us:** the text of the question, up to six turns, and state, items and dates of the order. Name, address and payment data do not. The common access to models filters what customers type themselves. The supplier processes the text on our behalf, may not train with it and deletes it after 30 days, as we do.
+- **What leaves us:** the text of the question, up to six turns, and state, items and dates of the order. Name, address and payment data do not. The common access to models filters what customers type themselves. The supplier processes the text on our behalf, may not train with it and deletes it after 30 days. So do we, unless the question belongs to a return, for which the design of the runtime sets 90.
 - Records hold the bundle, the outcome, the reason and the duration. The text is kept apart for 30 days.
 
 # Non-Functional Requirements and SLA {#sec-sla}
@@ -217,7 +227,8 @@ The library returns an object with about 20 fields, and the adapter needs six. *
 | Time until an outcome | 4 seconds for 95% [@ord-handbook-9-6]; `Unavailable` counts as missed | At the caller |
 | Cost per solved question | Below five cents [@ord-handbook-9-6] | Record of each call |
 | Useful outcomes | 99.5% [@ord-handbook-9-6] | `Answered`, `NotUnderstood` and `NeedsPerson` with the reason `declined`; everything else counts as a failure |
-| `cut_off`, `failed_check`, `unknown_state` | Alarm if one of them exceeds 0.3% within an hour | For each adapter |
+| All failures together | Alarm above 0.5% within an hour | For each adapter |
+| `declined` | Alarm if the share doubles against the week before | For each adapter |
 | A new unknown state | Alarm at the third occurrence of the same word | At once |
 | `unknown_end` | Alarm at the first occurrence | At once |
 

@@ -37,7 +37,7 @@ How do we change the model by the end of August, and what do we want to have whe
 - The present model is out of use by 31 July, a month before its end [@ord-assumptions].
 - The next change takes days and not weeks.
 - The assistant keeps its 60% and its four seconds.
-- Most of the code can be tested without a model. Today there are 12 such tests [@ord-handbook-5-6].
+- Most of the code can be tested without a model. For answers, there are 12 such tests today [@ord-handbook-5-6].
 - No more than eight weeks for two of our people, because the other work goes on [@ord-assumptions].
 
 # Considered Options {#sec-options}

@@ -16,8 +16,9 @@ are illustrative and listed in `assumptions.yaml`.
 
 Quillmere Retail Group sells in stores and online. Its order assistant answers questions about
 orders in the web shop and the app, with 11,000 conversations a week *(handbook 6.6)*. It lives
-inside the Order service and belongs to the ordering team. Since February 2027 it has also acted: it
-registers returns and triggers refunds of up to 20 euros *(handbook 8.6; month assumed)*. The
+inside the Order service and belongs to the ordering team. Since November 2026 it has
+registered simple returns, and since February 2027 an agent has handled the difficult ones and
+triggered refunds of up to 20 euros *(handbook 8.6; months assumed)*. The
 [AI systems architecture examples](https://github.com/cesarcastrocuba/docforge-ai-systems-architecture/blob/main/cases/returns-agent/case.md)
 tell how the company decided what this agent may do. This case is about the code.
 
@@ -124,8 +125,8 @@ runtime is open until a third agent is planned.
 - **10 March 2028.** The contract says what an answer is. Each day, a test sends the state `BANANA`
   through the chain, and it arrives as unknown *(handbook 7.6)*.
 
-**What the three have in common.** Each time, the code was tidy, the tests were green and a figure
-had improved. Each time, somebody at the edge noticed it: an employee in the warehouse, one in
+**What the three have in common.** Each time, the code was tidy and the tests were green. In
+October and February, a figure had even improved. Each time, somebody at the edge noticed it: an employee in the warehouse, one in
 customer service, a customer who was asked twice.
 
 ## Provenance
