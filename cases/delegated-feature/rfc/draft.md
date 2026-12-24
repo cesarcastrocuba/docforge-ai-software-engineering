@@ -70,6 +70,7 @@ This time, agents write most of the code. That makes the old mistake cheaper to 
 - **Available** means: on the shelf of the chosen store, according to the stock system, minus everything reserved, minus one item as a reserve.
 - **Ready** means: an employee has put the order on the collection shelf and has scanned it.
 - **Collection time** is the earliest time that we promise.
+- **Placed** means: at the moment at which the customer confirms the payment.
 
 ## Rules {#sec-rules}
 
@@ -87,14 +88,14 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 | 5 | When it is placed later, or on a day on which the store is closed, the collection time MUST be one hour after opening on the next day on which the store is open, and 10:00 at the earliest. |
 | 6 | When the order is placed before the store opens on a day on which it is open, the two hours count from opening time. |
 | 7 | The storefront MUST show the collection time before the customer pays. |
-| 8 | A store MUST be able to pause the same day by itself, for the rest of the day at most. |
+| 8 | A store MUST be able to pause the same day by itself, on its device, for the rest of the day at most. Meanwhile, it offers the later collection. |
 | 9 | The opening hours are taken from the store service [@del-handbook-12-6]. |
 
 ### Order
 
 | No. | Rule |
 | ---: | :--- |
-| 10 | With the payment, the order service MUST reserve the items in the store. |
+| 10 | With the payment, the order service MUST reserve the items in the store. Availability and collection time are checked again just before. When one has changed, nothing is charged, and the customer sees the new offer. |
 | 11 | A reservation MUST end when the order is collected, cancelled or expired. |
 | 12 | The confirmation MUST name store, collection time and opening hours of this day. |
 | 13 | The customer MAY cancel until the order is collected. The payment goes back at once. |
@@ -105,7 +106,7 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 | ---: | :--- |
 | 14 | The order MUST appear on the devices of the store within one minute. |
 | 15 | An employee MUST confirm each item. When an item is missing, the employee reports it with one tap. |
-| 16 | When an item is missing, the customer MUST be told at once and choose: the rest today, everything later, or cancellation. Without an answer within one hour, the rest is prepared. What is missing MUST be paid back. The collection time moves by the time that the choice took. |
+| 16 | When an item is missing, the customer MUST be told at once and choose: the rest today, everything later, or cancellation. Without an answer within one hour, the rest is prepared. What is missing MUST be paid back. The collection time moves by the time that the choice took. When it would then lie after closing, rule 5 applies. |
 | 17 | When half of the time until collection has passed, counted in opening hours, and nobody has begun, the store manager MUST receive a reminder. |
 | 18 | When the collection time has come, the customer receives the message "Your order is ready for collection today from …". |
 
@@ -149,6 +150,8 @@ Cases from the counter, for rules 15 to 21 [@del-assumptions]:
 | What happens | What the customer reads | What the store sees |
 | :--- | :--- | :--- |
 | One of two items is missing | Three choices, valid for one hour | Order waits until the choice; new collection time |
+| The same, order of 17:59, no answer until 20:30 | "Tomorrow from 10:00", and the money for the missing item | Rest is prepared in the morning |
+| Somebody else buys the last item during the payment | Nothing charged; new offer | Nothing |
 | The customer comes before the collection time | Nothing new | "Ready" or "in progress" |
 | The customer comes on the eighth day | "Paid back on …" | Order no longer on the list |
 | Somebody else comes with the code | Nothing | Handover is permitted |
@@ -173,7 +176,7 @@ Furniture, chilled food and payment in the store [@del-handbook-12-6]. Also not:
 type: dataflow
 id: fig-owners
 title: "Each question has one owner"
-alt: "A customer chooses a store on the storefront. The storefront asks the availability function of fulfilment whether all items are in the store. It asks the collection time function of ordering when they can be collected, which in turn reads opening hours from the store service. After payment, the order goes to the ordering team's order record, and from there to the device in the store."
+alt: "A customer chooses a store on the storefront. The storefront asks the availability function of fulfilment whether all items are in the store. The device in the store tells fulfilment when the store pauses. It asks the collection time function of ordering when they can be collected, which in turn reads opening hours from the store service. After payment, the order goes to the ordering team's order record, and from there to the device in the store."
 elements:
   - {id: cust, kind: external, label: "Customer", at: [0, 0]}
   - {id: front, kind: process, label: "Storefront", at: [0, 1]}
@@ -191,13 +194,14 @@ relations:
   - {from: time, to: hours, label: "Date"}
   - {from: front, to: order, label: "Paid order"}
   - {from: order, to: device, label: "To prepare"}
+  - {from: device, to: avail, label: "Pause"}
 ```
 
 ## Plans and tasks {#sec-plans}
 
 | Team | Plan in short | Tasks |
 | :--- | :--- | ---: |
-| Fulfilment | One function `available(store, items)`, used by everybody; list on the device; reminder; record of steps | 7 |
+| Fulfilment | One function `available(store, items)`, used by everybody; list and pause on the device; reminder; record of steps | 7 |
 | Ordering | One function `collection_time(store, now)`; reservation in the order's own transaction; messages; expiry | 7 |
 | Storefront | Asks both functions and calculates nothing; choice of store; confirmation | 3 |
 
@@ -212,12 +216,12 @@ The contracts, the two functions and the reservation are done first, then the ot
 | 3 No answer from the stock system | Fulfilment | 3 | Stand-in that never answers |
 | 4 `collection_time` | Ordering | 4, 5, 6 | @tbl-times, six hidden cases, one property |
 | 5 Opening hours from the store service | Ordering | 9 | Test against the service |
-| 6 Reservation with the payment | Ordering | 10, 11 | Interruption after each step |
+| 6 Reservation with the payment | Ordering | 10, 11 | Interruption after each step; last item sold during the payment |
 | 7 Offer and collection time on the page | Storefront | 1, 2, 7 | Recorded page, screen reader |
-| 8 Choice of store with pause | Storefront | 8 | Pause seen within a minute |
+| 8 Choice of store, with what a paused store offers | Storefront | 8 | Pause seen within a minute |
 | 9 Confirmation | Storefront | 12 | Text in all languages |
 | 10 Cancellation and payment back | Ordering | 13 | Red class: two people |
-| 11 List on the device | Fulfilment | 14, 15 | Recorded session in one store |
+| 11 List and pause on the device | Fulfilment | 8, 14, 15 | Recorded session in one store |
 | 12 Missing item | Fulfilment | 16 | Cases from the counter; red class |
 | 13 Reminder in the store | Fulfilment | 17 | Clock moved in the test |
 | 14 Message to the customer | Ordering | 18 | Sent once, also after a restart |

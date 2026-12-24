@@ -3,7 +3,7 @@
 case: delegated-feature
 assumptions:
   - id: calendar
-    value: "First attempt in summer 2027; text of 2 June 2028, read aloud on 12 June, version 1.1 on 14 June, approval on 16 June; tasks from 19 June; ready on 9 August; twelve stores from 7 August, all stores on Monday, 14 August 2028; regional holiday on Wednesday, 27 September 2028; three months end on 13 November; changes frozen from 17 November 2028. Earlier incidents: discount engine from May to June 2027 and the sale of 3 and 4 July 2027; review policy from 10 January 2028 and the package of 27 January; renamed field on 21 March 2028; end of the old payment client on 2 May 2028"
+    value: "First attempt in summer 2027; text of 2 June 2028, read aloud on 12 June, version 1.1 on 14 June, approval on 16 June; tasks from 19 June; twelve stores from 7 August, last task done on 9 August, all stores on Monday, 14 August 2028; regional holiday on Wednesday, 27 September 2028; three months end on 13 November; changes frozen from 17 November 2028. Earlier incidents: discount engine from May to June 2027 and the sale of 3 and 4 July 2027; review policy from 10 January 2028 and the package of 27 January; renamed field on 21 March 2028; end of the old payment client on 2 May 2028"
     used_in: [case, rfc, risk-register, postmortem]
     why: "The handbook gives durations and some months, and no years."
     status: proposed

@@ -40,7 +40,7 @@ Three teams have built same-day collection for 180 stores in seven and a half we
 
 It is not a list of all risks of the feature. Load, payment and the usual faults of software are treated where they always are. R-08 to R-10 are here because the first attempt failed at one of them, and stores have to live with the others.
 
-**Six of the twelve risks had happened to us before,** in other work, and two happened in this feature: R-01 and R-12. We did not have to imagine them.
+**Six of the twelve risks had happened to us before,** in other work, and four happened in this feature: R-01, R-10, R-11 and R-12. We did not have to imagine them.
 
 | Risk | What happened | Since then |
 | :--- | :--- | :--- |
@@ -70,7 +70,7 @@ Likelihood and impact go from 1 to 5, and the score is their product. 15 and mor
 
 A risk that has happened to us can still have a low likelihood now, because something was done about it.
 
-**What we accept.** The head of engineering accepts a high risk only with a date by which its treatment works. A risk of lost customer data is not accepted at any score.
+**What we accept.** The head of engineering accepts a high risk only with a date by which its treatment works. A risk of lost customer data is never retained without treatment, and the head of engineering signs what remains.
 
 # Register Summary {#sec-register_summary}
 
@@ -86,7 +86,7 @@ A risk that has happened to us can still have a low likelihood now, because some
 
 ## R-01 was on the list, and it was the wrong risk {#sec-r01}
 
-On 19 June, R-01 read: "An agent misunderstands a rule." Likelihood 3, impact 3, treated by clear sentences, examples and reading aloud. All of that was done, and it worked: no rule was misunderstood in 17 tasks.
+On 19 June, R-01 read: "An agent misunderstands a rule." Likelihood 3, impact 3, treated by clear sentences, examples and reading aloud. All of that was done, and it worked: no misunderstood rule reached a customer.
 
 On 27 September, 190 orders were accepted for 23 stores that were closed for a regional holiday [@del-handbook-12-6]. The rule on opening hours was read correctly. That the source could have no answer stood nowhere. **We had protected ourselves against a wrong reading, and what we met was silence.** A treatment for one does nothing for the other. The clearer the text, the less anybody looks for what is missing in it.
 
@@ -118,12 +118,12 @@ T-01 is retained until spring. Joining the two reservations now would change cod
 
 | Risk | Treatment | What it has shown by 6 October | Residual |
 | :--- | :--- | :--- | ---: |
-| **R-01** | Each pull request lists the assumptions of the agent, and a person approves each one or passes it on. Before approval, an agent is asked what the text does not say. By 13 October in all three repositories | Old text as a test: "regional holidays" in fourth place [@del-handbook-12-6] | 3 × 3 |
+| **R-01** | Each pull request lists the assumptions of the agent, and a person approves each one or passes it on. Before approval, an agent is asked what the text does not say. By 13 October in all three repositories | Old text as a test: "regional holidays" in fourth place [@del-handbook-12-6] | 3 × 4 |
 | R-02 | Script that searches all repositories for readers; contracts in a folder of their own, where an agent stops | Task 1: four readers of the order event found, two of them unknown to us | 1 × 5 |
 | R-03 | Pipeline checks dates and names in the files with instructions | Two expired lines found and deleted | 1 × 4 |
 | R-04 | Cases that only the pipeline knows, one property for each function | `collection_time` failed in a hidden case, a store that closes at 19:00, and was corrected | 1 × 4 |
 | R-05 | Packages younger than 30 days are blocked; a new one needs two people | Three proposals: two not needed, one known and permitted | 1 × 5 |
-| **R-06** | Three classes; at most 400 lines; two open pull requests for each engineer | Median for yellow 19 minutes. But line 88 was in a change that had been read for 19 minutes | 3 × 4 |
+| **R-06** | Three classes; at most 400 lines; two open pull requests for each engineer | Median for yellow 19 minutes. But line 88 was in a small change, read with the usual care | 3 × 4 |
 | R-07 | Two people for each module explain it on a whiteboard; exercise in an unfamiliar module | Not begun | 2 × 3 |
 | R-08 | One function; a rule in the pipeline forbids access to the stock tables from elsewhere | No second calculation | 1 × 4 |
 | R-09 | Pause for a store; a limit of orders for each store and hour; more people on four Saturdays; decision on I-02 | Not yet tested by a strong day | 3 × 4 |

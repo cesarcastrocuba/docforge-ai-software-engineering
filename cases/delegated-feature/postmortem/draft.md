@@ -13,7 +13,7 @@ authors:
 date: "2028-10-06"
 started: "2028-09-26T18:00:00+02:00"
 detected: "2028-09-27T14:25:00+02:00"
-mitigated: "2028-09-27T14:50:00+02:00"
+mitigated: "2028-09-27T16:30:00+02:00"
 resolved: "2028-09-28T16:00:00+02:00"
 language: "en"
 diagram_style: classic
@@ -79,7 +79,7 @@ By the numbers, this was a small incident. Until then, 97% of the orders had bee
 | Open questions | A list with nine entries | It contained what we knew that we did not know |
 | Task for the agent | "It is all in the specification" | So the agent had no reason to ask, and the reviewer none to look |
 | Comment in the code | An honest sentence | A comment asks nobody |
-| Review | One person, 19 minutes | They read whether the code did what the rule said, and it did |
+| Review | One person, with the usual care | They read whether the code did what the rule said, and it did |
 | Tests | Eight visible and six hidden cases for collection times | They came from the text and had the same gap |
 | **Message "ready"** | Rule 18 sends it by the clock | It said that an order was ready although nobody had touched it |
 | Reminder to the store | Rule 17, sent from 19:30 on the evening before | In the evening, "tomorrow from 10:00" looked like work for the morning shift. In the morning, the devices lay in locked rooms |
@@ -146,7 +146,7 @@ A holiday that applies in one region. It was in the calendar of every household 
 
 **The switch did not stop the messages.** It ends new orders only. Between 14:50 and 16:30, the clock sent "ready" to 21 more customers, although we knew better. SC-09 closes this gap.
 
-**The second row is the best chance of all.** The stores were open, and the employees knew. SC-10 gives them the button.
+**The third row is the best chance of all.** The stores were open, and the employees knew. SC-10 gives them the button.
 
 From the photo to the switch it took 25 minutes. From the first call to the photo it took four hours.
 
@@ -171,7 +171,7 @@ The third part is ours. It lets a person see within seconds which entries deserv
 ## What went well {#sec-went_well}
 
 - One switch for each store: only 23 were switched off, and 157 went on.
-- The comment. Without it, the search would have taken longer than nine minutes.
+- The comment. Without it, the search on the next morning would have taken longer.
 - The store service supplied the missing entries within a day. The stores had always known when they were closed [@del-handbook-12-6].
 
 ## What went wrong {#sec-went_wrong}

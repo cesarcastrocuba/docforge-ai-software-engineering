@@ -1,7 +1,7 @@
 time,event,source
 2028-06-12T10:00:00+02:00,A store manager reads the specification aloud and nobody misses anything,Minutes
 2028-06-26T15:40:00+02:00,"Task 5: an agent reads the opening hours from the store service. Line 88 says: no special entry: assume regular hours",Repository
-2028-06-27T11:05:00+02:00,The change is approved after 19 minutes and merged,Pipeline
+2028-06-27T11:05:00+02:00,The change is approved after a review and merged,Pipeline
 2028-08-14T06:00:00+02:00,Same-day collection starts in all 180 stores,Release record
 2028-09-26T18:00:00+02:00,"First order with a collection time on the holiday: tomorrow from 10:00",Order records
 2028-09-26T19:30:00+02:00,"First reminder that nobody has begun. The evening shift leaves the order for the morning, as with every order for tomorrow",Device records
