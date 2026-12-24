@@ -1,0 +1,135 @@
+---
+title: "Engineering AI Standards"
+doc_type: "tech-standards"
+subtitle: "Eight sentences for people, and the checks that must not lose their meaning"
+scope: "All 320 engineers and every agent that changes a repository"
+version: "2.0.0"
+status: "Approved"
+owner: "Head of engineering"
+review_date: "2027-10-22"
+language: "en"
+date: "2027-07-23"
+diagram_style: classic
+data:
+  standards: "data/standards.yaml"
+document_control:
+  version: "2.0.0"
+  status: "Approved"
+  owner: "Head of engineering"
+  reviewers:
+    - "Checkout architect"
+    - "Payment team"
+    - "Legal department"
+    - "Works council"
+    - "Data protection officer"
+  approvers:
+    - "Head of engineering"
+  history:
+    - version: "1.0.0"
+      date: "2026-11-06"
+      author: "Eight engineers and the checkout architect"
+      changes: "One page with eight sentences, in force before the peak season; catalogue of 17 standards behind it"
+    - version: "2.0.0"
+      date: "2027-07-23"
+      author: "Checkout architect"
+      changes: "After the wrong partial refunds of June: the sentence on payment code follows the type Money and no longer a folder; three other checks replaced for the same reason; each check names what would make it blind"
+---
+
+# Purpose and Scope {#sec-purpose}
+
+An engineer reads one page: eight sentences, each with a reason. This document stands behind that page. It says which standard supports each sentence, how far it has come, and what checks it.
+
+| Sentence on the page | Reason | Standard |
+| :--- | :--- | :--- |
+| A person answers for every change | An agent cannot be asked at night why it did something | BUS-04 |
+| Approved tools only, access within one day | The contract makes the difference, not the model | TEC-01 |
+| No customer data and no credentials in prompts | What has left us cannot be taken back | DAT-01, DAT-02 |
+| Agents work in the prepared environment | An agent runs commands that it finds in files | TEC-03 |
+| Agents propose and people merge | Somebody must have looked | TEC-04, TEC-06 |
+| Rules of the business get tests from people | A model implements what is usual, and not what we agreed | APP-05 |
+| Say so if an agent wrote a substantial part | The reviewer looks for other errors | BUS-05 |
+| **Code that calculates or moves money is changed only with a person from the payment team** | **Money is calculated by people who understand money** | **APP-03** |
+
+: The eight sentences since 23 July 2027; the last one is new [@sta-handbook-4-6] [@sta-assumptions] {#tbl-sentences}
+
+The eight sentences apply to all 320 engineers. The checks run in the 40 repositories of the checkout, and other teams take them over by the end of the year. The enterprise policy on AI stands above this document and is not repeated here.
+
+Questions go to one address, with an answer within two working days. In the first month there were 61, and in the sixth 14. After three months, 88% of the engineers said that they knew what they were allowed to do. Before, it had been 34% [@sta-handbook-4-6].
+
+<!-- standards -->
+
+# Standards Lifecycle {#sec-lifecycle}
+
+A standard is proposed, on trial, active, deprecated or obsolete. A trial is limited to a named pilot. A deprecated check goes on running until its replacement has shown that it finds the same cases. Only then is it removed.
+
+<!-- standards-summary -->
+
+# Standards Catalogue {#sec-catalog}
+
+<!-- standards-catalog -->
+
+# What Would Make a Check Blind {#sec-blind}
+
+**What happened.** The old sentence said: "Payment code is written by people." The pipeline rejected each change by an agent in the folder `payment/`. The auditors praised the rule.
+
+```diagram
+type: steps
+id: fig-rule
+title: "How a rule stayed behind"
+alt: "Four steps. In November 2026 the rule protects the folder payment. In April 2027 a person moves the calculation of partial refunds to the shared library, with the approval of the payment team. On 14 June an agent extends the library and the check is silent. On 25 June the fault is repaired; for eleven days, one in 40 partial refunds had been wrong by up to four cents."
+items:
+  - {label: "November", text: "The check protects the folder payment"}
+  - {label: "April", text: "A person moves the calculation to shared/money"}
+  - {label: "14 June", text: "An agent changes 60 lines there"}
+  - {label: "25 June", text: "Repaired: one in 40 partial refunds was wrong"}
+```
+
+The agent had set a default for the number of decimal places. Two people reviewed the change, and neither was from the payment team. Nobody broke a rule. The daily comparison with the bank found the difference, and the payment team then searched for two days in its own folder [@sta-handbook-4-6].
+
+**We had translated an intention into a place, because places are easy to check.** We therefore asked the same question about every check: what would have to be renamed for it to become blind?
+
+| Intention | Check until June | Blind if | Check from now on |
+| :--- | :--- | :--- | :--- |
+| Money is calculated by people who understand money | Folder `payment/` | Code moves | Use of the type `Money` in a calculation, in any folder |
+| Business rules are tested by people | Marked test folders | A test is written elsewhere | Mark on the test itself; author is a person |
+| Agents do not merge | Protected branches, by name | A branch has another name | The identity of an agent has no right to merge |
+| Customer data stay here | Filter in the approved tool | Another way to the model | Filter in the common access to models |
+| Agents cannot reach production | Container without credentials | Credentials arrive in a file | Unchanged, and the network permits no connection |
+| Every automatic contributor is known | Identity with an owner | A person lends their own | Unchanged, plus a weekly list of commits between 22:00 and 05:00 |
+
+: Six checks and what they rest on [@sta-handbook-4-6] [@sta-assumptions] {#tbl-blind}
+
+The last line has its own story. Before the identities existed, an engineer's script had let an agent merge 214 changes in 17 repositories, under the engineer's name and mostly at two in the morning. We had asked people which tools they used when they wrote code. The script did not write code when they did [@sta-handbook-1-6]. The background agent of the platform team, in contrast, has had an identity of its own since March 2026, and every one of its changes could be found at once.
+
+**The new checks have limits too.** The type `Money` finds only what uses it. Amounts that are calculated as plain numbers remain invisible. A search on 12 July found 23 such places in six repositories. They are being converted, and until then they stand on a list that the check reads [@sta-assumptions].
+
+**How we test a check.** Once a quarter, somebody tries to get past it without bad intentions: rename a folder, move a function, add a branch, use a second tool. The result is written down. On 15 and 16 July, the four new checks were tried with 20 such changes. They stopped 18. The two others used amounts as plain numbers [@sta-assumptions].
+
+# Phase-Out and Replacement {#sec-transitions}
+
+<!-- standards-transitions -->
+
+The four deprecated checks run beside the new ones until 30 September. **Two checks at once cost some patience,** since a change in `payment/` is now reported twice. It costs less than discovering in August that the new one misses something.
+
+# Exemptions {#sec-exemptions}
+
+| Exemption | Scope | Why | Ends |
+| :--- | :--- | :--- | :--- |
+| Tests by people for the old pricing module | One repository | Nobody knows all of its rules; tests record what it does today | 31 December 2027 |
+| Amounts as plain numbers | 23 places in six repositories | Conversion runs, two or three places a week | 30 September 2027 |
+
+: Exemptions in force [@sta-assumptions] {#tbl-exemptions}
+
+An exemption has an end date and an owner. Without a new decision it ends on that day, and the check stops the next change. An urgent repair at night needs no exemption: the person on call decides, and the payment team looks at the change the next morning.
+
+# Governance and Review {#sec-governance}
+
+**Who changes the page.** Any engineer, by pull request with a reason. The eight sentences need the approval of the head of engineering. A change that concerns people, such as records of their work, needs the works council first. A new check needs the team whose intention it carries: for money, that is the payment team.
+
+**What a proposal contains:** the intention in one sentence, the check, what would make it blind, and what it costs in minutes per change.
+
+**Each quarter,** one hour with new cases from daily work, the test of the checks, and one question: which sentence can go? More than eight sentences would not fit on the page. A ninth has to replace one.
+
+**Figures about people.** BUS-06 is younger than the first version. In May, a number from the appendix of an experiment travelled to the supervisory board without its explanation, and seven positions were removed from a plan [@sta-handbook-3-6]. Since then, no report has an appendix of numbers without an interpretation, and page one says what must not be concluded. Whoever quotes a figure asks its author first. The answer comes within 24 hours.
+
+**After an incident,** the first question is what this document had said about the matter. In June it had said the right thing, about the wrong place.

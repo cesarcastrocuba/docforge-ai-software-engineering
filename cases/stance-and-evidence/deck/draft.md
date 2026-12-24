@@ -1,0 +1,180 @@
+---
+title: "Our experiment did not find 40% more output"
+subtitle: "Correction for the management board and the works council"
+author: "Checkout architect"
+doc_type: "presentation"
+language: "en"
+template: "modern"
+date: "2027-07-09"
+topic: "AI software engineering"
+variants: [full, condensed]
+---
+
+<!-- layout: title -->
+Kicker: Management board and works council · 9 July 2027
+# Our experiment did not find 40% more output
+Correction, and what we ask you to decide
+
+Note:
+In May, a slide said that our own study confirmed 40% more output. It came from my report, and the report does not say that. Seven positions were removed from next year's plan. I want to show what we found, how the number left the building, and what follows. I ask for one decision today.
+
+---
+
+<!-- layout: content -->
+Kicker: The one result
+# A gain in total time is probable, and it is not proved
+
+```diagram
+type: stats
+id: fig-deck-result
+title: "212 tasks, with and without an agent"
+alt: "Three figures. Total time minus 14 percent, range from minus 27 to plus 2. Time for writing minus 46 percent. Time for review plus 31 percent."
+items:
+  - {value: "−14%", label: "Total time; range −27% to +2%"}
+  - {value: "−46%", label: "Time for writing"}
+  - {value: "+31%", label: "Time for review"}
+```
+
+Source: [@sta-handbook-3-6]
+
+Note:
+24 volunteers, eight weeks from January to March. For each task, a coin decided whether the agent could be used, so each person is compared with themselves. The range just includes zero. Writing became much faster and reviews took longer, and the customer waits for both. Defects within 30 days were 11 with the agent and 9 without, which tells us nothing.
+
+---
+
+<!-- layout: comparison -->
+Kicker: Where the 40% came from
+# The number counted smaller parcels, and not more goods
+
+| | What it measured | Result |
+| :--- | :--- | :--- |
+| Line 14 of the appendix | Merged pull requests per person and week | +40% {.highlight} |
+| The instructions for participants | "Divide your work into smaller pull requests" | Followed |
+| Amount of work per week | Tasks of the same size | Hardly changed |
+
+Source: [@sta-handbook-3-6]
+
+Note:
+People with an agent divided their work into smaller parts because we had recommended it. So there were more parts. The explanation stood on the next page of the report. The number also matched exactly what a supplier had promised, and that made it welcome.
+
+---
+
+<!-- layout: content -->
+<!-- condensed: keep -->
+Kicker: How it travelled
+# Four correct steps ended in a wrong plan
+
+```diagram
+type: steps
+id: fig-deck-way
+title: "From line 14 to seven positions"
+alt: "Four steps. The report of 19 March lists all values in an appendix. In May a slide says that an internal study confirms 40 percent more output. The plan for the coming year removes seven of 38 positions. In June the works council asks for the source."
+items:
+  - {label: "19 March", text: "The appendix lists all values"}
+  - {label: "May", text: "A slide: 40% more output"}
+  - {label: "May", text: "Seven of 38 positions removed"}
+  - {label: "4 June", text: "The works council asks for the source"}
+```
+
+Source: [@sta-assumptions]
+
+Note:
+Nobody lied. The report was correct in every line, and the person who prepared the slide quoted it correctly. My mistake was the form. I published a number that can be misunderstood, without a sentence beside it. A number that can be misunderstood will be, if it is welcome. It took until the works council asked.
+
+---
+
+<!-- layout: cards -->
+Kicker: What must not be concluded
+# This does not mean that fewer people can do the same work
+
+## We examined
+- Suitable tasks of 24 volunteers
+- Time from start to production
+- Eight weeks
+
+## We did not examine
+- Fewer people in a team
+- Being on call, planning, repair
+- People who did not volunteer
+
+## We know
+- Writing is a small part of the way
+- Reviews need experienced people
+- They are the bottleneck now
+
+Source: [@sta-handbook-3-6]
+
+Note:
+The heading is the sentence that should have been on page one of my report. If anything, the result points the other way. Reviews take 31% longer, and they need the people who know the system. Two colleagues whose positions were on the list have accepted offers elsewhere. One of them was the only person who knew the interface to the tax office.
+
+---
+
+<!-- layout: comparison -->
+Kicker: What would bring the gain
+# The way after writing is where the time is
+
+| Measure | Evidence of our own | State |
+| :--- | :--- | :--- |
+| Smaller changes | Reviews are the longest wait | Trial in two teams |
+| Fast, reliable tests | 31% to 57% solved at the first attempt | Six repositories |
+| Descriptions of our own frameworks | 8 to 12 points more tasks solved | Five frameworks done |
+| Another, better agent | No clear difference between three | Not now |
+
+Source: [@sta-assumptions]
+
+Note:
+The figures in the second and third line come from the evaluation of three agents and from the teams' records. They count solved tasks and not delivered changes, so please do not add them to the 14%. We repeat the experiment in August, with smaller changes. I do not know what will come out, and I will not promise a number.
+
+---
+
+<!-- layout: cards -->
+Kicker: The decision
+# Return the seven positions to the plan, and decide again with evidence
+
+## We ask for
+- All seven positions back in the plan
+- Four can be filled at once
+- Three from October 2028 at the latest
+
+## If you say no
+- Reviews get longer, not shorter
+- The tax interface has nobody
+- We cannot say what else breaks
+
+## What would change our mind
+- A gain in delivery, two quarters long
+- With reviews and defects included
+
+Source: [@sta-assumptions]
+
+Note:
+Four of the positions have only been blocked, so they can return this month. For three, the budget has been given to other areas. Finance proposes to return them with the next budget, and I would prefer it earlier. A plan with fewer people may be right one day. Then it should rest on delivery that has become faster and has stayed faster for two quarters.
+
+---
+
+<!-- layout: cards -->
+Kicker: What we have changed
+# No figure leaves without its range and its sentence
+
+## In our reports
+- One page
+- Range beside each number
+- No appendix without interpretation
+
+## On page one
+- What must not be concluded
+
+## If you quote us
+- Ask the author first
+- Answer within 24 hours
+
+Source: [@sta-handbook-3-6]
+
+Note:
+These rules are in our standards since June. The third card is a request to you. I will answer within a day, and usually within an hour. No person can be identified in any of our data, as we promised to the works council before we began.
+
+---
+
+<!-- layout: closing -->
+# Before you use a number, ask what it does not say
+Result of the repetition: September 2027

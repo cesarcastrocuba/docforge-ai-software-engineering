@@ -1,0 +1,204 @@
+---
+title: "Technology Evaluation: A Common Coding Agent for the Checkout Teams"
+subtitle: "Three agents, 48 of our own tasks, and two pages that made more difference than the choice"
+doc_type: tech-eval
+question: "Which coding agent should be the common one for five checkout teams, and is it worth leaving the tool we have?"
+options:
+  - "Agent A, the present tool"
+  - "Agent B, first in the public ranking"
+  - "Agent C, runs at its provider"
+scale: "1-5"
+recommendation: "Agent A, the present tool"
+language: en
+date: "2027-03-26"
+diagram_style: classic
+data:
+  scores: "data/scores.csv"
+document_control:
+  version: "1.1.0"
+  status: "Approved"
+  owner: "Checkout architect"
+  reviewers:
+    - "Platform team"
+    - "Security office"
+    - "Two engineers from each checkout team"
+    - "Works council"
+  approvers:
+    - "Head of engineering"
+  history:
+    - version: "1.0.0"
+      date: "2026-11-27"
+      author: "Checkout architect"
+      changes: "Comparison of three agents with 48 own tasks; recommendation"
+    - version: "1.1.0"
+      date: "2027-03-26"
+      author: "Checkout architect"
+      changes: "Section 7 and the last risk added after the experiment with 212 tasks: a solved task is not a delivered change. Everything else stays as approved in November"
+---
+
+# Context and Question {#sec-context_and_question}
+
+29 of the 38 engineers in the checkout used an AI assistant in June, with four tools. One was approved [@sta-handbook-1-6]. Since then everybody has had that one. It contains an agent that searches, changes files and runs tests. Two teams asked in October for another one, because a public ranking puts it first.
+
+This evaluation answers two questions. Which agent should be the common one? And would a change bring more than the same money spent on our repositories?
+
+**What it does not answer:** how much faster we become. That needs another kind of measurement, planned from January.
+
+<!-- standards -->
+
+# Evaluated Options {#sec-options}
+
+| | Agent A | Agent B | Agent C |
+| :--- | :--- | :--- | :--- |
+| Today | Approved, 38 licences | Used by two people until June | Never used here |
+| Place in the public ranking | Third | First | Second |
+| Where commands run | In our container | In our container | In a machine of the provider |
+| Way to the model | Our access to models | Our access to models | The provider's own |
+
+: The three candidates in November 2026 [@sta-assumptions] {#tbl-options}
+
+They have no names here. Their versions are recorded with the runs, and a name with a rank would be out of date before this page is read. All three passed the conditions: processing in the EU, no training with our code, and records of every command.
+
+**An option we did not evaluate** is to have no agent. In the summer, the present tool solved 41 of 60 tasks from our own past, in at least two of three attempts [@sta-handbook-2-6]. The question of whether agents can do some of our work has been answered.
+
+# Criteria and Weights {#sec-criteria_and_weights}
+
+| Criterion | Weight | Score 1 | Score 3 | Score 5 |
+| :--- | ---: | :--- | :--- | :--- |
+| Solves our own tasks | 30% | Under 40% of the runs | 50 to 60% | Over 75% |
+| Control over rights and network | 25% | None | Rights set by the provider | Our container, our access to models |
+| Effort to introduce and support | 20% | New contract and environment | New tool, same environment | Nothing changes |
+| Cost per solved task | 15% | Over 6 euros | 2 to 4 euros | Under 1.40 euros |
+| Time per task | 10% | Over 40 minutes | About 20 minutes | Under 10 minutes |
+
+: Criteria, weights and anchors [@sta-assumptions] {#tbl-anchors}
+
+The weights were written down on 2 November, before the first run. **The public rank is not a criterion.** It was good for a short list. A ranking measures a certain agent with certain settings on public tasks, and part of these tasks may have been in the training data [@sta-handbook-2-5]. In July, the provider of a well-known set of tasks withdrew it because about 30% of the tasks were faulty [@sta-handbook-2-5].
+
+# The Comparison {#sec-comparison}
+
+**Tasks:** 48 completed changes of the past six months, from all five teams [@sta-handbook-2-5]. Errors, small features, refactorings and tests. Each agent started from the state before the original change.
+
+**Runs:** three attempts for each task and agent, 144 runs. An attempt may take an hour.
+
+**A run counts as solved if two things hold.** The original tests pass, and an engineer who does not know the agent would accept the change. For the nine tasks with a business rule, somebody from the business decided with one printed example. This is the lesson of August: a change that both engineers had accepted in two minutes calculated the tax for each line. 5,900 invoices had to be corrected [@sta-handbook-2-6].
+
+| | Agent A | Agent B | Agent C |
+| :--- | ---: | ---: | ---: |
+| Solved, repositories as they were | 84 of 144, 58% | 75, 52% | 87, 60% |
+| Of these, 42 runs with our own framework | 14 | 8 | 17 |
+| The other 102 runs | 70 | 67 | 70 |
+
+: First round, 9 to 13 November [@sta-assumptions] {#tbl-first}
+
+**The first in the public ranking came last here** [@sta-handbook-2-5]. In the 34 ordinary tasks, all three were alike. The difference lay in 14 tasks with our internal framework for order events. Agent B did not explore it patiently and built something of its own.
+
+**So we asked what was missing.** The framework had no description. Two engineers needed three days to write one, and it has two pages: what it is for, how an event is created, three examples and two things that are forbidden. Then all tasks ran again.
+
+| | Agent A | Agent B | Agent C |
+| :--- | ---: | ---: | ---: |
+| Solved with the two pages | 100, 69% | 92, 64% | 99, 69% |
+| Gain | +11 points | +12 points | +8 points |
+| With our own framework, 42 runs | 27 | 23 | 26 |
+| Cost of a run | 1.10 euros | 2.90 euros | 0.85 euros |
+| Cost per solved task | 1.58 euros | 4.54 euros | 1.24 euros |
+| Time, median | 11 minutes | 26 minutes | 9 minutes |
+
+: Second round, 18 to 20 November [@sta-assumptions] {#tbl-second}
+
+**Did we only teach the test?** 16 of the 48 tasks had been set aside. The two authors did not know them. In these 48 runs, agent A rose from 27 to 32, or by 10 points. That is about as much as in the others [@sta-assumptions].
+
+**What 48 tasks cannot decide.** The three attempts at one task resemble each other, so we have 48 observations and not 144. The gap of six points between A and B in the second round lies between about −7 and +18 [@sta-assumptions]. A and C cannot be separated at all. The gain from the two pages can: 11 points, with a range from 3 to 19, because each task is compared with itself.
+
+# Scoring Matrix {#sec-scoring_matrix}
+
+<!-- tech-eval-matrix -->
+
+| Criterion | Agent A | Agent B | Agent C |
+| :--- | :--- | :--- | :--- |
+| Solves our own tasks | 4: 69% | 4: 64%, not clearly different | 4: 69% |
+| Control over rights and network | 5: our container, our access | 5: the same | 2: our code runs on a machine that we cannot see |
+| Effort to introduce and support | 5: in use | 3: new contract, same environment | 1: new contract, new access to all repositories |
+| Cost per solved task | 4: 1.58 euros | 2: 4.54 euros | 5: 1.24 euros |
+| Time per task | 4: 11 minutes | 2: 26 minutes | 5: 9 minutes |
+
+: Why each agent scored as it did [@sta-assumptions] {#tbl-rationale}
+
+# Sensitivity Analysis {#sec-sensitivity_analysis}
+
+| Weighting | Agent A | Agent B | Agent C |
+| :--- | ---: | ---: | ---: |
+| As agreed | **4.45** | 3.55 | 3.15 |
+| All criteria equal | **4.40** | 3.20 | 3.40 |
+| Cost per solved task at 40% | **4.32** | 3.09 | 3.69 |
+| Control without weight | **4.27** | 3.07 | 3.53 |
+| Effort to introduce without weight | **4.31** | 3.69 | 3.69 |
+| Like the last line, and agent C in our container | 4.31 | 3.69 | **4.62** |
+
+: Totals under other weightings [@sta-assumptions] {#tbl-sensitivity}
+
+The last line is the one to remember. Agent C is the **serious second choice.** Its provider has announced a version for customers' own containers. If that version exists when our contract ends in December 2027, agent C would lead, since the effort of a new contract then arises in any case.
+
+**Is a change worth it for the cost?** The five teams start about 400 runs a week. Agent C would save 100 euros a week, about 5,000 a year. A change costs about 25 days of work, or 16,000 euros [@sta-assumptions].
+
+# What a Solved Task Does Not Say {#sec-delivery}
+
+*Added on 26 March 2027.*
+
+From 11 January to 5 March, 24 volunteers worked on 212 tasks with agent A or without an agent. A coin in the ticket system decided for each task [@sta-handbook-3-6].
+
+| Measure | With the agent, compared with without | Range |
+| :--- | ---: | ---: |
+| Total time from start to production | −14% | −27% to +2% |
+| Time for writing | −46% | −55% to −35% |
+| Time for review | +31% | +12% to +53% |
+| Defects within 30 days | 11 and 9 | No clear difference |
+| What people had estimated | −30% | |
+
+: The experiment [@sta-handbook-3-6] {#tbl-experiment}
+
+A gain in total time is **probable and not proved**, since the range includes zero. We had written down before the start that a gain of 10% would open agents for all suitable tasks. The estimate passes this mark and the range does not. The decision is therefore limited: agents for tasks with a clear goal, and work on smaller changes and automatic checks [@sta-handbook-3-6].
+
+**For this evaluation, it means that we compared the wrong part of the way.** All three agents write. None of them shortens a review. An agent that solves five points more would hardly change the 14%. Smaller changes might.
+
+**What must not be concluded:** that fewer people can do the same work. Neither the 48 tasks nor the 212 have examined that.
+
+# Recommendation {#sec-recommendation}
+
+**Keep agent A as the common agent, and spend the effort of a change on the repositories.**
+
+```diagram
+type: stats
+id: fig-levers
+title: "What moved the share of solved tasks"
+alt: "Three figures. Best against worst agent in the second round: 6 points, within chance. Two pages about our own framework: 8 to 12 points for every agent. Faster and reliable tests in fulfilment: from 31 to 57 percent at the first attempt."
+items:
+  - {value: "6 points", label: "Best against worst agent, within chance"}
+  - {value: "8 to 12 points", label: "Two pages about our own framework"}
+  - {value: "26 points", label: "Fast and reliable tests in fulfilment"}
+```
+
+The third figure comes from the teams' records [@sta-handbook-2-4]. In fulfilment, the tests took 50 minutes and failed in one of six runs for no reason. An agent learns nothing from that, and a person does not either. After three weeks of work on the tests, the share of tasks solved at the first attempt rose from 31% to 57%. This was a comparison of before and after, and not an experiment.
+
+| Step | Effort | Owner | Until |
+| :--- | ---: | :--- | :--- |
+| Two pages for each of the four other internal frameworks | 12 days | Owning teams | 18 December 2026 |
+| Tests under ten minutes in the six slowest repositories | 40 days | Fulfilment, pricing | 31 March 2027 |
+| Set of tasks: replace a third each quarter, keep a third unseen | 3 days a quarter | Platform team | Each quarter |
+| Repeat this comparison, with agent C in a container if available | 8 days | Checkout architect | September 2027 |
+
+: What we do in place of a change [@sta-assumptions] {#tbl-steps}
+
+This evaluation took 17 days of work and about 1,400 euros for 864 runs [@sta-assumptions]. The tasks are the lasting part of it.
+
+# Risks and Mitigations {#sec-risks}
+
+| Risk | Mitigation | Owner |
+| :--- | :--- | :--- |
+| Our descriptions contain the solutions of the 48 tasks | 16 tasks nobody looks at; a third is new each quarter | Platform team |
+| People use agent B or C privately | Approved tool within a day; reasons for each refusal | Head of engineering |
+| Tests pass and the rule is broken | First question for each task: "Which rule could be broken here without a test noticing?" | Author of the change |
+| A result becomes a belief | This page expires on 30 September 2027 | Checkout architect |
+| Somebody quotes one number from this page | The sentence on what must not be concluded travels with it | Checkout architect |
+
+: Risks of the recommendation [@sta-handbook-2-6] [@sta-assumptions] {#tbl-risks}

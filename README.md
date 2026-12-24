@@ -15,7 +15,6 @@ examples, so the documents of one case are the context of the next.
 
 ## Cases
 
-The cases are being written; this table lists each one as it is merged.
-
 | Case | The question | Documents |
 | --- | --- | --- |
+| [Correct and incomplete](cases/stance-and-evidence/case.md) | What do we know, what may we do, and what does our way of asking not show? | Technology evaluation, engineering standards, presentation |
