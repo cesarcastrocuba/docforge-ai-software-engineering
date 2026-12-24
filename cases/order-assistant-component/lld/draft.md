@@ -244,7 +244,7 @@ If more than five processes become unreadable within ten minutes, waking up paus
 The loop, shortened [@ord-handbook-8-1]:
 
 ```python
-state = take_up_events(state)                  # clicks, photos, approvals, expired limits; order loaded again
+state = take_up_events(state)                  # events, time limits, order loaded again
 if state.has_open_intention:                   # after a crash
     return hand_to_clarifier(state)            # the model is not asked
 if state.waits:                                # customer, model, approver
