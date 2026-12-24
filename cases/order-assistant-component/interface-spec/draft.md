@@ -24,6 +24,7 @@ document_control:
     - "Contact centre"
     - "Platform team"
     - "Fulfilment team"
+    - "Data protection officer"
     - "Checkout architect"
   approvers:
     - "Lead of the ordering team"
@@ -140,7 +141,7 @@ Outcome = Answered | NeedsPerson | NotUnderstood | Unavailable
 | `Answered.text` | Shown without change |
 | `Answered.ended` | **Required since 2.0.** Has one value, `complete`. An adapter can set it only if the supplier reported a normal end |
 | `Answered.source` | The order, or a rule with its version |
-| `NeedsPerson.reason` | `declined`, `cut_off`, `unknown_end`, `failed_check` or `unknown_state` |
+| `NeedsPerson.reason` | `declined`, `not_answerable`, `cut_off`, `unknown_end`, `failed_check` or `unknown_state` |
 | `bundle` | Number of adapter, model and prompt, on every outcome |
 
 : Output [@ord-assumptions] {#tbl-out}
@@ -179,9 +180,11 @@ An adapter translates each way in which a call to the model can end. **The last 
 | Normal end, structure valid, check passed | `Answered` | |
 | Normal end, but the structure is invalid or the check of the content failed | `NeedsPerson` | `failed_check` |
 | Normal end, the model says the question is unclear | `NotUnderstood` | |
+| Normal end, the question is clear and the order does not contain the answer | `NeedsPerson` | `not_answerable` |
 | End by length limit | `NeedsPerson` | `cut_off` |
 | Refusal by the model or a filter | `NeedsPerson` | `declined` |
 | Nothing within 7.5 seconds, overload or no quota, also after the one repetition | `Unavailable` | |
+| Permanent error: credentials, invalid request, model withdrawn | `Unavailable`, with an alarm at once and without repetition | |
 | **Any other or missing reason** | **`NeedsPerson`, with an alarm** | **`unknown_end`** |
 
 : Translation of the end of a call [@ord-handbook-5-1] [@ord-handbook-5-6] [@ord-assumptions] {#tbl-errors}
@@ -232,9 +235,9 @@ The library returns an object with about 20 fields, and the adapter needs six. *
 | :--- | :--- | :--- |
 | Time until an outcome | 4 seconds for 95% [@ord-handbook-9-6]; `Unavailable` counts as missed | At the caller |
 | Cost per solved question | Below five cents [@ord-handbook-9-6] | Record of each call |
-| Useful outcomes | 99.5% [@ord-handbook-9-6] | `Answered`, `NotUnderstood` and `NeedsPerson` with the reason `declined`; everything else counts as a failure |
+| Useful outcomes | 99.5% [@ord-handbook-9-6] | `Answered`, `NotUnderstood` and `NeedsPerson` with the reasons `declined` and `not_answerable`; everything else counts as a failure |
 | All failures together | Alarm above 0.5% in a day, or at five within an hour | For each adapter |
-| `declined` | Alarm if the share doubles against the week before | For each adapter |
+| `declined`, `not_answerable` | Alarm if a share doubles against the week before | For each adapter |
 | A new unknown state | Alarm at the third occurrence of the same word | At once |
 | `unknown_end` | Alarm at the first occurrence | At once |
 
