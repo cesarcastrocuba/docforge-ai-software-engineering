@@ -71,13 +71,13 @@ participants:
   - {id: person, kind: person, label: "Employee"}
 messages:
   - {from: chat, to: adapter, label: "answer(question, order)"}
-  - {from: adapter, to: model, label: "Prompt, limit 1,200 tokens"}
+  - {from: adapter, to: model, label: "Prompt, limit 600 tokens"}
   - {from: model, to: adapter, label: "Text, ended by length limit", kind: reply}
   - {from: adapter, to: chat, label: "NeedsPerson, cut_off", kind: reply}
   - {from: chat, to: person, label: "Hand over with question and order"}
 ```
 
-In version 1.1, the adapter took the text and returned `Answered`. The dashboard showed a record of 64% answered questions. For nine days, that was good news [@ord-handbook-5-6].
+In version 1.1, the adapter took the text and returned `Answered`. The dashboard showed a record of 64% answered questions. For nine days, that was good news. The new model wrote longer answers, and the limit of 400 tokens had been chosen for its predecessor [@ord-handbook-5-6]. The first repair, on 16 February, was one line: an answer that ends by the limit is no answer. The limit is now part of the bundle, and each new model is tested with the 40 longest questions before it answers a customer [@ord-assumptions].
 
 # Operations {#sec-operations}
 
@@ -91,7 +91,7 @@ Outcome = Answered | NeedsPerson | NotUnderstood | Unavailable
 | Outcome | Means | The caller must |
 | :--- | :--- | :--- |
 | `Answered` | Complete text, checked, with its source | Show it |
-| `NeedsPerson` | The model declined, was cut off, or failed a check | Hand over, with question, order and reason |
+| `NeedsPerson` | The model declined or was cut off, a check failed, or something is unknown | Hand over, with question, order and reason |
 | `NotUnderstood` | The model reports an unclear question | Ask the customer once, then hand over |
 | `Unavailable` | No answer within the time | Offer the order page and a person |
 
@@ -157,7 +157,7 @@ For an unknown state, the customer reads: "I cannot see the state of your order 
 
 # Errors {#sec-errors}
 
-An adapter translates each way in which a call can end. This table is complete by construction: **the last line catches what the supplier invents tomorrow.**
+An adapter translates each way in which a call to the model can end. **The last line catches what the supplier invents tomorrow.**
 
 | What the supplier reports | Outcome | Reason |
 | :--- | :--- | :--- |
@@ -171,6 +171,18 @@ An adapter translates each way in which a call can end. This table is complete b
 
 : Translation of the end of a call [@ord-handbook-5-1] [@ord-handbook-5-6] [@ord-assumptions] {#tbl-errors}
 
+Some calls end before a model is asked, or inside the adapter:
+
+| What happens | Outcome | Reason |
+| :--- | :--- | :--- |
+| The order belongs to somebody else | None. The service refuses the request before the port, as for every page | |
+| Question longer than 2,000 characters | `NotUnderstood` | |
+| State of the order unknown, and the question is about it | `NeedsPerson` | `unknown_state` |
+| Rate limit reached | `Unavailable` | |
+| Error in the adapter itself | `NeedsPerson`, with an alarm | `unknown_end` |
+
+: Ends without an answer of the model [@ord-assumptions] {#tbl-errors-own}
+
 ## What an adapter throws away {#sec-discarded}
 
 The library returns an object with about 20 fields, and the adapter needs six. **The others were not forgotten; somebody decided against them.** The list stands in the code beside each adapter, and a new field that appears in neither list fails the test of the adapter.
@@ -178,7 +190,7 @@ The library returns an object with about 20 fields, and the adapter needs six. *
 | Field from the supplier | Used | Decision |
 | :--- | :--- | :--- |
 | Text | Yes | |
-| Reason for the end | Yes, since 25 February 2028 | Decides between `Answered` and `NeedsPerson` |
+| Reason for the end | Yes, since 16 February 2028 | Decides between `Answered` and `NeedsPerson` |
 | Tokens in and out | Yes | Record and cost |
 | Version of the model | Yes | Part of `bundle` |
 | Number of the request | Yes | Record, for questions to the supplier |
@@ -195,19 +207,21 @@ The library returns an object with about 20 fields, and the adapter needs six. *
 - The text of the model is input from outside. It is escaped before it appears on a page, and numbers of orders in it are compared with the order that went in [@ord-handbook-5-1].
 - The order is loaded with the rights of the customer. A request for another order ends before a model is called.
 - Text of customers may contain instructions. The port has no tool with an effect, so such a text can spoil an answer and move nothing.
+- **What leaves us:** the text of the question, up to six turns, and state, items and dates of the order. Name, address and payment data do not. The common access to models filters what customers type themselves. The supplier processes the text on our behalf, may not train with it and deletes it after 30 days, as we do.
 - Records hold the bundle, the outcome, the reason and the duration. The text is kept apart for 30 days.
 
 # Non-Functional Requirements and SLA {#sec-sla}
 
 | Requirement | Value | Measured |
 | :--- | :--- | :--- |
-| Time until an outcome | 4 seconds for 95% [@ord-handbook-9-6] | At the caller |
+| Time until an outcome | 4 seconds for 95% [@ord-handbook-9-6]; `Unavailable` counts as missed | At the caller |
 | Cost per solved question | Below five cents [@ord-handbook-9-6] | Record of each call |
-| Useful outcomes | 99.5% [@ord-handbook-9-6] | All except `Unavailable` and `unknown_end` |
-| Share of `cut_off` | Below 0.5%, alarm at 1% within an hour | For each adapter |
-| `unknown_state` and `unknown_end` | Third occurrence of the same word | At once |
+| Useful outcomes | 99.5% [@ord-handbook-9-6] | `Answered`, `NotUnderstood` and `NeedsPerson` with the reason `declined`; everything else counts as a failure |
+| `cut_off`, `failed_check`, `unknown_state` | Alarm if one of them exceeds 0.3% within an hour | For each adapter |
+| A new unknown state | Alarm at the third occurrence of the same word | At once |
+| `unknown_end` | Alarm at the first occurrence | At once |
 
-: Targets; the last two are ours since version 2.0 [@ord-assumptions] {#tbl-sla}
+: Targets; the last three are ours since version 2.0 [@ord-assumptions] {#tbl-sla}
 
 **A rise can be a fault.** In February, 64% answered questions were a record. In early 2027, zero rejected states were a success. Since then, an alarm also sounds if `Answered` rises by more than three points in a week, or if `NeedsPerson` falls to zero. The first question is then what we have stopped seeing.
 
