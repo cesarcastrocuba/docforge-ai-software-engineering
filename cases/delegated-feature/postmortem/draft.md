@@ -81,7 +81,7 @@ By the numbers, this was a small incident. Until then, 97% of the orders had bee
 | Task for the agent | "It is all in the specification" | So the agent had no reason to ask, and the reviewer none to look |
 | Comment in the code | An honest sentence | A comment asks nobody |
 | Review | One person, with the usual care | They read whether the code did what the rule said, and it did |
-| Tests | Eight visible and six hidden cases for collection times | They came from the text and had the same gap |
+| Tests | Nine visible rows and six hidden cases for collection times | They came from the text and had the same gap |
 | **Message "ready"** | Rule 18 sends it by the clock | It said that an order was ready although nobody had touched it |
 | Reminder to the store | Rule 17, sent from 19:30 on the evening before | In the evening, "tomorrow from 10:00" looked like work for the morning shift. In the morning, the devices lay in locked rooms |
 | Device in the store | List of orders with their times | An employee who knew of the holiday had no button for "we are closed on that day" |
@@ -130,7 +130,7 @@ A holiday that applies in one region. It was in the calendar of every household 
 
 : Options in the review of 4 October [@del-assumptions] {#tbl-options}
 
-**The store service now answers with one of three words** for each store and each date: open, with hours; closed; or unknown. Before, a normal Wednesday and a forgotten holiday looked the same, since neither had a special entry. Rule 23 reads: "When the store service answers unknown or does not answer, the storefront MUST NOT offer collection on this date." Rule 18 now reads: "When an employee has scanned an order as ready, the customer receives the message." If the collection time comes first, the customer reads that it will take longer.
+**The store service now answers with one of three words** for each store and each date: open, with hours; closed; or unknown. Before, a normal Wednesday and a forgotten holiday looked the same, since neither had a special entry. Now "open" is answered only for a date that the store organization has confirmed for this store. Every other date is unknown. Rule 23 reads: "When the store service answers unknown or does not answer, the storefront MUST NOT offer collection on this date." Rule 18 now reads: "When an employee has scanned an order as ready, the customer receives a message with the day and the time from which it can be collected." If the collection time comes first, the customer reads that it will take longer.
 
 # Detection {#sec-detection}
 

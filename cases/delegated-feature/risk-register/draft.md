@@ -31,7 +31,7 @@ document_control:
     - version: "1.1.0"
       date: "2028-10-06"
       author: "Checkout architect"
-      changes: "After the regional holiday of 27 September: R-01 described anew and scored higher; R-12, A-01 and I-02 added; results of the treatments so far"
+      changes: "After the regional holiday of 27 September: R-01 described anew and scored higher; R-06 extended; R-12, A-01 and I-02 added; results of the treatments so far"
 ---
 
 # Context and Scope {#sec-context_and_scope}

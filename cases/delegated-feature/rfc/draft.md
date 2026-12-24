@@ -45,7 +45,7 @@ document_control:
 
 # Summary {#sec-summary}
 
-A customer who orders in time collects the order in a store on the same day, two hours later. This works in all 180 stores for everything that lies on a shelf there [@del-handbook-12-6]. Payment stays online, and no store gets a new system.
+A customer who orders in time collects the order in a store on the same day, two hours later. This works in all 180 stores for what lies on a shelf there [@del-handbook-12-6], except furniture, chilled food and the last piece. Payment stays online, and no store gets a new system.
 
 The behaviour stands in 22 rules, three tables of examples and a list of what is not included. A store manager can check them in 15 minutes. Agents will write most of the code, in 17 tasks. Each task names the rules it fulfils and the check that proves it.
 
@@ -222,8 +222,8 @@ The contracts, the two functions and the reservation are done first, then the ot
 | 3 No answer from the stock system | Fulfilment | 3 | Stand-in that never answers |
 | 4 `collection_time` | Ordering | 4, 5, 6 | @tbl-times, six hidden cases, one property |
 | 5 Opening hours from the store service | Ordering | 9 | Test against the service |
-| 6 Reservation with the payment | Ordering | 10, 11 | Interruption after each step; last item sold during the payment; red class |
-| 7 Offer and collection time on the page | Storefront | 1, 2, 7 | Recorded page, screen reader |
+| 6 Reservation with the payment | Ordering | 10, 11 | Interruption after each step; last item sold during the payment; 60 orders a minute; red class |
+| 7 Offer and collection time on the page | Storefront | 1, 2, 7 | Recorded page, screen reader; later collection without the two functions |
 | 8 Choice of store, with what a paused store offers | Storefront | 8 | Pause seen within a minute |
 | 9 Confirmation | Storefront | 12 | Text in all languages |
 | 10 Cancellation and payment back | Ordering | 13 | Red class: two people |
@@ -260,16 +260,17 @@ One agent builds all parts in three repositories, and we look at the result. It 
 
 - **It costs nine days before the first line of code** [@del-handbook-12-6].
 - **The reserve of one item** hides about 4% of what stores really have [@del-assumptions]. We prefer that to a customer in front of an empty shelf. For the same reason, up to 5% of requests lose the offer because the stock system is slow.
+- **It costs the stores time:** 90 to 180 hours a day for all of them together, which the store organization pays from the sale of these orders [@del-assumptions].
 - **Two hours are a promise by people.** On the Saturday before Christmas, a store may not keep it. Rule 8 exists for this.
 - **A text can be complete in form and wrong in content.** The risk register of this feature treats what follows from delegated work.
 
 # Migration and Rollout {#sec-migration_and_rollout}
 
 1. **Weeks 1 to 5,** from 19 June: contracts, both functions and reservation, then the red tasks, then the rest. Expiry may follow until week 8, because it is needed only on the eighth day. Everything is switched off for customers.
-2. **Weeks 6 and 7:** three of the twelve stores of week 8, with employees as customers.
-   Meanwhile, each of the 180 stores is instructed: half an hour for each shift, and one order prepared as an exercise. We expect six minutes of work for each order, or about an hour a day for a store.
+2. **Weeks 6 and 7,** after the agreement of the works council: three of the twelve stores of week 8, with employees as customers.
+   Meanwhile, each of the 180 stores is instructed: half an hour for each shift, and one order prepared as an exercise. We expect six minutes of work for each order, or half an hour to an hour a day for a store.
 3. **Week 8,** to 11 August: twelve stores with customers, for one week.
-4. **Friday, 11 August:** the store organization and the head of engineering decide on the next step. They need all 17 tasks accepted, 95% of the orders ready in time in the twelve stores, and the expiry shown with a moved clock, since no order is seven days old by then. A store that has not done its exercise starts later.
+4. **Friday, 11 August:** the store organization and the head of engineering decide on the next step. They need all 17 tasks accepted, answers to the two open questions, a passed test with 60 orders a minute, 95% of the orders ready in time in the twelve stores, and the expiry shown with a moved clock, since no order is seven days old by then. A store that has not done its exercise starts later.
 5. **Monday, 14 August:** all 180 stores. One switch for each store and one for all.
 
 We expect five to ten orders a day for each store, so one late order says nothing. If fewer than 90% of the last 30 orders of a store were ready in time, we talk with the store on the same day. Without a remedy within two days, its switch is turned off [@del-assumptions].
@@ -279,7 +280,7 @@ We expect five to ten orders a day for each store, so one late order says nothin
 - The code for collection says nothing about the customer and works once.
 - The device in the store shows first name, initial and order, and no address.
 - An identity document is looked at and never recorded.
-- Steps are recorded without the name of the employee, as proposed to the works council. Times are evaluated for each store and not for a person [@del-assumptions].
+- Steps are recorded without the name of the employee, as proposed to the works council. Times are evaluated for each store and each week, and never beside a plan of shifts. **Without the agreement of the works council, no step is recorded.** The store organization brings it by 21 July, before week 6 [@del-assumptions].
 
 # Open Questions {#sec-open_questions}
 
