@@ -115,7 +115,7 @@ The last line has its own story. Before the identities existed, an engineer's sc
 
 <!-- standards-transitions -->
 
-The four deprecated checks run beside the new ones until 30 September. The old ones only report and no longer reject, since the new sentence permits what the old one forbade. **Two checks at once cost some patience.** It costs less than discovering in August that the new one misses something.
+The four deprecated checks run beside the new ones until 30 September. Three of them go on rejecting. The check on `payment/` only reports, since the new sentence permits what the old one forbade: an agent may propose a change there, if a person from the payment team approves. Protected branches stay after September as a second layer, because a missing right does not help if an agent uses the identity of a person. **Two checks at once cost some patience.** It costs less than discovering in August that the new one misses something.
 
 # Exemptions {#sec-exemptions}
 
@@ -126,7 +126,7 @@ The four deprecated checks run beside the new ones until 30 September. The old o
 
 : Exemptions in force [@sta-assumptions] {#tbl-exemptions}
 
-An exemption has an end date and an owner. Without a new decision it ends on that day, and the check stops the next change. An urgent repair at night needs no exemption and has its own way: a second person on call approves, the reason is written into the change, and the payment team examines it by noon of the next working day. If they do not, the change is taken back.
+An exemption has an end date and an owner. Without a new decision it ends on that day, and the check stops the next change. An urgent repair at night needs no exemption and has its own way: a second person on call approves, the reason is written into the change, and the payment team examines it by noon of the next working day. If they do not, the lead of the payment team and the head of engineering are told. Nobody takes back a repair without an examination.
 
 # Governance and Review {#sec-governance}
 

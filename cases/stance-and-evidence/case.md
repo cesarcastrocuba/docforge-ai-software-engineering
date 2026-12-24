@@ -127,7 +127,7 @@ in December 2026.
   followed *(handbook 4.6; days assumed)*.
 - **July 2027.** Four positions return at once *(handbook 3.6; month assumed)*.
 - **August 2027.** The smaller repetition of the experiment, with smaller changes, shows a gain of 22%,
-  with a range from 11% to 32% *(handbook 3.6; month assumed)*. It was published on one page. The first
+  with a range from 11% to 32% *(handbook 3.6; month assumed)*. It was published in September, on one page. The first
   sentence said what must not be concluded.
 - **Summer 2028.** The last three positions return. The colleague who knew the interface to the tax
   office does not *(handbook 3.6)*.

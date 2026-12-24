@@ -81,7 +81,7 @@ The weights were written down on 2 November, before the first run. **The public 
 
 # The Comparison {#sec-comparison}
 
-**Tasks:** 48 completed changes of the past six months, from all five teams [@sta-handbook-2-5]. Errors, small features, refactorings and tests. We left out changes that name agent A as a writer, because its own work would favour it. For changes before the summer, nobody recorded that, so a small advantage for A may remain. Each agent started from the state before the original change.
+**Tasks:** 48 completed changes of the past six months, from all five teams [@sta-handbook-2-5]. Errors, small features, refactorings and tests. We left out changes that name agent A as a writer, because its own work would favour it. Nobody had to record that before 6 November, so a small advantage for A may remain. Each agent started from the state before the original change.
 
 **Runs:** three attempts for each task and agent, 144 runs. An attempt may take an hour.
 
@@ -137,12 +137,13 @@ The weights were written down on 2 November, before the first run. **The public 
 | Cost per solved task at 40% | **4.32** | 3.09 | 3.69 |
 | Control without weight | **4.27** | 3.07 | 3.53 |
 | Effort to introduce without weight | **4.31** | 3.69 | 3.69 |
-| Like the last line, and agent C in our container | 4.31 | 3.69 | 4.31 |
+| As agreed, agent C in our container and through our access | **4.45** | 3.55 | 4.30 |
+| Effort without weight, and agent C in our container | 4.31 | 3.69 | 4.31 |
 | Like the last line, and agent C through our access to models | 4.31 | 3.69 | **4.62** |
 
 : Totals under other weightings [@sta-assumptions] {#tbl-sensitivity}
 
-The last two lines are the ones to remember. Agent C is the **serious second choice.** Its provider has announced a version for customers' own containers. Our contract ends in December 2027, and then the effort of a new one arises for both. If agent C runs in our container by then, it draws level (its control scores 4). If it also uses our access to models, it leads. Both conditions are open today.
+The last three lines are the ones to remember. Agent C is the **serious second choice.** Its provider has announced a version for customers' own containers. Our contract ends in December 2027, and then the effort counts for less, since a new contract has to be made in any case. How much less is the question. If agent C runs in our container and uses our access to models, it comes close with the agreed weights, and it leads only if the effort does not count at all. Both conditions are open today.
 
 **Is a change worth it for the cost?** The five teams start about 400 runs a week. Agent C would save 100 euros a week, about 5,000 a year. A change costs about 25 days of work, or 16,000 euros [@sta-assumptions].
 
@@ -166,7 +167,7 @@ A gain in total time is **probable and not proved**, since the range includes ze
 
 **Two notes on reading it.** People with an agent also made smaller changes, because the instructions had recommended it. The 14% is the effect of both together. And in 19 cases, people asked for the agent although the coin had said no [@sta-handbook-3-6]. They kept to the coin, and the report counts them, because reluctance is information too.
 
-**For this evaluation, it means that we compared the wrong part of the way.** All three agents write. None of them shortens a review. An agent that solves five points more would hardly change the 14%. Smaller changes might.
+**For this evaluation, it means that we compared the wrong part of the way.** All three agents write, and we did not measure whether one of them makes reviews shorter. The next comparison will also record the size of a change and the time for its review. An agent that solves five points more would hardly change the 14%. Smaller changes might.
 
 *Added on 16 July 2027.* **What must not be concluded:** that fewer people can do the same work. Neither the 48 tasks nor the 212 have examined that. This sentence should have stood here in March.
 
@@ -177,15 +178,15 @@ A gain in total time is **probable and not proved**, since the range includes ze
 ```diagram
 type: stats
 id: fig-levers
-title: "What moved the share of solved tasks"
-alt: "Three figures. Best against worst agent: 8 points before the two pages and 6 points after them, both within chance. Two pages about our own framework: 8 to 12 points for every agent. Faster and reliable tests in fulfilment: from 31 to 57 percent at the first attempt."
+title: "What we know about the share of solved tasks"
+alt: "Three figures. Best against worst agent: 8 points before the two pages and 6 points after them, not established. Two pages about our own framework: 8 to 12 points for every agent, established. Faster and reliable tests in fulfilment: from 31 to 57 percent at the first attempt."
 items:
-  - {value: "6 to 8 points", label: "Best against worst agent, within chance"}
-  - {value: "8 to 12 points", label: "Two pages about our own framework"}
-  - {value: "26 points", label: "Fast and reliable tests in fulfilment"}
+  - {value: "6 to 8 points", label: "Best against worst agent; not established"}
+  - {value: "8 to 12 points", label: "Two pages on our framework; established"}
+  - {value: "26 points", label: "Tests in one team; before and after"}
 ```
 
-The third figure comes from the teams' records [@sta-handbook-2-4]. In fulfilment, the tests took 50 minutes and failed in one of six runs for no reason. An agent learns nothing from that, and a person does not either. After three weeks of work on the tests, the share of tasks solved at the first attempt rose from 31% to 57%. This was a comparison of before and after, and not an experiment.
+The gain from the two pages is established, with a range from 3 to 19 points for agent A. The gap between the agents is not; it may be nothing, and it may be larger than it looks. The third figure is of another kind and comes from the teams' records [@sta-handbook-2-4]. In fulfilment, the tests took 50 minutes and failed in one of six runs for no reason. An agent learns nothing from that, and a person does not either. After three weeks of work on the tests, the share of tasks solved at the first attempt rose from 31% to 57%. This was a comparison of before and after, and not an experiment.
 
 | Step | Effort | Owner | Until |
 | :--- | ---: | :--- | :--- |
@@ -194,7 +195,7 @@ The third figure comes from the teams' records [@sta-handbook-2-4]. In fulfilmen
 | Set of tasks: replace a third each quarter, keep a third unseen | 3 days a quarter | Platform team | Each quarter |
 | Repeat this comparison, with agent C in a container if available | 8 days | Checkout architect | September 2027 |
 
-: What we do, 52 days in all, 25 of them in place of a change [@sta-assumptions] {#tbl-steps}
+: What we do; the first two steps take 52 days, 25 of them in place of a change [@sta-assumptions] {#tbl-steps}
 
 This evaluation took 17 days of work and about 1,400 euros for 864 runs [@sta-assumptions]. The tasks are the lasting part of it.
 

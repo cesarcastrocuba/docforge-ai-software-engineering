@@ -28,11 +28,11 @@ Kicker: The one result
 type: stats
 id: fig-deck-result
 title: "212 tasks, with and without an agent"
-alt: "Three figures. Total time minus 14 percent, range from minus 27 to plus 2. Time for writing minus 46 percent. Time for review plus 31 percent."
+alt: "Three figures with ranges. Total time minus 14 percent, from minus 27 to plus 2. Time for writing minus 46 percent, from minus 55 to minus 35. Time for review plus 31 percent, from plus 12 to plus 53."
 items:
   - {value: "−14%", label: "Total time; range −27% to +2%"}
-  - {value: "−46%", label: "Time for writing"}
-  - {value: "+31%", label: "Time for review"}
+  - {value: "−46%", label: "Writing; range −55% to −35%"}
+  - {value: "+31%", label: "Review; range +12% to +53%"}
 ```
 
 Source: [@sta-handbook-3-6]
@@ -98,8 +98,8 @@ Kicker: What must not be concluded
 - People who did not volunteer
 
 ## We know
-- Half of the gain in writing is lost later
-- Reviews take 31% longer
+- Much of the gain in writing is lost
+- Reviews take 12% to 53% longer
 - They need people who know the system
 
 Source: [@sta-handbook-3-6]
@@ -115,8 +115,8 @@ Kicker: What would bring the gain
 
 | Measure | Evidence of our own | State |
 | :--- | :--- | :--- |
-| Smaller changes | Reviews take 31% longer | Trial in two teams |
-| Fast, reliable tests | 31% to 57% solved at the first attempt | Six repositories |
+| Smaller changes | Not tested alone; repetition in August | Trial in two teams |
+| Fast, reliable tests | 31% before, 57% after, in one team | Six repositories |
 | Descriptions of our own frameworks | 8 to 12 points more tasks solved | Five frameworks done |
 | Another, better agent | No clear difference between three | Not now |
 
@@ -135,7 +135,8 @@ Kicker: The decision
 - All seven positions back in the plan
 - Four can be filled at once
 - Three from October 2028 at the latest
-- Two weeks for a handover of the tax interface
+- Two weeks to hand over the tax interface
+- A written correction to the supervisory board
 
 ## If you say no
 - Fewer people for longer reviews
@@ -148,7 +149,7 @@ Kicker: The decision
 Source: [@sta-assumptions]
 
 Note:
-The tax interface is a request of its own, because the colleague leaves whatever you decide. Four of the positions have only been blocked, so they can return this month. For three, the budget has been given to other areas. Finance proposes to return them with the next budget, and I would prefer it earlier. A plan with fewer people may be right one day. Then it should rest on delivery that has become faster and has stayed faster for two quarters.
+The supervisory board saw the slide, so it should see the correction, and I have written it on one page. The tax interface is a request of its own, because the colleague leaves whatever you decide. Four of the positions have only been blocked, so they can return this month. For three, the budget has been given to other areas. Finance proposes to return them with the next budget, and I would prefer it earlier. A plan with fewer people may be right one day. Then it should rest on delivery that has become faster and has stayed faster for two quarters.
 
 ---
 
