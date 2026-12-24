@@ -88,7 +88,7 @@ elements:
   - {id: oncall, kind: person, label: "On-call service", description: "May stop without asking", at: [0, 2]}
   - {id: broker, kind: container, label: "Broker with stop", technology: "Own code", description: "Token for one hour", at: [1, 1]}
   - {id: record, kind: database, label: "Record of runs", technology: "Outside the environment", description: "Steps, hosts, cost", at: [1, 2]}
-  - {id: gateway, kind: container, label: "Model gateway", technology: "Company service", description: "Pinned models, budgets", at: [2, 0]}
+  - {id: gateway, kind: container, label: "Model gateway", technology: "Company service", description: "Approved models, budgets", at: [2, 0]}
   - {id: env, kind: container, label: "Environment", technology: "Bought", description: "One run, signed image", at: [2, 1]}
   - {id: cat, kind: container, label: "Catalogue", technology: "Own list", description: "Tools, services, owners", at: [2, 2]}
   - {id: reg, kind: container, label: "Internal register", technology: "Two instances", description: "Packages older than 30 days", at: [3, 0]}
@@ -113,16 +113,20 @@ This table did not exist in version 1.0. An incident in March wrote it.
 
 | Block | If it does not answer | Who notices | How it is tested |
 | :--- | :--- | :--- | :--- |
+| Environments | No unattended run starts. People work on their own computers, with the same image | Everybody | Twice a year |
 | Broker | No run starts; running ones lose their rights within an hour | Everybody | Monthly, together with the stop |
 | Register | The build fails and names the reason. **Never another source** | The run | One instance is switched off each quarter |
 | Network proxy | No way out | The run | Monthly |
 | Model gateway | The run waits for ten minutes and ends | The run | With the exercises of the gateway |
+| Catalogue | The run gets no tool that is not in its own repository | The run | Monthly |
 | Record of runs | No new run starts after five minutes | On-call service | Monthly |
-| Stop | The provider's account is blocked by hand, in 15 minutes | On-call service | Twice a year |
+| Stop | Tokens end by themselves within an hour. The provider's account is blocked by hand, in 15 minutes | On-call service | Twice a year |
 
 : Behaviour in a failure [@ada-assumptions] {#tbl-fail}
 
 The register is the block at which it happened. In the seventh week, it was slow, and somebody added a line: after five seconds, ask the public one. It was meant for a day and stayed for eleven [@ada-handbook-19-6].
+
+**What the gateway does not do.** It approves models by name. Whether a provider changes what is behind a name, it does not see.
 
 # Architecture Building Blocks {#sec-architecture_building_blocks}
 
@@ -153,7 +157,7 @@ The register is the block at which it happened. In the seventh week, it was slow
 | :--- | ---: | ---: | ---: |
 | Start until ready for work | 11 minutes | 40 seconds | 60 seconds |
 | Runs failed because of the environment | 34% | 6% | 5% |
-| Valid permanent secrets in reach | 61 on ten computers | 0 | 0 |
+| Valid permanent secrets in reach, on the platform | 61 on ten computers | 0 | 0 |
 | Share of runs on the platform | none | 87% | 90% |
 | Cost of environments in a month | Unknown | 3,900 euros | 5,000 euros at most |
 
@@ -166,7 +170,7 @@ The register is the block at which it happened. In the seventh week, it was slow
 | Variation | When | Condition |
 | :--- | :--- | :--- |
 | Reading from nine repositories instead of one | Changes across repositories | Named in the task; still writing to one |
-| Run without a way to the network | The run reads foreign text, such as issues of outsiders | Always, without exception |
+| Run without a way to the network | The task is to read text of outsiders, such as their issues | It reaches the model through the gateway and returns text, which a person reads. No token, no push |
 | Longer runs, up to four hours | Migrations | A new token each hour; a named person |
 | Special hardware | Payment terminals | Own environment, same broker |
 
@@ -176,7 +180,7 @@ The register is the block at which it happened. In the seventh week, it was slow
 
 - No access to production, for nobody's agent and for no reason. Emergencies are the business of people [@ada-handbook-19-2].
 - The platform team has three people. A block that needs a fourth is bought or left out.
-- Figures are kept for teams and not for persons. The agreement with the works council was signed on 30 June [@ada-handbook-21-6] [@ada-assumptions].
+- The record names who commissioned a run. From February, only the platform team and the on-call service could read this, by a provisional agreement for the security of the platform. Figures are kept for teams and not for persons. The agreement with the works council was signed on 30 June [@ada-handbook-21-6] [@ada-assumptions].
 
 # Conformance {#sec-conformance}
 

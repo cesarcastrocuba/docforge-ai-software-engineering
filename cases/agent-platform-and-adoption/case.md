@@ -33,7 +33,7 @@ teams *(handbook 23.6)*.
 | --- | --- |
 | Runs of agents | On 38 computers, none of them verifiable *(handbook 19.6)* |
 | Start until ready for work | 11 minutes; 34% of the runs fail because of the environment *(handbook 19.6)* |
-| Records | None *(assumed)* |
+| Records | None, except for the background agent *(assumed)* |
 | Platform team | Three people *(handbook 19.6)* |
 
 ## 4. The problem
@@ -78,7 +78,7 @@ setting that nobody had regarded as a decision.
 ## 9. Constraints
 
 - The platform team has three people and a quarter *(handbook 19.6)*.
-- From November to January, nothing new is introduced *(handbook 23.6)*.
+- From mid-November to January, nothing new is introduced *(handbook 23.6)*.
 - The board has approved 900,000 euros for the 34 teams *(handbook 23.6)*.
 
 ## 10. Assumptions and open questions

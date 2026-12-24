@@ -16,7 +16,24 @@ Kicker: Management board · 18 January 2030
 Twelve months with 34 teams, and one decision for the second year
 
 Note:
-Thank you for the time. I have seven slides and one request. The second one after this is about what went wrong, and it comes before the successes. You gave us 900,000 euros. We spent 840,000, and I would like to show you what you got for it, what we do not know, and what I ask of you today.
+Thank you for the time. I have seven slides and one request. The next one is about what went wrong, and it comes before the successes. You gave us 900,000 euros. We spent 840,000, and I would like to show you what you got for it, what we do not know, and what I ask of you today.
+
+---
+
+<!-- layout: comparison -->
+Kicker: What went wrong
+# For three weeks, 22 teams looked for a fault in themselves
+
+| | June | Second week of July | After four altered lines |
+| :--- | ---: | ---: | ---: |
+| Rejected pull requests | 18% | 41% {.highlight} | 14% |
+| Version of the model | Old | New, set by the provider | New, fixed by us |
+| Our setting | "latest" | "latest" | A name and a number |
+
+Source: [@ada-handbook-23-6]
+
+Note:
+On 9 July, the provider made a new version the default. Our installation script said "latest", for 22 teams. The new version was better, and it took one of our sentences literally. Nobody looked at the version. The new teams thought that they were too stupid, and two teams went back to stage one. It cost about 95,000 euros, by our estimate, and a lot of confidence. We tell everybody to fix the versions of their packages, and we had forgotten the largest one. Since August, versions are fixed in one place, and a new one runs through 60 tasks and two teams first.
 
 ---
 
@@ -39,23 +56,6 @@ Source: [@ada-handbook-23-6]
 
 Note:
 The average hides a lot. In one team, the lead time rose by 4%, and in another it fell by 38%. We compare each team with itself in the year before, so this is no experiment. Other things changed too, for instance the new price module. I would say: most of it comes from the agents, and I cannot prove how much. The failure rate is the figure I watch most, and it did not move.
-
----
-
-<!-- layout: comparison -->
-Kicker: What went wrong
-# For three weeks, 22 teams looked for a fault in themselves
-
-| | June | Second week of July | After four altered lines |
-| :--- | ---: | ---: | ---: |
-| Rejected pull requests | 18% | 41% {.highlight} | 14% |
-| Version of the model | Old | New, set by the provider | New, fixed by us |
-| Our setting | "latest" | "latest" | A name and a number |
-
-Source: [@ada-handbook-23-6]
-
-Note:
-On 9 July, the provider made a new version the default. Our installation script said "latest", for 22 teams. The new version was better, and it took one of our sentences literally. Nobody looked at the version. The new teams thought that they were too stupid, and two teams went back to stage one. It cost about 95,000 euros and a lot of confidence. We tell everybody to fix the versions of their packages, and we had forgotten the largest one. Since August, versions are fixed in one place, and a new one runs through 60 tasks and two teams first.
 
 ---
 
@@ -122,7 +122,7 @@ Kicker: The money
 Source: [@ada-assumptions]
 
 Note:
-The total and the 95,000 are from our books, and the lines are rounded. Accompanying cost less than planned, because five teams needed less of it. Month seven was nearly all time, too. What did we get? I can offer an estimate and not a proof. In the checkout, a lasting change became 21% cheaper after a year. If the 34 teams reach half of that, the second year pays for both. I would not put this figure into a plan yet, and I ask you not to do so either.
+The total is from our books, the 95,000 are an estimate, and the lines are rounded. Accompanying cost less than planned, because the multipliers used less of their time than planned. Month seven was nearly all time, too. What did we get? I can offer an estimate and not a proof. In the checkout, a lasting change became 21% cheaper after a year. If the 34 teams reach half of that, the second year pays for both. I would not put this figure into a plan yet, and I ask you not to do so either.
 
 ---
 
@@ -147,7 +147,7 @@ Kicker: What we do not know
 Source: [@ada-assumptions]
 
 Note:
-The second one worries me. In the checkout, the understanding of the code fell in the first year, and one night in February cost 38,000 euros and 6,100 late deliveries. For the 34 teams, we did not ask this question before the start. That was a mistake, because now we have a value and nothing to compare it with. Two people for each module is the rule that helps, and 27 of 34 teams fulfil it.
+The second one worries me. In the checkout, the understanding of the code fell in the first year, and one night in February cost 38,000 euros and 6,100 late deliveries. For the 34 teams, we did not ask this question before the start. That was a mistake, because now we have a value and nothing to compare it with. Two people for each module is the rule that helps, and the 29 teams at stage two fulfil it for the code that agents change. In the checkout, the value has been rising again since we have this rule.
 
 ---
 
@@ -156,8 +156,8 @@ Kicker: The decision
 # Approve a second year of 380,000 euros, for depth and not for speed
 
 ## We ask for
-- 380,000 euros for 2030
-- Two hours of practice a month for everybody
+- 380,000 euros: 290,000 for models and platform, 90,000 for people
+- Two hours of practice a month, about 550,000 euros of working time
 - No goals for the use of agents
 
 ## What you get
@@ -173,7 +173,7 @@ Kicker: The decision
 Source: [@ada-assumptions]
 
 Note:
-Please approve all three points or none. The third point needs your support. In the checkout, somebody once made the number of runs a goal. The runs rose by 210% and the merged changes by 3%. If one of you wants to know whether an area uses agents enough, please ask what has become better there. I will answer that gladly. No figure about a person exists, and this is written into the agreement with the works council.
+Please approve all three points or none. The practice is not in the 380,000. It is working time of the areas: 282 engineers, 24 hours a year each. I say it here so that nobody finds it later. The third point needs your support. In the checkout, somebody once made the number of runs a goal. The runs rose by 210% and the merged changes by 3%. If one of you wants to know whether an area uses agents enough, please ask what has become better there. I will answer that gladly. No figure about a person exists, and this is written into the agreement with the works council.
 
 ---
 

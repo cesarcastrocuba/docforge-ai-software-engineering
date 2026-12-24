@@ -8,17 +8,17 @@ assumptions:
     why: "The handbook gives months and durations, and no years."
     status: proposed
   - id: platform
-    value: "Behaviour of the blocks in a failure and their tests; names and owners of the building blocks; a second token for one run in 25; goals of 60 seconds, 5%, 90% and 5,000 euros; half of the failed runs wait for a database, three in a hundred avoid the platform; variations with runs of four hours and special hardware; record kept for 90 days; settings for a day with a date, two of them on 7 July; no records before the platform"
+    value: "Behaviour of the blocks in a failure and their tests; names and owners of the building blocks; a second token for one run in 25; goals of 60 seconds, 5%, 90% and 5,000 euros; half of the failed runs wait for a database, three in a hundred avoid the platform; variations with runs of four hours and special hardware; record kept for 12 months; provisional agreement on the names in the record; approval of models by name; settings for a day with a date, two of them on 7 July; no records before the platform"
     used_in: [case, reference-arch]
     why: "The handbook gives the blocks, four measures and the decisions, and no goals."
     status: proposed
   - id: incident
-    value: "Times of 14 March; four of six safeguards that were open in a failure; two hours a year without builds at 6,000 euros; tests of 12, 19 and 26 April with their results; three images that still found a way; assets, ratings and residual ratings; nightly comparison of settings"
+    value: "Times of 14 March; four of six safeguards that were open in a failure; two hours a year without builds at 6,000 euros; tests of 12, 19 and 26 April with their results; three images that still found a way; assets, ratings and residual ratings; nightly comparison of settings; older threat model that was not read again; monthly tests; tokens withdrawn by hand"
     used_in: [threat-model]
     why: "The handbook gives the order of events, 37 minutes, 25 minutes, three hours and 14 runs."
     status: proposed
   - id: adoption
-    value: "Answers of the 34 teams to three questions; result of wave 1 with 4.1 and 4.0%; one team that stays at stage one; split of the budget and of the spending; limit of 25% for rejected changes; risks; 27 of 34 teams with two people for each module; 3.6 for the understanding of the code; 18% without a change and 26 calls; reasons of those who were called; the two teams that went back; 380,000 euros for the second year"
+    value: "Answers of the 34 teams to three questions; result of wave 1 with 4.1 and 4.0%; one team that stays at stage one; split of the budget and of the spending; limit of 25% for rejected changes; risks; two people for each module at the 29 teams; 3.6 for the understanding of the code; 18% without a change and 26 calls; reasons of those who were called; the two teams that went back; 380,000 euros for the second year and their split; 550,000 euros of working time for practice, at the hourly rate of Section 22.6; two groups in wave 2"
     used_in: [roadmap, deck]
     why: "The handbook gives the waves, their conditions, the total and the results after twelve months."
     status: proposed

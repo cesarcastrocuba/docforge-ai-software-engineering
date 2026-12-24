@@ -27,12 +27,14 @@ document_control:
     - version: "1.1.0"
       date: "2028-04-28"
       author: "Security engineer for the platform"
-      changes: "After the incident of 14 March: T-02 added; T-01 and T-03 described anew; each safeguard with its behaviour in a failure"
+      changes: "After the incident of 14 March: T-02, T-11 and T-12 added; T-01 and T-03 described anew; each safeguard with its behaviour in a failure"
 ---
 
 # Scope and Assets {#sec-scope_and_assets}
 
-The model covers runs of coding agents on the platform, from the start of a run to its pull request. An older model of the delivery platform treats one background agent that takes issues. This one treats the place where all agents run, and it asks one question more: **what does each safeguard do when it does not work?**
+The model covers runs of coding agents on the platform, from the start of a run to its pull request. An older model of the delivery platform treats one background agent that takes issues. It named the way that was used in March: an upload to a permitted host. It even proved it in an exercise in 2026. **We had linked this document in version 1.0 and not read it again** [@ada-assumptions].
+
+The present model treats the place where all agents run, and it asks one question more: **what does each safeguard do when it does not work?**
 
 <!-- standards -->
 
@@ -96,7 +98,7 @@ relations:
 
 # Threats {#sec-threats}
 
-Ten threats, in order of their risk. T-02 is the new one, and it describes what we did to ourselves. T-01 and T-03 stood in version 1.0 with a likelihood of "medium" and "low".
+Twelve threats, in order of their risk. T-02 describes what we did to ourselves. T-11 and T-12 are new as well: the incident made us ask what else we had taken for granted. T-01 and T-03 stood in version 1.0 with a likelihood of "medium" and "low".
 
 <!-- threat-table -->
 
@@ -130,15 +132,15 @@ The attacker needed both halves of @fig-attack. On 14 March, both were there [@a
 | 10:12 | It sends to an unknown address | List of hosts | Yes. Refused |
 | 10:13 | It uploads a new package to the public register | List of hosts | **No. The host was permitted, for the image build** |
 | 10:14 | "Upload from an agent environment" | Alarm | Yes. It had never been triggered before |
-| 10:21 | The on-call service stops all runs | Stop | Yes. Nobody had to be asked |
-| 10:36 | The token has been withdrawn | One hour | It would have been valid until 10:48 |
+| 10:21 | The on-call service stops all runs | Stop | Partly. Nobody had to be asked, but it ended runs and no tokens |
+| 10:36 | The token has been withdrawn, by hand | One hour | Not needed: it would have ended at 10:48 |
 | 13:20 | 14 runs had used the second source. 13 are clean | Record | Yes |
 
 : The 14th of March; times are ours [@ada-handbook-19-6] [@ada-assumptions] {#tbl-attack}
 
 Two repositories were presumably copied. They contained no customer data and no secrets, but they did contain the price logic [@ada-handbook-19-6].
 
-**What was the hour worth?** On this day, twelve minutes, because we were quick. If nobody had noticed, it would have been worth 23 hours: a token for a day would have been valid until the next morning. A short life protects on the day on which everything else fails.
+**What was the hour worth?** On this day, nothing: we withdrew the token twelve minutes before it ended. If nobody had noticed, it would have been worth 23 hours, since a token for a day is valid until the next morning. And nobody could know beforehand that the example in the documentation would trigger. A short life protects on the day on which everything else fails.
 
 # Mitigations {#sec-mitigations}
 
@@ -157,7 +159,7 @@ In version 1.0, each safeguard had a purpose. Now it also has an answer to the q
 
 : Open or closed [@ada-handbook-19-6] [@ada-assumptions] {#tbl-open}
 
-**Four of six were open.** One of them was used. We found the others only when we asked the question for each line.
+**Four of six were open.** Three of them met on 14 March. We found the fourth, the record, only when we asked the question for each line.
 
 ## What it costs to be closed {#sec-closed}
 
@@ -168,7 +170,9 @@ If the register fails, 40 repositories cannot build. This is why it received a s
 | Threat | Residual | Why it remains | Accepted by |
 | :--- | :--- | :--- | :--- |
 | T-03 | Medium | Code must leave the environment, because this is the purpose of a run. The proxy sees where it goes and not what it is | Security lead, until 28 October |
-| T-06 | Medium | An agent reads text, and text can persuade. The harm is limited and not the attempt | Security lead, until 28 October |
+| T-06 | Medium | A run whose task is foreign text has no token. But every run reads the texts in its packages, and it has one. Persuasion is possible there, and the lists limit what it can do | Security lead, until 28 October |
+| T-11 | Medium | Three people run the broker, and any of them could change it with a second one | Security lead, until 28 October |
+| T-12 | Medium | A reviewer can overlook something | Head of engineering, until 28 October |
 | T-10 | Medium | On a computer of an engineer, an agent has the rights of the engineer | Head of engineering, until the survey in July |
 
 : What remains {#tbl-residual}
@@ -185,10 +189,10 @@ If the register fails, 40 repositories cannot build. This is why it received a s
 | :--- | :--- | :--- |
 | Register switched off for an hour | 12 April | 31 builds failed with the right message, none found another way |
 | Upload from an environment to the public register | 12 April | Refused; alarm after 40 seconds |
-| Stop for one repository, pressed by an engineer of the ordering team | 19 April | All runs ended after 50 seconds |
+| Stop for one repository, pressed by an engineer of the ordering team | 19 April | Tokens withdrawn after 20 seconds, all runs ended after 50 |
 | Harmless package with an installation script | 19 April | Not installed: too new. After an exception: installed, script not run |
 | Proxy switched off | 26 April | Three of 40 images still found a way. Repaired on the same day |
 
 : Tests since the incident [@ada-assumptions] {#tbl-tests}
 
-The last line is the reason why the tests are repeated. **We had asked the question on paper, and three images answered differently.** The next series is planned for October.
+The last line is the reason why the tests are repeated. **We had asked the question on paper, and three images answered differently.** The stop, the proxy and the record are tested monthly from now on, and the whole series again in October.

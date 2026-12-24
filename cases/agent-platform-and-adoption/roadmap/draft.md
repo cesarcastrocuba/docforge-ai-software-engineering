@@ -95,7 +95,7 @@ Each line is a night, a weekend or a quarter that the 34 teams need not repeat.
 | A second source of packages "for a day" [@ada-handbook-19-6] | Two repositories, presumably copied | One platform; safeguards that fail closed (WP-03) |
 | 40 green repositories, and one combination that nobody tested [@ada-handbook-20-6] | 2,300 parcels announced twice; 26,000 euros | Stage 4 only with a graph of the dependencies |
 | A table "Agent runs per person and week" [@ada-handbook-21-6] | 19,000 euros, and three months of useless figures | Agreement signed before the first figure (WP-02) |
-| A module that one person had approved and nobody had read [@ada-handbook-22-6] | 6,100 late deliveries; 38,000 euros | Two people who can explain a module, as a condition |
+| A module that one person had approved and nobody had read [@ada-handbook-22-6] | 6,100 late deliveries; 38,000 euros | Two people who can explain each module that agents change, before stage two |
 
 : Four incidents and four conditions {#tbl-paid}
 
@@ -114,7 +114,7 @@ Each line is a night, a weekend or a quarter that the 34 teams need not repeat.
 | Months | Plateau | Teams | Condition for the next step |
 | :--- | :--- | ---: | :--- |
 | January, February | Preparation | all 34 | Everybody knows the rules; data are available |
-| March to May | Wave 1 | 8 | Change failure rate not higher than before |
+| March to May | Wave 1 | 8 | Change failure rate not higher than before; two people can explain each module that agents change |
 | June to August | Wave 2 | 14 | Platform bears the load; community is active |
 | September to 9 November | Wave 3 | 12 | Each team has a multiplier |
 | From mid-November | No changes; evaluation | | Decision about the second year |
@@ -142,7 +142,7 @@ On Monday, 9 July, eight teams of the second wave began. In the same week, the p
 
 : Four explanations, and none was right [@ada-handbook-23-6] {#tbl-thought}
 
-After three weeks, a multiplier in the merchandise team laid two runs beside each other, one from June and one from July. **The model had a different name.** The provider had set a new version as its default on the ninth. It had announced this by e-mail, to a collective address. Our tool was set to "latest" for 22 teams, because this was the default of the script with which it is installed. The script came from the checkout. There, somebody had changed the setting later, and nobody had thought of the script [@ada-handbook-23-6].
+After three weeks, a multiplier in the merchandise team laid two runs beside each other, one from June and one from July. **The model had a different name.** The provider had set a new version as its default on the ninth. It had announced this by e-mail, to a collective address. Our tool was set to "latest" for 22 teams, because this was the default of the script with which it is installed. The script came from the checkout. There, somebody had changed the setting later, and nobody had thought of the script [@ada-handbook-23-6]. The gateway let it through, since it approves names, and "latest" was one [@ada-assumptions].
 
 The new version was better. It took one of our sentences more literally: "Leave the code cleaner than you found it." With four altered lines, the share of rejected changes fell to 14% [@ada-handbook-23-6].
 
@@ -175,7 +175,7 @@ The new version was better. It took one of our sentences more literally: "Leave 
 
 : Budget [@ada-handbook-23-6] [@ada-assumptions] {#tbl-budget}
 
-Almost half is for the time of people. Six engineers can accompany twelve teams at the same time, and no wave needs more. **Month seven has cost about 95,000 euros** [@ada-handbook-23-6], almost all of it time, and it uses up the reserve nearly completely. We do not ask for more. If something else happens, wave 3 becomes smaller.
+Almost half is for the time of people. Six engineers can accompany twelve teams at the same time. This is why wave 2 has two groups: six teams in June and eight in July. **Month seven has cost about 95,000 euros** [@ada-handbook-23-6], almost all of it time, and it uses up the reserve nearly completely. We do not ask for more. If something else happens, wave 3 becomes smaller.
 
 # Dependencies and Risks {#sec-dependencies_and_risks}
 
