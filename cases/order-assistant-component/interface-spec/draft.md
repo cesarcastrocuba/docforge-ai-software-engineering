@@ -115,7 +115,7 @@ Outcome = Answered | NeedsPerson | NotUnderstood | Unavailable
 | Idempotency | `answer` has no effect, so it may be repeated. Two calls can give two texts, and the caller shows only the first |
 | Timeout | Eight seconds at the consumer, 7.5 in the adapter for everything, the repetition included. The goal is four seconds for 95% of the questions; the limit is twice that, so that a late answer is still an answer [@ord-handbook-9-3] |
 | Rate limit | 20 calls at a time for each instance, and the limits of @tbl-consumers; above that `Unavailable`, at once |
-| Authentication | None at the port, which is a call inside the service. Both consumers have checked their user and the access to the order before it. The adapter identifies itself at the common access to models with a certificate of its own |
+| Authentication | None at the port, which is a call inside the service. Both consumers have checked their user and the access to the order before it. The contact centre reaches it through an interface of the Order service, with the sign-in of the employee. The adapter identifies itself at the common access to models with a certificate of its own |
 
 : Behaviour of a call [@ord-assumptions] {#tbl-call}
 
@@ -141,7 +141,7 @@ Outcome = Answered | NeedsPerson | NotUnderstood | Unavailable
 | `Answered.text` | Shown without change |
 | `Answered.ended` | **Required since 2.0.** Has one value, `complete`. An adapter can set it only if the supplier reported a normal end |
 | `Answered.source` | The order, or a rule with its version |
-| `NeedsPerson.reason` | `declined`, `not_answerable`, `cut_off`, `unknown_end`, `failed_check` or `unknown_state` |
+| `NeedsPerson.reason` | `requested`, `declined`, `not_answerable`, `cut_off`, `unknown_end`, `failed_check` or `unknown_state` |
 | `bundle` | Number of adapter, model and prompt, on every outcome |
 
 : Output [@ord-assumptions] {#tbl-out}
@@ -195,7 +195,8 @@ Some calls end before a model is asked, or inside the adapter:
 | :--- | :--- | :--- |
 | The order belongs to somebody else | None. The service refuses the request before the port, as for every page | |
 | Question longer than 2,000 characters | None. The consumer rejects it with a message of its own | |
-| State of the order unknown, and the answer speaks about delivery | `NeedsPerson` | `unknown_state` |
+| State of the order unknown, and question or answer concern the state or the delivery; code decides this before it looks at the reason of the model | `NeedsPerson` | `unknown_state` |
+| The customer asks for a person | `NeedsPerson` | `requested` |
 | The consumer's own eight seconds are over | It shows the order page and a person, as for `Unavailable`. A late outcome is recorded and not shown | |
 | Rate limit reached | `Unavailable` | |
 | Error in the adapter itself | `NeedsPerson`, with an alarm | `unknown_end` |
@@ -235,7 +236,7 @@ The library returns an object with about 20 fields, and the adapter needs six. *
 | :--- | :--- | :--- |
 | Time until an outcome | 4 seconds for 95% [@ord-handbook-9-6]; `Unavailable` counts as missed | At the caller |
 | Cost per solved question | Below five cents [@ord-handbook-9-6] | Record of each call |
-| Useful outcomes | 99.5% [@ord-handbook-9-6] | `Answered`, `NotUnderstood` and `NeedsPerson` with the reasons `declined` and `not_answerable`; everything else counts as a failure |
+| Useful outcomes | 99.5% [@ord-handbook-9-6] | `Answered`, `NotUnderstood` and `NeedsPerson` with the reasons `requested`, `declined` and `not_answerable`; everything else counts as a failure |
 | All failures together | Alarm above 0.5% in a day, or at five within an hour | For each adapter |
 | `declined`, `not_answerable` | Alarm if a share doubles against the week before | For each adapter |
 | A new unknown state | Alarm at the third occurrence of the same word | At once |
