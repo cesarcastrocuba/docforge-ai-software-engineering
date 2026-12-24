@@ -95,12 +95,13 @@ A rewrite had been estimated at 2.4 million in 2022 and rejected [@pri-handbook-
 
 | Where the money goes | Euros | Share |
 | :--- | ---: | ---: |
-| Knowing: map, rules, questions, time of the department | 270,000 | 25% |
+| Knowing: map, rules, questions, time of the department | 270,000 | 24% |
 | Writing: eight slices, among it 30,000 for agents | 170,000 | 15% |
 | Proving: recording, comparison, calculating along | 330,000 | 30% |
-| Introducing: facade, switches, operation of both, support until January 2031 | 240,000 | 22% |
+| Introducing: facade, switches, operation of both, support until January 2031 | 240,000 | 21% |
 | Reserve; committed to slice 2 since March | 90,000 | 8% |
-| **Total** | **1,100,000** | **100%** |
+| Additional for slice 2, approved with this version | 20,000 | 2% |
+| **Total** | **1,120,000** | **100%** |
 
 : Budget [@pri-handbook-18-6] [@pri-assumptions] {#tbl-budget}
 
@@ -127,7 +128,7 @@ The first slice is small and leads through everything. **The second has the grea
 
 : Slices, rules and dates [@pri-assumptions] {#tbl-slices}
 
-Slices 3 to 8 are built by the four engineers of the pricing team, two slices at a time, each in about six weeks. They need less time than slice 2, because each has half of its rules or fewer and uses the parts that slices 1 and 2 have built. Slice 6 has 52 rules and gets eight weeks.
+Slices 3 to 8 are built by the four engineers of the pricing team, two slices at a time, each in about six weeks. They need less time than slice 2, because each has about half of its rules or fewer and uses the parts that slices 1 and 2 have built. Slice 6 has 52 rules and gets eight weeks.
 
 A slice that is not accepted moves by three weeks, and the following ones move with it. **The plan can bear one such delay.** After a second one, slice 8 waits until January. **The last possible date is 13 November.** After this, changes are frozen, and what is missing waits until January. The old module can carry it, because support has been bought until 31 January 2031.
 
@@ -222,12 +223,13 @@ By hand, we have added cases for the end of the year, both changes of clocks, th
 | Risk | What we do | What remains |
 | :--- | :--- | :--- |
 | A rule stands neither in the code as we read it nor in anybody's memory | Calculating along; a year with the old module | We learn of it in operation |
+| No reserve is left before the first switch | Every further euro is a decision of the head of engineering, with the finance partner, within a week | A second surprise costs time or scope |
 | The department agrees to everything because it is tired | Portions of 20; every tenth question has an answer we know to be wrong | Watched each month |
-| Slice 2 takes longer than three weeks | It comes early, and two more people help until 25 May | Slices 7 and 8 could move to January |
+| Slice 2 takes longer than three weeks | It comes early, and two more people help until 25 May; the switch on 29 May is covered by the four engineers | Slices 7 and 8 could move to January |
 | Prices are right and the business is wrong | Figures of the business every evening | Somebody has to read them |
 
 : Risks [@pri-assumptions] {#tbl-risks}
 
 # Communication {#sec-communication}
 
-Stores and wholesale hear about a slice a week before its switch, in two sentences. During the two weeks after it, one telephone number is answered by a person of the pricing team. The head of engineering receives one page a month: slices, differences without a cause, money.
+Stores and wholesale hear about a slice a week before its switch, in two sentences. Wholesale also sees every price of slice 2 that is to change on purpose, two weeks before the department signs. During the two weeks after it, one telephone number is answered by a person of the pricing team. The head of engineering receives one page a month: slices, differences without a cause, money.

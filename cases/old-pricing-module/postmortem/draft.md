@@ -91,9 +91,9 @@ Resolving includes the freeze for Christmas: until January, the old module answe
 
 # Root Causes {#sec-root_causes}
 
-**We treated "not seen" as if it were "not there".** The recording and the logs together covered January to September. The branch lives in November. No observation inside these months could have shown it.
+**We treated "not seen" as if it were "not there".** The recording and the logs together covered January to September, except for the last days of March. The branch lives in November. No observation inside these months could have shown it. The months were our own choice. Read in April, six months of logs would have reached back to the campaign of 24 November 2028. We read them for the report, in autumn.
 
-**But people could have.** The 436 branches were known on 18 March. The engineer who knew type K retired on 29 March, and the list of the 19 was written in October. He had a contract for up to 20 hours after that, of which six had been used. His colleague was there until the end and was not asked either. And when agents extracted 412 rules, this line was not among them, because no recorded request had reached it [@pri-assumptions]. Three times, the knowledge was in the house, and no step of the plan sent the question to it.
+**But people could have.** The 436 branches were known on 18 March. The engineer who knew type K retired on 29 March, and the list of the 19 was written in October. He had a contract for up to 20 hours after that, of which six had been used. His colleague was there until the end and was not asked either. And when agents extracted 412 rules, they passed over this line. It carried only the letter K and no name, so they listed it as unclear. Nobody laid the list of unclear lines beside the list of unreached branches [@pri-assumptions]. Three times, the knowledge was in the house, and no step of the plan sent the question to it.
 
 **A question was written as a result.** The retired engineer had been asked 340 questions. "Type K? Of course," he said on the telephone. "Why did nobody ask me?" The report had marked the branch as a result, and nobody asks about a result [@pri-handbook-18-6].
 
@@ -142,6 +142,8 @@ Would the figures of the evening have shown it? Hardly. The two weeks of reading
 # Action Items {#sec-action_items}
 
 <!-- postmortem-actions -->
+
+K-06 and K-07 go live while changes are frozen. The head of engineering has signed this exception, for these two only.
 
 ## "Not yet seen" {#sec-notyetseen}
 
@@ -192,4 +194,4 @@ Unreached branches are no longer called dead. They are called "not yet seen", an
 
 *Added on 18 January 2030.* Slice 8 has been back in the new module since Tuesday, 15 January, with the limit and after a week of calculating along. In the repetition of the offer, 214 orders asked for more than two, and all were limited [@pri-assumptions]. All eight slices are live. The replacement cost 1.18 million euros, of which 31,000 were for agents. The reserve of 90,000 and another 80,000 were needed: 110,000 for slice 2, which took two more people from 19 March to 25 May, and 60,000 for the return of slice 8 and the new checks [@pri-assumptions]. A new kind of price takes eight days instead of seven weeks [@pri-handbook-18-6]. The old module stays able to run until 15 January 2031, a full year after the last switch [@pri-assumptions].
 
-Two actions are still open. **The 13 months cannot be had for the old module any more:** two weeks after each switch, it received no requests for this slice, and a counter without requests proves nothing. The rule therefore holds for the next systems, and the merchandise system has been counting since December. For the old module, the names of K-08 and the year of K-10 take its place. The new check of the 417 explained branches is half done: 209 are confirmed, the 58 with a date or campaign among them. Three were wrong and have been taken over [@pri-assumptions].
+Two actions are still open. **The 13 months cannot be had for the old module any more:** two weeks after each switch, it received no requests for this slice, and a counter without requests proves nothing. The rule therefore holds for the next systems, and the merchandise system has been counting since December, whether it is ever replaced or not. For the old module, the names of K-08 and the year of K-10 take its place. The new check of the 417 explained branches is half done: 209 are confirmed, the 58 with a date or campaign among them. Three were wrong. A deposit on bottles in one country belongs to slice 7, and two prices for the anniversaries of stores belong to slice 3. None of them had been due since the switches, so no customer paid a wrong price. They were taken over on 16 January, after the freeze [@pri-assumptions].
