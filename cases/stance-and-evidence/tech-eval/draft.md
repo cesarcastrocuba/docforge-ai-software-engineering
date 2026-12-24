@@ -110,9 +110,9 @@ The weights were written down on 2 November, before the first run. **The public 
 
 : Second round, 18 to 20 November [@sta-assumptions] {#tbl-second}
 
-**Did we only teach the test?** 16 of the 48 tasks had been set aside. The two authors did not know them. In these 48 runs, agent A rose from 27 to 32, or by 10 points. That is about as much as in the others [@sta-assumptions]. Sixteen tasks alone prove nothing; they only give no sign that we taught the test.
+**Did we only teach the test?** 16 of the 48 tasks had been set aside. The two authors did not know them. In these 48 runs, agent A rose from 27 to 32, or by 10 points. That is about as much as in the others. Five of the 16 use the framework: their 15 runs rose from 5 to 9, and the other 33 from 22 to 23 [@sta-assumptions]. Sixteen tasks alone prove nothing; they only give no sign that we taught the test.
 
-**What 48 tasks cannot decide.** The three attempts at one task resemble each other, so we have 48 observations and not 144. The gap of six points between A and B in the second round lies between about −7 and +18 [@sta-assumptions]. A and C cannot be separated at all. The gain from the two pages can: 11 points, with a range from 3 to 19, because each task is compared with itself. For B and C it lies from 4 to 20 and from 1 to 16. The control is in the other 102 runs, where the pages could not help: they rose by only two to three runs.
+**What 48 tasks cannot decide.** The three attempts at one task resemble each other, so we have 48 observations and not 144. The gap of six points between A and B in the second round lies between about −7 and +18 [@sta-assumptions]. A and C cannot be separated at all. The gain from the two pages can: 11 points, with a range from 3 to 19. Both comparisons are made task by task. Two agents differ on many tasks, in both directions. The same agent before and after differs on few, so the range is narrower. For B and C it lies from 4 to 20 and from 1 to 16. The control is in the other 102 runs, where the pages could not help: they rose by only two to three runs.
 
 # Scoring Matrix {#sec-scoring_matrix}
 
@@ -140,10 +140,11 @@ The weights were written down on 2 November, before the first run. **The public 
 | As agreed, with control 5 and effort 3 for C | **4.45** | 3.55 | 4.30 |
 | Effort without weight, C in our container (control 4) | 4.31 | 3.69 | 4.31 |
 | The same, and through our access to models (control 5) | 4.31 | 3.69 | **4.62** |
+| Effort at 10 instead of 20, with control 5 and effort 3 for C | 4.39 | 3.61 | **4.44** |
 
 : Totals under other weightings [@sta-assumptions] {#tbl-sensitivity}
 
-The last three lines are the ones to remember. Agent C is the **serious second choice.** Its provider has announced a version for customers' own containers. Our contract ends in December 2027, and then the effort counts for less, since a new contract has to be made in any case. How much less is the question. If agent C runs in our container and uses our access to models, it comes close with the agreed weights, and it leads only if the effort does not count at all. Both conditions are open today.
+The last four lines are the ones to remember. Agent C is the **serious second choice.** Its provider has announced a version for customers' own containers. Our contract ends in December 2027, and then the effort counts for less, since a new contract has to be made in any case. How much less is the question. If agent C runs in our container and uses our access to models, it comes close with the agreed weights, and **it leads as soon as the effort counts for less than about 12 points and not 20.** Both conditions are open today. Whoever compares again in 2027 should agree on this weight before the first run.
 
 **Is a change worth it for the cost?** The five teams start about 400 runs a week. Agent C would save 100 euros a week, about 5,000 a year. A change costs about 25 days of work, or 16,000 euros [@sta-assumptions].
 

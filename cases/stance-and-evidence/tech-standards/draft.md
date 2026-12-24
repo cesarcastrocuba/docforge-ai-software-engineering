@@ -54,7 +54,7 @@ An engineer reads one page: eight sentences, each with a reason. This document s
 
 : The eight sentences since 23 July 2027; the last one is new [@sta-handbook-4-6] [@sta-assumptions] {#tbl-sentences}
 
-The eight sentences apply to all 320 engineers. The checks run in the 40 repositories of the checkout, and other teams take them over by the end of the year. Until then there is a gap: a team outside the checkout that copies a calculation into its own repository meets no check. The enterprise policy on AI stands above this document and is not repeated here.
+The eight sentences apply to all 320 engineers. The approved tool is agent A for all of them. The checkout has 38 licences of its own, and the other teams receive theirs from the platform team [@sta-assumptions]. The checks run in the 40 repositories of the checkout, and other teams take them over by the end of the year. Until then there is a gap: a team outside the checkout that copies a calculation into its own repository meets no check. The enterprise policy on AI stands above this document and is not repeated here.
 
 Questions go to one address, with an answer within two working days. In the first month there were 61, and in the sixth 14. After three months, 88% of the engineers said that they knew what they were allowed to do. Before, it had been 34% [@sta-handbook-4-6].
 
@@ -109,19 +109,20 @@ The last line has its own story. Before the identities existed, an engineer's sc
 
 **The new checks have limits too.** The type `Money` finds only what uses it. Amounts that are calculated as plain numbers remain invisible. A search on 12 July found 23 such places in six repositories. They are being converted, and until then they stand on a list that the check reads [@sta-assumptions].
 
-**How we test a check.** Once a quarter, somebody tries to get past it without bad intentions: rename a folder, move a function, add a branch, use a second tool. The result is written down. On 15 and 16 July, the four new checks were tried with 20 such changes. They stopped 18. The two others used amounts as plain numbers [@sta-assumptions].
+**How we test a check.** Once a quarter, somebody tries to get past it without bad intentions: rename a folder, move a function, add a branch, use a second tool. The result is written down. On 15 and 16 July, the four new checks were tried with 20 such changes. They stopped 18. One of the two others used an amount as a plain number. The other captured a payment a second time from outside `payment/`: it moved money and calculated nothing. Both are on the list of exemptions, with an owner and a date. The block on the network and the question about commits at night were not part of this test. They come first in October [@sta-assumptions].
 
 # Phase-Out and Replacement {#sec-transitions}
 
 <!-- standards-transitions -->
 
-The four deprecated checks run beside the new ones until 30 September. Three of them go on rejecting. The check on `payment/` still blocks, and a person from the payment team can now release the change. An agent may therefore propose one. This check stays necessary until the new one also recognizes calls that move money without calculating, such as a second capture. Protected branches stay after September as a second layer, because a missing right does not help if an agent uses the identity of a person. **Two checks at once cost some patience.** It costs less than discovering in August that the new one misses something.
+Three of the four deprecated checks run beside the new ones until 30 September and go on rejecting. The check on `payment/` still blocks, and a person from the payment team can now release the change. An agent may therefore propose one. **This check has a condition and no fixed end.** It stays until the new one also recognizes calls that move money without calculating, such as a second capture, and until a test has shown it. The payment team has planned that for 17 September; 30 September is the day on which we look, and not the day on which it goes. Protected branches stay after September as a second layer, because a missing right does not help if an agent uses the identity of a person. **Two checks at once cost some patience.** It costs less than discovering in August that the new one misses something.
 
 # Exemptions {#sec-exemptions}
 
 | Exemption | Scope | Why | Owner | Ends |
 | :--- | :--- | :--- | :--- | :--- |
 | Tests by people for the old pricing module | One repository | Nobody knows all of its rules; tests record what it does today | Pricing team | 31 December 2027 |
+| Calls that move money without calculating, outside `payment/` | Three functions of the payment client, in all repositories | The new check does not see them. Until it does, the payment team reads a daily list of new callers | Payment team | 17 September 2027 |
 | Amounts as plain numbers | 23 places in six repositories | Conversion runs, two or three places a week | Payment team | 30 September 2027 |
 
 : Exemptions in force [@sta-assumptions] {#tbl-exemptions}

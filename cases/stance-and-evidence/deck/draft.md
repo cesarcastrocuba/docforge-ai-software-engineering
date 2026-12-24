@@ -38,7 +38,7 @@ items:
 Source: [@sta-handbook-3-6]
 
 Note:
-24 volunteers, eight weeks from January to March. For each task, a coin decided whether the agent could be used, so each person is compared with themselves. The range just includes zero. Writing became much faster and reviews took longer, and the customer waits for both. The people with an agent also made smaller changes, as we had recommended, so the 14% is the effect of both. Defects within 30 days were 11 with the agent and 9 without, which tells us nothing.
+24 volunteers, eight weeks from January to March. For each task, a coin decided whether the agent could be used, so each person is compared with themselves. The range just includes zero. Writing became much faster and reviews took longer, and the customer waits for both. The people with an agent also made smaller changes, as we had recommended, so the 14% is the effect of both. Defects within 30 days were 11 with the agent and 9 without, which tells us nothing. Before the start we had written down 10% as the mark for a wider use. The estimate passes it, and the range does not. We had not said which of the two counts, and we chose the stricter reading afterwards. For August this is fixed: the whole range must lie below zero.
 
 ---
 
@@ -116,14 +116,14 @@ Kicker: What would bring the gain
 | Measure | Evidence of our own | State |
 | :--- | :--- | :--- |
 | Smaller changes | Not tested alone | Trial in two teams |
-| Fast, reliable tests | 31% before, 57% after, in one team | Work in six repositories |
+| Fast, reliable tests | More tasks solved, in one team | Four of six repositories done |
 | Descriptions of our own frameworks | 8 to 12 points more tasks solved | Five frameworks done |
 | Another, better agent | No clear difference between three | Not now |
 
 Source: [@sta-assumptions]
 
 Note:
-The figures in the second and third line come from the evaluation of three agents and from the teams' records. They count solved tasks and not delivered changes, so please do not add them to the 14%. They stand in Sections 2.4 and 2.5 of the handbook. We repeat the experiment in August, with smaller changes in both groups. It will show what the agent does under these conditions, and not what smaller changes do alone. I do not know what will come out, and I will not promise a number.
+In the second line, one team went from 31% to 57% solved tasks after its tests had become fast. The six repositories were promised for 31 March; two are late and are now due on 30 September. The figures come from the evaluation of three agents and from the teams' records. They count solved tasks and not delivered changes, so please do not add them to the 14%. They stand in Sections 2.4 and 2.5 of the handbook. We repeat the experiment in August, with smaller changes in both groups. It will show what the agent does under these conditions, and not what smaller changes do alone. I do not know what will come out, and I will not promise a number.
 
 ---
 
