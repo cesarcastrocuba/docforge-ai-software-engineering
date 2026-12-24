@@ -1,0 +1,11 @@
+id,element,stride,title,likelihood,impact,mitigation,status,residual
+T-01,register,T,A package whose maintainer was taken over is installed in a run,high,high,Packages wait for 30 days; versions pinned with a checksum; installation scripts off; no other source when the register fails,mitigated,low
+T-02,image,T,A setting in the image opens a way that the lists do not know,high,high,Second person for changes to network and packages; settings for a day carry a date and break the build after it,mitigated,low
+T-03,env,I,A run sends code out through a host that is permitted,medium,high,Hosts permitted by direction; upload to a register refused; alarm on each upload; proxy accepts only our organization at the source control,mitigated,medium
+T-04,broker,E,A stolen token is used from outside,medium,medium,One hour; writing to one repository; tokens accepted only from addresses of the platform,mitigated,low
+T-05,broker,D,The broker fails and nobody can withdraw rights,low,high,Tokens end by themselves; the account at the provider is blocked by hand; exercise twice a year,mitigated,low
+T-06,env,T,Foreign text in an issue or readme gives the agent another task,high,medium,Runs that read foreign text have no way out and no secret; commissions only from team members,mitigated,medium
+T-07,scm,E,An agent changes the rules that check it,medium,high,Pipeline and rule files need named people; checks run from the main branch,mitigated,low
+T-08,record,R,Nobody can say afterwards what a run did,medium,high,Record outside the environment; no new run without a record,mitigated,low
+T-09,model,I,Code goes to a model that is not approved,low,medium,One address for all models; other hosts refused,mitigated,low
+T-10,engineer,E,A run uses the rights of the person who started it,medium,high,Own identity for agents; rights from the kind of task; local work without the broker stays open,accepted,medium

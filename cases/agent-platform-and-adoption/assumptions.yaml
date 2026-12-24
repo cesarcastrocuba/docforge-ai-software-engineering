@@ -1,0 +1,29 @@
+# Figures the handbook does not give. Each one is illustrative; the reader should replace
+# it with a measured value of their own.
+case: agent-platform-and-adoption
+assumptions:
+  - id: calendar
+    value: "Platform built from 17 January to 31 March 2028, first eight repositories in February, last ones in April; second source from 3 to 14 March 2028; threat model of 4 February and 28 April; figures of 30 June 2028; agreement with the works council on 30 June 2028; plan of 1 December 2028; adoption from January to December 2029; wave 1 from March to May, wave 2 from 4 June, eight teams from 9 July, wave 3 from 17 September to 9 November; board on 18 January 2030"
+    used_in: [case, reference-arch, threat-model, roadmap, deck]
+    why: "The handbook gives months and durations, and no years."
+    status: proposed
+  - id: platform
+    value: "Behaviour of the blocks in a failure and their tests; names and owners of the building blocks; a second token for one run in 25; goals of 60 seconds, 5%, 90% and 5,000 euros; half of the failed runs wait for a database, three in a hundred avoid the platform; variations with runs of four hours and special hardware; record kept for 90 days; settings for a day with a date, two of them on 7 July; no records before the platform"
+    used_in: [case, reference-arch]
+    why: "The handbook gives the blocks, four measures and the decisions, and no goals."
+    status: proposed
+  - id: incident
+    value: "Times of 14 March; four of six safeguards that were open in a failure; two hours a year without builds at 6,000 euros; tests of 12, 19 and 26 April with their results; three images that still found a way; assets, ratings and residual ratings; nightly comparison of settings"
+    used_in: [threat-model]
+    why: "The handbook gives the order of events, 37 minutes, 25 minutes, three hours and 14 runs."
+    status: proposed
+  - id: adoption
+    value: "Answers of the 34 teams to three questions; result of wave 1 with 4.1 and 4.0%; one team that stays at stage one; split of the budget and of the spending; limit of 25% for rejected changes; risks; 27 of 34 teams with two people for each module; 3.6 for the understanding of the code; 18% without a change and 26 calls; reasons of those who were called; the two teams that went back; 380,000 euros for the second year"
+    used_in: [roadmap, deck]
+    why: "The handbook gives the waves, their conditions, the total and the results after twelve months."
+    status: proposed
+  - id: document-dates
+    value: "dates and versions in document control"
+    used_in: [reference-arch, threat-model, roadmap, deck]
+    why: "The handbook gives no dates; the documents are dated in the calendar above."
+    status: proposed

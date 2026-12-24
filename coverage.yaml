@@ -8,9 +8,7 @@ pending:
   document_types: [ai-impact-assessment, agent-mandate]
   diagram_types:
     - c4-context
-    - c4-container
     - deployment
-    - attack-tree
     - capability-map
     - class-diagram
     - compare
@@ -22,7 +20,6 @@ pending:
     - layered-view
     - mindmap
     - pyramid
-    - state-machine
     - swimlane
     - units
     - value-stream

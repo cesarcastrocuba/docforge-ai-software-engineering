@@ -1,0 +1,182 @@
+---
+title: "The plan was good, and it was wrong in month seven"
+subtitle: "Evaluation after twelve months, for the management board"
+author: "Head of engineering"
+doc_type: "presentation"
+language: "en"
+template: "modern"
+date: "2030-01-18"
+topic: "AI software engineering"
+variants: [full, condensed]
+---
+
+<!-- layout: title -->
+Kicker: Management board · 18 January 2030
+# The plan was good, and it was wrong in month seven
+Twelve months with 34 teams, and one decision for the second year
+
+Note:
+Thank you for the time. I have seven slides and one request. The second one after this is about what went wrong, and it comes before the successes. You gave us 900,000 euros. We spent 840,000, and I would like to show you what you got for it, what we do not know, and what I ask of you today.
+
+---
+
+<!-- layout: content -->
+Kicker: The result in one picture
+# Lead time fell by 17%, and quality stayed as it was
+
+```diagram
+type: stats
+id: fig-deck-result
+title: "34 teams after twelve months"
+alt: "Three figures. Lead time minus 17 percent on average, with teams from plus 4 to minus 38. Change failure rate unchanged. 29 of 34 teams at stage two or higher."
+items:
+  - {value: "−17%", label: "Lead time; teams from +4% to −38%"}
+  - {value: "±0", label: "Change failure rate"}
+  - {value: "29 of 34", label: "Teams at stage two or higher"}
+```
+
+Source: [@ada-handbook-23-6]
+
+Note:
+The average hides a lot. In one team, the lead time rose by 4%, and in another it fell by 38%. We compare each team with itself in the year before, so this is no experiment. Other things changed too, for instance the new price module. I would say: most of it comes from the agents, and I cannot prove how much. The failure rate is the figure I watch most, and it did not move.
+
+---
+
+<!-- layout: comparison -->
+Kicker: What went wrong
+# For three weeks, 22 teams looked for a fault in themselves
+
+| | June | Second week of July | After four altered lines |
+| :--- | ---: | ---: | ---: |
+| Rejected pull requests | 18% | 41% {.highlight} | 14% |
+| Version of the model | Old | New, set by the provider | New, fixed by us |
+| Our setting | "latest" | "latest" | A name and a number |
+
+Source: [@ada-handbook-23-6]
+
+Note:
+On 9 July, the provider made a new version the default. Our installation script said "latest", for 22 teams. The new version was better, and it took one of our sentences literally. Nobody looked at the version. The new teams thought that they were too stupid, and two teams went back to stage one. It cost about 95,000 euros and a lot of confidence. We tell everybody to fix the versions of their packages, and we had forgotten the largest one. Since August, versions are fixed in one place, and a new one runs through 60 tasks and two teams first.
+
+---
+
+<!-- layout: cards -->
+Kicker: Where the teams stand
+# Five teams are not at stage two, and three of them are right
+
+## 29 teams
+- Stage two or higher
+- They declared it themselves
+- And showed how they know
+
+## Three teams
+- Stage one, on purpose
+- A system that ends soon
+- Or work that is not suitable
+
+## Two teams
+- Went back in July
+- One begins again in February
+- One has not decided
+
+Source: [@ada-handbook-23-6]
+
+Note:
+Please do not ask when the three will catch up. They are finished for now. The two that went back received a visit and an apology from me, because the fault was ours. One of them has asked for a new date. The other has not, and I would leave it at that until spring.
+
+---
+
+<!-- layout: content -->
+Kicker: What people say
+# 71% say that their work has become better, and we called the others
+
+```diagram
+type: stats
+id: fig-deck-people
+title: "Survey in December 2029"
+alt: "Three figures. 71 percent say that their work has become better, 18 percent see no change, 11 percent say it has become worse."
+items:
+  - {value: "71%", label: "Better"}
+  - {value: "18%", label: "No change"}
+  - {value: "11%", label: "Worse; each of them was called"}
+```
+
+Source: [@ada-handbook-23-6]
+
+Note:
+The survey was open to people who wanted to be called, and all who said "worse" had agreed to it. There were 26 of them. The most frequent reason was not fear for the job. It was: I only read code now, and I used to write it. The second was that reviews are not planned as work. We can do something about the second one at once. For the first one, each engineer has two hours of practice a month, as in the checkout.
+
+---
+
+<!-- layout: comparison -->
+Kicker: The money
+# We spent 840,000 of 900,000 euros, about half of it for people's time
+
+| What | Budget | Spent |
+| :--- | ---: | ---: |
+| Accompanying and multipliers | 420,000 | 360,000 |
+| Models, platform, environments | 320,000 | 325,000 |
+| Community, training, evaluation | 60,000 | 60,000 |
+| Month seven | Reserve: 100,000 | 95,000 {.highlight} |
+| **Total** | **900,000** | **840,000** |
+
+Source: [@ada-assumptions]
+
+Note:
+The total and the 95,000 are from our books, and the lines are rounded. Accompanying cost less than planned, because five teams needed less of it. Month seven was nearly all time, too. What did we get? I can offer an estimate and not a proof. In the checkout, a lasting change became 21% cheaper after a year. If the 34 teams reach half of that, the second year pays for both. I would not put this figure into a plan yet, and I ask you not to do so either.
+
+---
+
+<!-- layout: cards -->
+Kicker: What we do not know
+# Three questions stay open, and one of them worries me
+
+## Does it last?
+- Rework after 30 days
+- Known for wave 1 only
+- Next figures in April
+
+## Who still understands the code?
+- Checkout: 4.1 of 5, then 3.8
+- First survey of the 34 teams: 3.6
+- No value from before
+
+## What if a provider changes?
+- Second model tested
+- Not yet for all kinds of task
+
+Source: [@ada-assumptions]
+
+Note:
+The second one worries me. In the checkout, the understanding of the code fell in the first year, and one night in February cost 38,000 euros and 6,100 late deliveries. For the 34 teams, we did not ask this question before the start. That was a mistake, because now we have a value and nothing to compare it with. Two people for each module is the rule that helps, and 27 of 34 teams fulfil it.
+
+---
+
+<!-- layout: cards -->
+Kicker: The decision
+# Approve a second year of 380,000 euros, for depth and not for speed
+
+## We ask for
+- 380,000 euros for 2030
+- Two hours of practice a month for everybody
+- No goals for the use of agents
+
+## What you get
+- Rules read every quarter
+- Lasting changes measured
+- The next report in July
+
+## If you say no
+- The platform goes on
+- Accompanying ends
+- We expect the gain to shrink, and cannot say how much
+
+Source: [@ada-assumptions]
+
+Note:
+Please approve all three points or none. The third point needs your support. In the checkout, somebody once made the number of runs a goal. The runs rose by 210% and the merged changes by 3%. If one of you wants to know whether an area uses agents enough, please ask what has become better there. I will answer that gladly. No figure about a person exists, and this is written into the agreement with the works council.
+
+---
+
+<!-- layout: closing -->
+# We noticed it because people had written down what they were doing
+Next report: July 2030
