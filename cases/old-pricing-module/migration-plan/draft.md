@@ -56,11 +56,12 @@ The pricing module calculates prices for the stores, the shop and the wholesale 
 | Corrected | 61 | The code did something else than intended [@pri-handbook-18-6] |
 | Deleted | 53 | "We never wanted that" [@pri-handbook-18-6] [@pri-handbook-18-1] |
 | **Rules for the new module** | **359** | 298 + 61 |
+| Lines that the agents could not explain | 31 | The engineers explained 26; five are open, each with its place in the code [@pri-assumptions] |
 | Requests recorded, 8 January to 18 March | Ten weeks | At the boundary, personal data masked [@pri-handbook-18-6] [@pri-assumptions] |
 | Cases chosen from them | 14,000 | By variety and not by frequency [@pri-handbook-18-6] |
 | Branches that no recorded request reached | 436 of 3,970 | Counter on each branch, set by the profiler of the runtime without a restart; the nine ways past the interface were recorded at the database [@pri-handbook-18-6] [@pri-assumptions] |
 | Questions to the engineer who retired on 29 March | 340 | Answers in the repository [@pri-handbook-18-6] [@pri-assumptions] |
-| Restart and restore of the old module, 16 January | 47 minutes | Exercise that the review had asked for [@pri-assumptions] |
+| Restart and restore of the old module, 16 January | 47 minutes | Exercise that the review had asked for, at night, on the second instance; the profiler of 8 January was a signed exception, and its counters were saved before [@pri-assumptions] |
 | Ways past the interface | 9 | Six in the code, three only in the logs of the database. All nine go through the facade or have ended since 23 February (PM-11 to PM-13) [@pri-assumptions] |
 
 : What the module does, as far as we know it {#tbl-baseline}
@@ -71,13 +72,14 @@ The pricing module calculates prices for the stores, the shop and the wholesale 
 
 One new module with one interface. A rule stands in one place, has a name that the department uses, and has at least one example. Rounding comes from the shared `money.rounding`.
 
-**A slice is accepted** when five things are true:
+**A slice is accepted** when six things are true:
 
 1. All its cases have been calculated by both modules, and each difference has a cause and a decision. The drawer "unknown" is empty [@pri-handbook-18-2].
 2. The department has signed the intended corrections.
 3. For a week, the new module has calculated along in production, and its price was only compared.
 4. The switch back has been practised in the week before, with a clock.
 5. Each unreached branch of the slice is in one of the drawers of @tbl-drawers.
+6. The facade and the new module have carried 7,000 requests a second after a change of all prices, with 95% of the answers within 50 milliseconds and fewer than one error in 10,000 [@pri-assumptions].
 
 # Strategy by Workload {#sec-strategy_by_workload}
 
@@ -86,7 +88,7 @@ Three ways were compared in November [@pri-handbook-18-6].
 | Way | Estimate | Assessment |
 | :--- | :--- | :--- |
 | Translate everything automatically and switch at Easter | 500,000 euros, 5 months | Rejected: nobody could say what would be the same |
-| Rebuild from new requirements | 2 million euros, 2 years | Rejected: ends ten months after the support, and brings too much of the old unknown |
+| Rebuild from new requirements | 2 million euros, 2 years | Rejected: ends ten months after the support, costs 900,000 euros more and leaves no year with a way back |
 | **Facade, recorded behaviour, eight slices** | **1.1 million euros, 12 months** | Chosen |
 
 : Three ways {#tbl-ways}
@@ -176,7 +178,7 @@ relations:
 
 1. **Tuesday, 07:00:** the last comparison is green. The authority for the data of this slice moves to the new module, and the old one receives copies from then on. Which module answers is decided for each article until 11:00.
 2. **07:15:** the new module answers for 5% of the articles. Each article has one price at any time. Discounts, member prices, campaigns and limits depend on a customer or an order. In slices 2, 5, 6 and 8, customers are therefore divided and not articles, and an order is never calculated by two modules.
-3. **09:00:** 50% of the articles, if no difference is without a cause.
+3. **09:00:** 50% of the articles, if no difference is without a cause. More than 50 milliseconds or one error in 1,000 for five minutes leads back, here and at every later step. If one module does not answer within 100 milliseconds, the facade returns the last known price.
 4. **11:00:** all articles. The old module calculates along for two weeks, and the prices are compared.
 5. **Every evening** for two weeks, the department reads the figures of the business: revenue, margin and discounts for each group of articles.
 

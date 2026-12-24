@@ -127,7 +127,7 @@ On 1 July, 40% of all prices changed at the same time, and the cache was emptied
 
 : Load on the database as a share of its limit, calculated by proportion [@pri-assumptions] {#tbl-load}
 
-The table is a calculation and not a measurement. It is also too kind: on 1 July, the quarter was at 101% of its calculated limit, and a third of the pages already had no price. The shares are therefore a lower bound. The load test of July replayed real requests for three days [@pri-handbook-16-6]. On its last day, all prices were changed once. It measured both hit rates and went up to 7,000 requests a second, with the full database and a warm cache. The limits of the smaller sizes were not part of it [@pri-assumptions]. Before anybody reduces the database again, they have to be measured. The full size has been back since 1 July, and it stays for this Christmas. **The two tests remain a condition.** In July, the prices were changed at night, with few requests. Nobody has seen a change of all prices during a peak, and the new way of filling the cache is four weeks old. Recommendation 2 says what happens if one of them fails.
+The table is a calculation and not a measurement. It is also too kind: on 1 July, the quarter was at 101% of its calculated limit, and a third of the pages already had no price. The shares are therefore a lower bound. The load test of July replayed real requests for three days [@pri-handbook-16-6]. On its last day, all prices were changed once. It measured both hit rates and went up to 7,000 requests a second, with the full database and a warm cache. The limits of the smaller sizes were not part of it [@pri-assumptions]. Before anybody reduces the database again, they have to be measured. The full size has been back since 1 July, and it stays for this Christmas. **The two tests remain a condition.** In July, the prices were changed at night, with few requests. Nobody has seen a change of all prices during a peak, and filling the cache before a change has been built since October but is not switched on. No response times were kept after the change of prices, so the test measures them too [@pri-assumptions]. Recommendation 2 says what happens if one of them fails.
 
 ## S2: the cache is lost {#sec-s2}
 
@@ -204,6 +204,8 @@ Findings AR-01 and AR-02 belong together. The support ends in January 2030, but 
 The owners and dates stand in @sec-findings. The test for AR-03 comes first, because changes are frozen from 17 November. **On 9 February, somebody asks what has become of each finding.** The lead of the review does this, and an unanswered finding goes to the head of engineering.
 
 # Annexes {#sec-annexes}
+
+**Results of the two tests,** *added on 17 November 2028.* On 15 November, all prices were changed with 7,000 requests a second. The hit rate stayed at 91%, and 95% of the answers came within 38 milliseconds. On 16 November, the limit of 4,000 held without the cache. The campaign of 24 November may take place [@pri-assumptions].
 
 **The five questions of the meeting.** The agent left them for people, and these are the answers [@pri-assumptions]:
 
