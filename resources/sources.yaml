@@ -114,3 +114,8 @@ sources:
     title: "Unknown is a value: illustrative assumptions (cases/order-assistant-component/assumptions.yaml)"
     publisher: "DocForge AI software engineering examples"
     date: "2026-12-24"
+  - id: ord-handbook-9-3
+    title: "AI Software Engineering Handbook, Section 9.3: Availability and Fallback Tactics"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch09-quality-attributes-of-model-backed-components.qmd"

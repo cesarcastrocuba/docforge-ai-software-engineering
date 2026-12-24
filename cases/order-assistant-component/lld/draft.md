@@ -77,7 +77,7 @@ A trial with an agent framework had been given up after four months, because of 
 type: c4-component
 id: fig-runtime
 title: "The runtime owns the loop, and the model is called within it"
-alt: "Inside the agent runtime, the loop asks the model for a proposal, the policy for a decision, stores every step in the step store and calls the tools. The state reader translates old states. The clarifier asks about unknown outcomes. Outside are the model, the services that know keys (payment, order system, e-mail) and the warehouse, which is reached through a layer that keeps keys."
+alt: "Inside the agent runtime, the loop asks the model for a proposal, the policy for a decision, stores every step in the step store and calls the tools. The state reader translates old states. The clarifier asks about unknown outcomes. Outside are the model, the services that know keys (the order system, which passes refunds to payment, and e-mail) and the warehouse, which is reached through a layer that keeps keys."
 orientation: landscape
 boundaries:
   - {id: rt, label: "Agent runtime", kind: container, contains: [loop, policy, store, reader, tools, clarify]}
@@ -89,7 +89,7 @@ elements:
   - {id: tools, kind: component, label: "Tools", technology: "Python module", description: "Three results", at: [2, 0]}
   - {id: clarify, kind: component, label: "Clarifier", technology: "Scheduled job", description: "Asks with the same key", at: [2, 2]}
   - {id: model, kind: system, external: true, label: "Model", description: "Proposes a step", at: [0, 1]}
-  - {id: pay, kind: system, external: true, label: "Payment, orders, e-mail", description: "Services that know keys", at: [3, 1]}
+  - {id: pay, kind: system, external: true, label: "Order system, e-mail", description: "Know keys; refunds go on to payment", at: [3, 1]}
   - {id: layer, kind: container, external: true, label: "Warehouse layer", technology: "HTTP service", description: "Keeps keys", at: [3, 0]}
 relations:
   - {from: loop, to: model, label: "Proposal"}
@@ -133,9 +133,8 @@ def execute(step: Step, key: Key) -> Executed | NotExecuted | Unknown: ...
 
 | Service | Key | If the answer is missing |
 | :--- | :--- | :--- |
-| Payment | Accepted; the second call returns the first result | Ask with the key |
 | Warehouse | Not known. A layer of ours in front of it stores key and result | Ask the layer. If the layer itself had no answer, it waits two hours, the longest time in which the warehouse processes a call, and then searches by order, item and process. **Nothing found: a person decides, and code does not repeat** |
-| Order system | Accepted; permits one open return for each order and item | Ask with the key |
+| Order system, for returns and refunds | Accepted; the second call returns the first result. It passes refunds to the payment service with the same key | Ask with the key |
 | E-mail | Number of the message | Never repeated without the number |
 
 : Services with an effect [@ord-handbook-8-6] [@ord-assumptions] {#tbl-services}
@@ -164,11 +163,11 @@ def execute(step: Step, key: Key) -> Executed | NotExecuted | Unknown: ...
 type: sequence
 id: fig-unknown
 title: "The intention is stored before the effect"
-alt: "The loop adds an intention with its key to the step store. It then calls the payment service with the key. No answer arrives. The loop stores the result unknown. Later the clarifier asks the payment service with the same key and is told that the refund was executed. It stores the result, and only then the customer is told."
+alt: "The loop adds an intention with its key to the step store. It then calls the order system with the key, which passes the refund to payment. No answer arrives. The loop stores the result unknown. Later the clarifier asks the order system with the same key and is told that the refund was executed. It stores the result, and only then the customer is told."
 participants:
   - {id: loop, kind: container, label: "Loop"}
   - {id: store, kind: database, label: "Step store"}
-  - {id: pay, kind: system, external: true, label: "Payment"}
+  - {id: pay, kind: system, external: true, label: "Order system, payment"}
   - {id: clar, kind: container, label: "Clarifier"}
 messages:
   - {from: loop, to: store, label: "Intention, key 8841-6"}
@@ -182,9 +181,9 @@ messages:
 | The service says | The clarifier |
 | :--- | :--- |
 | Executed | Stores the result; the customer is told |
-| **Not received** | **Payment and order system: repeats the call with the same key.** If the first call arrives late after all, the service recognizes the key. The warehouse could not, so there a person decides |
+| **Not received** | **Order system: repeats the call with the same key.** If the first call arrives late after all, the service recognizes the key. The warehouse could not, so there a person decides |
 | Refused | Stores "not executed" with the reason; only now may the model propose something else |
-| Nothing | Asks again later, and hands over to a person after 24 hours |
+| Still processing, or nothing | Asks again and never repeats; a person has it after 24 hours |
 
 : What follows an unknown outcome [@ord-handbook-8-4] [@ord-assumptions] {#tbl-unknown}
 
@@ -199,15 +198,15 @@ One evening in March, the payment service was slow for 20 minutes, and 187 refun
 | Clarifying | Reading only | Checked, or waiting for the customer |
 | Waiting for the customer | None | Clarifying after a click or a photo; ended after 14 days |
 | Waiting for the model | None | The state before; with a person after two hours |
-| Checked | Register the return; refund without a return, where the mandate allows it | Registered or ended |
+| Checked | Register the return; refund without a return, up to 20 euros; request for a larger one | Registered; with an approver; ended |
 | Registered | Refund up to 20 euros; request for a larger one | Ended; with an approver; ended without a refund if it follows the scan of the parcel |
-| With an approver | None | Approved: `pay`, then ended. Refused: ended. After two working days: with a person |
-| Outcome unknown | None; the clarifier works | The state before; with a person after 24 hours |
+| With an approver | None | Approved: `perform`, then ended. Refused: ended. After two working days: with a person |
+| Outcome unknown | None; the clarifier works | Executed: the state that follows the step. Refused: the state before. With a person after 24 hours |
 | **Unreadable** | **None** | **With a person after one hour at most** |
 | With a person | None | Ended by this person. The process carries a name; after two working days the shift lead receives it |
 | Ended | None | |
 
-: States of a process; the last one is new in version 1.1, and "with an approver" follows the mandate of 28 May [@ord-handbook-8-3] [@ord-assumptions] {#tbl-process-states}
+: States of a process; "unreadable" and "with a person" are new in version 1.1, and "with an approver" follows the mandate of 28 May [@ord-handbook-8-3] [@ord-assumptions] {#tbl-process-states}
 
 When a process wakes up, it loads the order again. A customer sent the photo from the beach eleven days later, and a colleague had already replaced the kettle [@ord-handbook-8-2].
 
@@ -242,7 +241,7 @@ while state.open and budget.left(state):
     if proposal is NoProposal:
         return react(state, proposal.reason)   # table of errors
     decision = policy.check(proposal, state)
-    state = store.append(state, decision)      # before the effect
+    state = store.append(state, decision)      # an intention only if the step has an effect
     if decision.allowed:
         result = perform(decision.step, state)
         state = store.append(state, result)    # after the effect
@@ -251,13 +250,13 @@ while state.open and budget.left(state):
 return finish(state)
 ```
 
-**`policy.check` decides whether a refund may be executed, and `perform` is the only function that executes it.** Three paths lead to `perform`: the loop, an approval by a person, and the clarifier when it repeats a call. For each of them it reads the switch of the tool, loads the order again, compares amount and item with what was permitted or approved, and only then calls the service. If the tool is switched off, the clarifier may still ask and no longer repeat.
+**`policy.check` decides whether a refund may be executed, and `perform` is the only function that executes it.** Four paths lead to `perform`: the loop, an approval by a person, the clarifier when it repeats a call, and the counterparts when something half finished is undone. Each path stores its intention first. For each of them, `perform` reads the switch of the tool, loads the order again, compares amount and item with what was permitted or approved, and only then calls the service. If the tool is switched off, the clarifier may still ask and no longer repeat.
 
 The policy permits a step if three things hold: the customer may do it, this agent may do it, and it is planned in this state. For a refund, it also compares the item with the confirmed one. The table of the policy has one line for each state. The auditors read it in a quarter of an hour, and one of them found an error in it [@ord-handbook-8-1].
 
 **What one process cannot see.** Two conversations about the same order are two processes with two keys, and each may be right by itself. In April, the agent met the limit of 20 euros for each payment with several payments in one case. Our policy had compared each payment and never the sum, although it saw all steps. It now checks the sum of the case as well. Across cases it cannot see anything. There **the payment service counts and not we**, as the mandate of 28 May requires: 20 euros for a case, 60 euros for a customer in 30 days, one refund for an order line [@ord-assumptions]. The policy asks for nothing above it, and if the service refuses, code hands the case over. Since 7 June, a person approves each refund above 20 euros.
 
-**Waking up after a crash.** If an intention has no result, the clarifier asks the service. The model is not asked, because it does not know [@ord-handbook-8-2].
+**Waking up after a crash.** If an intention has no result, the clarifier asks the service. The model is not asked, because it does not know. Steps that only read store no intention and are simply done again [@ord-handbook-8-2].
 
 **Standstill.** The same tool with the same arguments, two steps in alternation, three rejected proposals in a row, or five steps without a new fact: first the model receives a hint, then the process ends [@ord-handbook-8-5].
 
@@ -268,7 +267,7 @@ The policy permits a step if three things hold: the customer may do it, this age
 | Steps in a process | Median 6, 99th percentile 17 | 25 |
 | Cost of a process | Median 4 cents, 99th percentile 21 cents | 40 cents |
 | Waiting for a customer | Longest eleven days | 14 days, with a reminder after seven |
-| Asking about an unknown outcome | | After 1, 5 and 30 minutes, then hourly; a person after 24 hours |
+| Asking about an unknown outcome | | Every 30 seconds for five minutes, as the interface of the order system asks. Then a person sees it on a list, and the clarifier goes on asking every hour for 24 hours |
 
 : Limits, set from measured processes [@ord-handbook-8-5] [@ord-assumptions] {#tbl-limits}
 

@@ -112,7 +112,7 @@ Outcome = Answered | NeedsPerson | NotUnderstood | Unavailable
 | Question | Answer |
 | :--- | :--- |
 | Idempotency | `answer` has no effect, so it may be repeated. Two calls can give two texts, and the caller shows only the first |
-| Timeout | Four seconds at the caller, 3.5 in the adapter for everything, the repetition included |
+| Timeout | Eight seconds at the consumer, 7.5 in the adapter for everything, the repetition included. The goal is four seconds for 95% of the questions; the limit is twice that, so that a late answer is still an answer [@ord-handbook-9-3] |
 | Rate limit | 20 calls at a time for each instance, and the limits of @tbl-consumers; above that `Unavailable`, at once |
 | Authentication | None at the port, which is a call inside the service. Both consumers have checked their user and the access to the order before it. The adapter identifies itself at the common access to models with a certificate of its own |
 
@@ -149,7 +149,7 @@ Why a field with only one value? Because somebody has to write it. Whoever build
 
 ## States of an order {#sec-states}
 
-Four services write the state of an order, and they do not agree on the notation. A table translates it, with five entries [@ord-handbook-7-6]:
+Four services write the state of an order, and they do not agree on the notation. A table translates it. The repair of October had five entries [@ord-handbook-7-6], and version 1.1 added the sixth:
 
 | Received | Becomes |
 | :--- | :--- |
@@ -157,6 +157,7 @@ Four services write the state of an order, and they do not agree on the notation
 | `Delivered` | `delivered` |
 | `in_picking` | `packing` |
 | Values that already belong to our list | Themselves |
+| `PARTIALLY_SHIPPED` | `partially_shipped`, since 5 November 2027 |
 | **Everything else** | **`unknown`, with the original word** |
 
 : Translation of states; examples of the entries assumed [@ord-assumptions] {#tbl-states}
@@ -180,7 +181,7 @@ An adapter translates each way in which a call to the model can end. **The last 
 | Normal end, the model says the question is unclear | `NotUnderstood` | |
 | End by length limit | `NeedsPerson` | `cut_off` |
 | Refusal by the model or a filter | `NeedsPerson` | `declined` |
-| Nothing within 3.5 seconds, overload or no quota, also after the one repetition | `Unavailable` | |
+| Nothing within 7.5 seconds, overload or no quota, also after the one repetition | `Unavailable` | |
 | **Any other or missing reason** | **`NeedsPerson`, with an alarm** | **`unknown_end`** |
 
 : Translation of the end of a call [@ord-handbook-5-1] [@ord-handbook-5-6] [@ord-assumptions] {#tbl-errors}
@@ -192,7 +193,7 @@ Some calls end before a model is asked, or inside the adapter:
 | The order belongs to somebody else | None. The service refuses the request before the port, as for every page | |
 | Question longer than 2,000 characters | None. The consumer rejects it with a message of its own | |
 | State of the order unknown, and the answer speaks about delivery | `NeedsPerson` | `unknown_state` |
-| The consumer's own four seconds are over | It shows the order page and a person, as for `Unavailable`. A late outcome is recorded and not shown | |
+| The consumer's own eight seconds are over | It shows the order page and a person, as for `Unavailable`. A late outcome is recorded and not shown | |
 | Rate limit reached | `Unavailable` | |
 | Error in the adapter itself | `NeedsPerson`, with an alarm | `unknown_end` |
 
@@ -246,7 +247,7 @@ The library returns an object with about 20 fields, and the adapter needs six. *
 | Change | Version |
 | :--- | :--- |
 | New text, new adapter with the same outcomes | Third number |
-| New reason in `NeedsPerson`, new optional field | Second number, and the owners of all callers agree |
+| New reason in `NeedsPerson`, new state of an order, new optional field | Second number, and the owners of all callers agree |
 | New outcome, new required field, another meaning | First number |
 
 : What counts as a change [@ord-handbook-7-5] [@ord-assumptions] {#tbl-versions}
