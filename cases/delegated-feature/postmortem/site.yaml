@@ -1,0 +1,6 @@
+summary: "190 orders for 23 stores that were closed. The code was honest about its assumption, in line 88 of a file that nobody had read closely."
+section: "12.3, 12.5, 12.6, 14.5"
+shows:
+  - "Why a longer specification was rejected as the answer"
+  - "A list of assumptions in every pull request, and its first results"
+  - "What an agent finds when it is asked what a text does not say"

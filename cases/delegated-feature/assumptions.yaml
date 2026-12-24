@@ -1,0 +1,29 @@
+# Figures the handbook does not give. Each one is illustrative; the reader should replace
+# it with a measured value of their own.
+case: delegated-feature
+assumptions:
+  - id: calendar
+    value: "First attempt in summer 2027; text of 2 June 2028, read aloud on 12 June, version 1.1 on 14 June, approval on 16 June; tasks from 19 June; ready on 9 August; twelve stores from 7 August, all stores on Monday, 14 August 2028; regional holiday on Wednesday, 27 September 2028; three months end on 13 November; changes frozen from 17 November 2028. Earlier incidents: discount engine from May to June 2027 and the sale of 3 and 4 July 2027; review policy from 10 January 2028 and the package of 27 January; renamed field on 21 March 2028; end of the old payment client on 2 May 2028"
+    used_in: [case, rfc, risk-register, postmortem]
+    why: "The handbook gives durations and some months, and no years."
+    status: proposed
+  - id: specification
+    value: "The text of 20 of the 22 rules (the handbook gives rules 4 and 9); definition of available with one item in reserve and its effect of 4%; the examples beyond the three of the handbook; seven answered questions and the second open one; 60 orders a minute; 95% ready in time as a goal; plans and the 17 tasks with their checks; two of three parts built again in 2027; one agent for everything as a fourth way, with 9,000 lines; steps of the introduction; limits for switching off a store; privacy rules"
+    used_in: [case, rfc]
+    why: "The handbook gives the number of rules, tables, questions and tasks, two rules, one example and three exclusions."
+    status: proposed
+  - id: risks
+    value: "Scale, scores, residual scores, owners and dates; first description of R-01; results of the treatments: four readers of the event, two expired lines, failure at 17:59, three proposed packages, median of 19 minutes, two cases of wrong handover, an agent that cited the text of 2027; 2.1% of the orders with a missing item; triggers"
+    used_in: [risk-register]
+    why: "The handbook gives the earlier incidents and the remedies, and no register."
+    status: proposed
+  - id: incident
+    value: "Times of 26 to 28 September; task 5 on 26 June and its review; 58 customers at a door, 31 orders paid back, 3,400 euros, some 55,000 orders until then; choices and vouchers for customers; rule 18 and its contradiction, 3% late orders, 1,100 messages a day; reminders on devices; calls to the contact centre; wording of rules 18 and 23; third part of the list of assumptions; 26 answers, the contradiction in ninth place; tasks with owners and dates; 34 comments, five decisions and the hour that exists twice"
+    used_in: [case, postmortem]
+    why: "The handbook gives the 23 stores, the 190 orders, the comment, the quotation, the remedy and its first results."
+    status: proposed
+  - id: document-dates
+    value: "dates and versions in document control"
+    used_in: [rfc, risk-register, postmortem]
+    why: "The handbook gives no dates; the documents are dated in the calendar above."
+    status: proposed

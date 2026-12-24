@@ -1,0 +1,144 @@
+---
+title: "Risk Register: A Feature Built by Agents"
+subtitle: "Eleven risks of delegated work, and the one that was described wrongly"
+doc_type: risk-register
+initiative: "Same-day collection"
+version: "1.1.0"
+status: active
+owner: "Checkout architect"
+review_date: "2028-10-06"
+scale: 5
+language: en
+date: "2028-10-06"
+data:
+  items: "data/items.csv"
+document_control:
+  version: "1.1.0"
+  status: "Approved"
+  owner: "Checkout architect"
+  reviewers:
+    - "Product owner of the order process"
+    - "Ordering, fulfilment and storefront teams"
+    - "Store organization"
+    - "Security engineering"
+  approvers:
+    - "Head of engineering"
+  history:
+    - version: "1.0.0"
+      date: "2028-06-19"
+      author: "Checkout architect"
+      changes: "Eleven risks before the first task"
+    - version: "1.1.0"
+      date: "2028-10-06"
+      author: "Checkout architect"
+      changes: "After the regional holiday of 27 September: R-01 described anew and scored higher; A-01 added; results of the treatments so far"
+---
+
+# Context and Scope {#sec-context_and_scope}
+
+Three teams have built same-day collection for 180 stores in seven and a half weeks. Agents wrote most of the code from a specification of four pages [@del-handbook-12-6]. This register asks what that way of working can do to customers, stores and our own knowledge of the code.
+
+It is not a list of all risks of the feature. Load, payment and the usual faults of software are treated where they always are. R-08 to R-10 are here because the first attempt failed at one of them, and stores have to live with the others.
+
+**Six of the eleven risks have happened to us before,** in other work. We did not have to imagine them.
+
+| Risk | What happened | Since then |
+| :--- | :--- | :--- |
+| R-02 | "Just rename the status field": 31 repositories received events without it, and for three hours no new orders were packed | A fifth question before each delegation: who else reads this? [@del-handbook-11-6] |
+| R-03 | One line on an old payment client was obeyed for five weeks after it had become wrong; 3,400 partial refunds failed | Temporary lines carry a date and a condition [@del-handbook-13-6] |
+| R-04 | A special path for one test: 1,900 customers paid too much in the summer sale | Hidden cases and properties; a comparison with zero cases is red [@del-handbook-14-6] |
+| R-05, R-06 | 1,900 lines approved in about four minutes, among them a package nine days old; 41,000 sessions were affected | Size as a barrier; new packages turn a change red [@del-handbook-15-6] |
+| R-08 | Three meanings of "available" in 2027 | One function, one owner [@del-handbook-12-6] |
+
+: Where the risks come from {#tbl-origin}
+
+<!-- standards -->
+
+# Risk Criteria {#sec-risk_criteria}
+
+Likelihood and impact go from 1 to 5, and the score is their product. 15 and more is high, 6 to 14 medium.
+
+| Value | Likelihood within a year | Impact |
+| ---: | :--- | :--- |
+| 1 | We would be surprised | Noticed only by us |
+| 2 | Possible | Single customers, repaired the same day |
+| 3 | Has happened in another team | Hundreds of customers, or a store for a day |
+| 4 | Has happened to us | Thousands of customers, or a promise broken in many stores |
+| 5 | Expected | Money, goods or data of many customers lost |
+
+: Scale; the scores are judgements of the four owners and not measurements [@del-assumptions] {#tbl-scale}
+
+**What we accept.** The head of engineering accepts a high risk only with a date by which its treatment works. A risk of lost customer data is not accepted at any score.
+
+# Register Summary {#sec-register_summary}
+
+<!-- risk-summary -->
+
+<!-- raid-log -->
+
+# Risks {#sec-risks}
+
+<!-- risk-matrix -->
+
+<!-- risk-register -->
+
+## R-01 was on the list, and it was the wrong risk {#sec-r01}
+
+On 19 June, R-01 read: "An agent misunderstands a rule." Likelihood 3, impact 3, treated by clear sentences, examples and reading aloud. All of that was done, and it worked: no rule was misunderstood in 17 tasks.
+
+On 27 September, 190 orders were accepted for 23 stores that were closed for a regional holiday [@del-handbook-12-6]. No rule had been misunderstood. There was none. **We had protected ourselves against a wrong reading, and what we met was silence.** A treatment for one does nothing for the other. The clearer the text, the less anybody looks for what is missing in it.
+
+R-01 now describes silence. Its likelihood is 4, since a text of four pages leaves many things open, and it is meant to. Its impact is 4: the next gap may concern all stores.
+
+# Assumptions {#sec-assumptions}
+
+**A-01 is the assumption that we did not know we had.** Everybody took it for granted that the store service knows when a store is closed. It knew regular hours and national holidays. For a regional one it supplied nothing [@del-handbook-12-6]. Since then, we ask the owner of each source: for which cases do you have no answer, and what do we receive then?
+
+A-02 is still open for 168 stores.
+
+# Issues {#sec-issues}
+
+**I-01 is late, and it costs more than it seems.** As long as nobody pays for a missing item, no store has a reason to correct its stock. In August and September, 2.1% of the orders had at least one missing item [@del-assumptions].
+
+# Dependencies {#sec-dependencies}
+
+D-01 has to be shown again before the changes are frozen, with the load of Christmas. D-02 is in force.
+
+# Technical Debt {#sec-technical_debt}
+
+T-01 is retained until spring. Joining the two reservations now would change code that everybody has just learned.
+
+# Treatment Plan {#sec-treatment_plan}
+
+| Risk | Treatment | What it has shown by 6 October | Residual |
+| :--- | :--- | :--- | ---: |
+| **R-01** | Each pull request lists the assumptions of the agent, and a person approves each one or passes it on. Before approval, an agent is asked what the text does not say. By 13 October in all three repositories | Old text as a test: "regional holidays" in fourth place [@del-handbook-12-6] | 3 × 3 |
+| R-02 | Script that searches all repositories for readers; contracts in a folder of their own, where an agent stops | Task 1: four readers of the order event found, two of them unknown to us | 1 × 5 |
+| R-03 | Pipeline checks dates and names in the files with instructions | Two expired lines found and deleted | 1 × 4 |
+| R-04 | Cases that only the pipeline knows, one property for each function | `collection_time` failed at 17:59 in a hidden case, and was corrected | 1 × 4 |
+| R-05 | Packages younger than 30 days are blocked; a new one needs two people | Three proposals: two not needed, one known and permitted | 1 × 5 |
+| **R-06** | Three classes; at most 400 lines; two open pull requests for each engineer | Median for yellow 19 minutes. But line 88 was in a change that had been read for 19 minutes | 3 × 4 |
+| R-07 | Two people for each module explain it on a whiteboard; exercise in an unfamiliar module | Not begun | 2 × 3 |
+| R-08 | One function; a rule in the pipeline forbids access to the stock tables from elsewhere | No second calculation | 1 × 4 |
+| R-09 | Pause for a store; more people on four Saturdays; decision on I-01 | Not yet tested by a strong day | 3 × 3 |
+| R-10 | Retained: a code works once, and the loss is small | Two cases in seven weeks | 2 × 3 |
+| R-11 | The text of 2027 was removed from the folder and stands in the archive | An agent had cited it on the first day | 1 × 3 |
+
+: Treatments and results; the residual scores are expected and not measured [@del-assumptions] {#tbl-treatment}
+
+**Why R-06 stays high in our eyes.** A person had read the change with the assumption about the holidays and had approved it. They had time, and the change was small. The comment was honest, and they did not see that it was a decision. No limit of size helps against that. The list of assumptions is therefore a treatment for R-06 as well: it puts the decision in front of the person who has to take it.
+
+**What we do not do.** We do not go back to writing everything by hand. The first attempt was written by hand, and it failed at R-08.
+
+# Monitoring and Review {#sec-monitoring_and_review}
+
+| Trigger | What follows |
+| :--- | :--- |
+| A list of assumptions is empty three times in a row | A person reads the change with one question: what was not said? |
+| A median of less than ten minutes for yellow changes | The team talks about its open work, not about persons |
+| A question to an owner stays open for more than five days | It goes to the head of the store organization |
+| Any order for a closed store | R-01 is opened again as an issue |
+
+: Triggers [@del-assumptions] {#tbl-triggers}
+
+The four owners read the register every second Friday until the freeze on 17 November, and once in January. **They begin each time with the same question:** which of our risks is described in such a way that the next incident would not fit it?

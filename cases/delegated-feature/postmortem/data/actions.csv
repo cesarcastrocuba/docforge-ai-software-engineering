@@ -1,0 +1,9 @@
+id,action,type,priority,owner,due,status,ticket
+SC-01,"Supply regional holidays for all stores from the store service. Verified by a comparison with the calendars of all regions",prevent,p0,Store organization,2028-09-28,done,SDC-61
+SC-02,"Treat a date without an entry as unknown and offer nothing for it. Verified by a store and a date that do not exist",prevent,p0,Ordering team,2028-09-28,done,SDC-62
+SC-03,"Send the message that an order is ready only after an employee has scanned it as ready. Verified by an order that nobody prepares",prevent,p0,Ordering team,2028-10-06,done,SDC-63
+SC-04,"List the assumptions of the agent in each pull request, where a person approves each one or passes it on. Verified by a sample of ten changes",prevent,p1,Checkout architect,2028-10-13,done,SDC-64
+SC-05,"Ask an agent what a specification does not say before anybody approves it. Verified with old texts whose gaps are known",prevent,p1,Product owner of the order process,2028-10-13,done,SDC-65
+SC-06,"Raise an alarm if three stores of a region do not begin with their orders. Verified with three devices that are switched off",detect,p1,Fulfilment team,2028-10-27,done,SDC-66
+SC-07,"Give the contact centre one button for a closed store. Two reports from one region within an hour call the ordering team. Verified by an exercise",detect,p1,Head of the contact centre,2028-10-20,done,SDC-67
+SC-08,"Search the three repositories for comments with assume or assumption and decide on each place. Verified by the list with decisions",process,p1,Checkout architect,2028-10-20,done,SDC-68
