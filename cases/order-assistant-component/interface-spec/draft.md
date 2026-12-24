@@ -104,7 +104,7 @@ Outcome = Answered | NeedsPerson | NotUnderstood | Unavailable
 | `Answered` | Complete text, checked, with its source | Show it |
 | `NeedsPerson` | The model declined or was cut off, a check failed, or something is unknown | Hand over, with question, order and reason |
 | `NotUnderstood` | The model reports an unclear question | Ask the customer once, then hand over |
-| `Unavailable` | No answer within the time | Offer the order page and a person |
+| `Unavailable` | No answer within the time | Show the facts of the order with a fixed sentence, and offer a person |
 
 : The four outcomes [@ord-handbook-5-1] [@ord-assumptions] {#tbl-outcomes}
 
@@ -236,7 +236,7 @@ The library returns an object with about 20 fields, and the adapter needs six. *
 | :--- | :--- | :--- |
 | Time until an outcome | 4 seconds for 95% [@ord-handbook-9-6]; `Unavailable` counts as missed | At the caller |
 | Cost per solved question | Below five cents [@ord-handbook-9-6] | Record of each call |
-| Useful outcomes | 99.5% [@ord-handbook-9-6] | `Answered`, `NotUnderstood` and `NeedsPerson` with the reasons `requested`, `declined` and `not_answerable`; everything else counts as a failure, except calls that a caller's own limit stops, which are counted apart |
+| Useful outcomes | 99.5% [@ord-handbook-9-6] | `Answered`, `NotUnderstood` and `NeedsPerson` with the reasons `requested`, `declined` and `not_answerable`; also `Unavailable`, if the question was about the state of an order and the caller showed the facts. The share of these is reported apart. Everything else counts as a failure, except calls that a caller's own limit stops, which are counted apart |
 | All failures together | Alarm above 0.5% in a day, or above 2% in an hour with at least five | For each adapter |
 | `declined`, `not_answerable` | Alarm if a share doubles against the week before | For each adapter |
 | A new unknown state | Alarm at the third occurrence of the same word | At once |
