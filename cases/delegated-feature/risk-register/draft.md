@@ -88,7 +88,7 @@ A risk that has happened to us can still have a low likelihood now, because some
 
 On 19 June, R-01 read: "An agent misunderstands a rule." Likelihood 3, impact 3, treated by clear sentences, examples and reading aloud. All of that was done, and it worked: no rule was misunderstood in 17 tasks.
 
-On 27 September, 190 orders were accepted for 23 stores that were closed for a regional holiday [@del-handbook-12-6]. No rule had been misunderstood. There was none. **We had protected ourselves against a wrong reading, and what we met was silence.** A treatment for one does nothing for the other. The clearer the text, the less anybody looks for what is missing in it.
+On 27 September, 190 orders were accepted for 23 stores that were closed for a regional holiday [@del-handbook-12-6]. The rule on opening hours was read correctly. That the source could have no answer stood nowhere. **We had protected ourselves against a wrong reading, and what we met was silence.** A treatment for one does nothing for the other. The clearer the text, the less anybody looks for what is missing in it.
 
 R-01 now describes silence. Its likelihood is 4, since a text of four pages leaves many things open, and it is meant to. Its impact is 4: the next gap may concern all stores.
 
@@ -121,13 +121,13 @@ T-01 is retained until spring. Joining the two reservations now would change cod
 | **R-01** | Each pull request lists the assumptions of the agent, and a person approves each one or passes it on. Before approval, an agent is asked what the text does not say. By 13 October in all three repositories | Old text as a test: "regional holidays" in fourth place [@del-handbook-12-6] | 3 × 3 |
 | R-02 | Script that searches all repositories for readers; contracts in a folder of their own, where an agent stops | Task 1: four readers of the order event found, two of them unknown to us | 1 × 5 |
 | R-03 | Pipeline checks dates and names in the files with instructions | Two expired lines found and deleted | 1 × 4 |
-| R-04 | Cases that only the pipeline knows, one property for each function | `collection_time` failed at 17:59 in a hidden case, and was corrected | 1 × 4 |
+| R-04 | Cases that only the pipeline knows, one property for each function | `collection_time` failed in a hidden case, a store that closes at 19:00, and was corrected | 1 × 4 |
 | R-05 | Packages younger than 30 days are blocked; a new one needs two people | Three proposals: two not needed, one known and permitted | 1 × 5 |
 | **R-06** | Three classes; at most 400 lines; two open pull requests for each engineer | Median for yellow 19 minutes. But line 88 was in a change that had been read for 19 minutes | 3 × 4 |
 | R-07 | Two people for each module explain it on a whiteboard; exercise in an unfamiliar module | Not begun | 2 × 3 |
 | R-08 | One function; a rule in the pipeline forbids access to the stock tables from elsewhere | No second calculation | 1 × 4 |
 | R-09 | Pause for a store; a limit of orders for each store and hour; more people on four Saturdays; decision on I-02 | Not yet tested by a strong day | 3 × 4 |
-| R-10 | Retained: a code works once, and the loss is small | Two cases in seven weeks | 4 × 2 |
+| R-10 | Retained: a code works once, and the loss is small | Two cases in seven weeks | 5 × 2 |
 | R-11 | The text of 2027 was removed from the folder and stands in the archive | An agent had cited it on the first day | 1 × 3 |
 | R-12 | "Ready" follows the scan now; the question before approval also asks for contradictions | Old text as a test: the contradiction in ninth place | 2 × 4 |
 

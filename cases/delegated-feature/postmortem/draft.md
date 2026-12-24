@@ -45,7 +45,7 @@ document_control:
 
 On Wednesday, 27 September 2028, one region had a holiday, and the others had none. In 23 stores, 190 orders had been accepted for this day. A customer in the north-east stood in front of a closed store and read on her phone: "Your order is ready for collection today from 14:00" [@del-handbook-12-6].
 
-**Every rule had been followed.** Rule 9 of the specification says that opening hours are taken from the store service. The service knew regular hours and national holidays. For regional ones, it supplied nothing, neither closed nor open. The agent that wrote the code had to do something, and it wrote down what it did: `# no special entry: assume regular hours` [@del-handbook-12-6].
+**Rule 9 was fulfilled to the letter, and the result broke rule 5,** which promises the next day on which the store is open. Rule 9 says that opening hours are taken from the store service. The service knew regular hours and national holidays. For regional ones, it supplied nothing, neither closed nor open. No rule said what a missing entry means. The agent that wrote the code had to do something, and it wrote down what it did: `# no special entry: assume regular hours` [@del-handbook-12-6].
 
 The sentence stood in line 88 of a file. It was honest, and it was a decision. Nobody had taken it.
 
@@ -80,9 +80,10 @@ By the numbers, this was a small incident. Until then, 97% of the orders had bee
 | Task for the agent | "It is all in the specification" | So the agent had no reason to ask, and the reviewer none to look |
 | Comment in the code | An honest sentence | A comment asks nobody |
 | Review | One person, 19 minutes | They read whether the code did what the rule said, and it did |
-| Tests | Six visible and six hidden cases for collection times | They came from the text and had the same gap |
+| Tests | Eight visible and six hidden cases for collection times | They came from the text and had the same gap |
 | **Message "ready"** | Rule 18 sends it by the clock | It said that an order was ready although nobody had touched it |
-| Reminder to the store | Rule 17, sent 23 times | It arrived on devices in locked rooms, and nobody waited for an answer |
+| Reminder to the store | Rule 17, sent from 19:30 on the evening before | In the evening, "tomorrow from 10:00" looked like work for the morning shift. In the morning, the devices lay in locked rooms |
+| Device in the store | List of orders with their times | An employee who knew of the holiday had no button for "we are closed on that day" |
 
 : Factors and why they did not help [@del-handbook-12-6] [@del-assumptions] {#tbl-factors}
 
@@ -136,13 +137,16 @@ A holiday that applies in one region. It was in the calendar of every household 
 | :--- | :--- | :--- |
 | Everybody who lives in the region | Always | Nobody asked them |
 | The reviewer of line 88 | 27 June | Read the comment and took it for an explanation |
-| The devices in 23 stores | 27 September, 09:30 | Reminders without an answer |
-| The contact centre | 10:25 | "Please wait a little"; four more calls until noon, taken by four people |
+| The evening shift in 23 stores | 26 September, 18:00 to 20:00 | Had the first orders for a closed day in their hands and left them for the morning |
+| The devices in 23 stores | 27 September, 09:30 | Reminders in locked rooms |
+| The contact centre | 27 September, 10:25 | "Please wait a little"; three more calls until noon, taken by three other people |
 | A customer with a photo of the door | 14:25 | Heard |
 
-: Five chances [@del-assumptions] {#tbl-chances}
+: Six chances [@del-assumptions] {#tbl-chances}
 
 **The switch did not stop the messages.** It ends new orders only. Between 14:50 and 16:30, the clock sent "ready" to 21 more customers, although we knew better. SC-09 closes this gap.
+
+**The second row is the best chance of all.** The stores were open, and the employees knew. SC-10 gives them the button.
 
 From the photo to the switch it took 25 minutes. From the first call to the photo it took four hours.
 
@@ -172,8 +176,9 @@ The third part is ours. It lets a person see within seconds which entries deserv
 
 ## What went wrong {#sec-went_wrong}
 
-- We had tested in fifteen stores, and none of them had a holiday in those weeks.
+- We had tested in twelve stores, and none of them had a holiday in those weeks.
 - We protected ourselves against misunderstandings. The risk register now describes silence as a risk of its own.
+- Rule 3 already said what applies when the stock system does not answer. Nobody asked the same question for the store service. Every source outside needs a rule for "no answer".
 - Four employees of the contact centre heard the same story within two hours, and each heard it for the first time.
 
 ## Where we got lucky {#sec-got_lucky}
@@ -190,4 +195,4 @@ The third part is ours. It lets a person see within seconds which entries deserv
 - The pull request of task 5 with its review.
 - The 26 answers to the question about the old text.
 
-*Added on 17 November 2028.* All nine tasks are done. In the first three months, until 13 November, 118,000 orders were collected on the same day, 97% of them within the promised time [@del-handbook-12-6]. In the next feature, the agents listed eleven assumptions. Eight were harmless, and three went to the business [@del-handbook-12-6]. The search for comments (SC-08) found 34 places in three repositories. Five of them were decisions that nobody had taken. One concerned the hour that exists twice when the clocks go back, on 29 October. It was decided nine days before [@del-assumptions].
+*Added on 17 November 2028.* All ten tasks are done. In the first three months, until 13 November, 118,000 orders were collected on the same day, 97% of them within the promised time [@del-handbook-12-6]. In the next feature, the agents listed eleven assumptions. Eight were harmless, and three went to the business [@del-handbook-12-6]. The search for comments (SC-08) found 34 places in three repositories. Five of them were decisions that nobody had taken. One concerned the hour that exists twice when the clocks go back, on 29 October. It was decided nine days before [@del-assumptions].

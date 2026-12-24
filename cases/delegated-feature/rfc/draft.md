@@ -84,8 +84,8 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 | 2 | When one item is not available, the storefront MUST offer the later collection for the whole order. It MUST NOT divide the order. |
 | 3 | When the stock system does not answer within 300 milliseconds, the storefront MUST NOT offer the same day. |
 | 4 | When the order is placed more than two hours before closing time, collection is possible today [@del-handbook-12-6]. |
-| 5 | When it is placed later, the collection time MUST be one hour after opening on the next day on which the store is open, and 10:00 at the earliest. |
-| 6 | When the order is placed before the store opens, the two hours count from opening time. |
+| 5 | When it is placed later, or on a day on which the store is closed, the collection time MUST be one hour after opening on the next day on which the store is open, and 10:00 at the earliest. |
+| 6 | When the order is placed before the store opens on a day on which it is open, the two hours count from opening time. |
 | 7 | The storefront MUST show the collection time before the customer pays. |
 | 8 | A store MUST be able to pause the same day by itself, for the rest of the day at most. |
 | 9 | The opening hours are taken from the store service [@del-handbook-12-6]. |
@@ -105,7 +105,7 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 | ---: | :--- |
 | 14 | The order MUST appear on the devices of the store within one minute. |
 | 15 | An employee MUST confirm each item. When an item is missing, the employee reports it with one tap. |
-| 16 | When an item is missing, the customer MUST be told at once and choose: the rest today, everything later, or cancellation. Without an answer within one hour, the rest is prepared. What is missing MUST be paid back. |
+| 16 | When an item is missing, the customer MUST be told at once and choose: the rest today, everything later, or cancellation. Without an answer within one hour, the rest is prepared. What is missing MUST be paid back. The collection time moves by the time that the choice took. |
 | 17 | When half of the time until collection has passed, counted in opening hours, and nobody has begun, the store manager MUST receive a reminder. |
 | 18 | When the collection time has come, the customer receives the message "Your order is ready for collection today from …". |
 
@@ -129,6 +129,7 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 | 18:30, store opens at 11:00 tomorrow | 20:00 | Tomorrow from 12:00 |
 | 07:15, store opens at 09:00 | 20:00 | Today from 11:00 |
 | Saturday 19:00 | 20:00, closed on Sunday | Monday from 10:00 |
+| Sunday 12:00 | Closed on Sunday | Monday from 10:00 |
 
 : Collection times, for rules 4 to 6 [@del-handbook-12-3] [@del-handbook-12-6] [@del-assumptions] {#tbl-times}
 
@@ -147,7 +148,7 @@ Cases from the counter, for rules 15 to 21 [@del-assumptions]:
 
 | What happens | What the customer reads | What the store sees |
 | :--- | :--- | :--- |
-| One of two items is missing | Three choices, valid for one hour | Order waits, clock stops |
+| One of two items is missing | Three choices, valid for one hour | Order waits until the choice; new collection time |
 | The customer comes before the collection time | Nothing new | "Ready" or "in progress" |
 | The customer comes on the eighth day | "Paid back on …" | Order no longer on the list |
 | Somebody else comes with the code | Nothing | Handover is permitted |
@@ -202,11 +203,11 @@ relations:
 
 : The plans; each has half a page in its repository [@del-handbook-12-6] [@del-assumptions] {#tbl-plans}
 
-The contracts, the two functions and the reservation are done first, then the red tasks 10, 12, 15 and 16 [@del-assumptions]:
+The contracts, the two functions and the reservation are done first, then the other red tasks 10, 12, 15 and 16 [@del-assumptions]:
 
 | Task | Team | Rules | Proof |
 | :--- | :--- | :--- | :--- |
-| 1 Contracts of both functions and of the new event | Ordering | 1, 4, 14 | Compatibility check; readers found by the script |
+| 1 Contracts of both functions and of the new event | Ordering | 1, 4, 14 | Compatibility check; readers found by the script; red class |
 | 2 `available`, with reservations | Fulfilment | 1, 2 | @tbl-available, four hidden cases |
 | 3 No answer from the stock system | Fulfilment | 3 | Stand-in that never answers |
 | 4 `collection_time` | Ordering | 4, 5, 6 | @tbl-times, six hidden cases, one property |
@@ -259,7 +260,7 @@ One agent builds all parts in three repositories, and we look at the result. It 
 3. **Week 8,** to 11 August: twelve stores with customers, for one week.
 4. **Monday, 14 August:** all 180 stores. One switch for each store and one for all.
 
-If fewer than 90% of the orders are ready in time in a store on two days in a row, its switch is turned off, and we talk with the store [@del-assumptions].
+A store has about seven orders a day, so one late order says nothing. If fewer than 90% of the last 30 orders of a store were ready in time, we talk with the store on the same day. Without a remedy within two days, its switch is turned off [@del-assumptions].
 
 # Security and Privacy {#sec-security_and_privacy}
 
