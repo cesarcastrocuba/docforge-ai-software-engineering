@@ -136,7 +136,7 @@ A holiday that applies in one region. It was in the calendar of every household 
 | Who could have known | When | What became of it |
 | :--- | :--- | :--- |
 | Everybody who lives in the region | Always | Nobody asked them |
-| The reviewer of line 88 | 27 June | Skimmed the comment and took it for an explanation |
+| The reviewer of line 88 | 27 June | Read the comment and took it for an explanation |
 | The evening shift in 23 stores | 26 September, 18:00 to 20:00 | Had the first orders for a closed day in their hands and left them for the morning |
 | The devices in 23 stores | 27 September, 09:30 | Reminders in locked rooms |
 | The contact centre | 27 September, 10:25 | "Please wait a little"; three more calls until noon, taken by three other people |

@@ -69,8 +69,8 @@ This time, agents write most of the code. That makes the old mistake cheaper to 
 
 - **Available** means: on the shelf of the chosen store, according to the stock system, minus everything reserved, minus one item as a reserve.
 - **Ready** means: an employee has put the order on the collection shelf and has scanned it.
-- **Collection time** is the earliest time that we promise.
-- **Placed** means: at the moment at which the customer confirms the payment.
+- **Collection time** is the earliest time that we promise: on the same day, two hours after the order is placed; otherwise by rule 5.
+- **Placed** means: when the customer sees the collection time before the payment. This time is held for 15 minutes.
 
 ## Rules {#sec-rules}
 
@@ -95,9 +95,9 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 
 | No. | Rule |
 | ---: | :--- |
-| 10 | With the payment, the order service MUST reserve the items in the store. Availability and collection time are checked again just before. When one has changed, nothing is charged, and the customer sees the new offer. |
+| 10 | With the payment, the order service MUST reserve the items in the store. Both are checked again just before. When an item is no longer available, or the 15 minutes are over, nothing is charged, and the customer sees the new offer. |
 | 11 | A reservation MUST end when the order is collected, cancelled or expired. |
-| 12 | The confirmation MUST name store, collection time and opening hours of this day. |
+| 12 | The confirmation MUST name store, collection time and opening hours of this day, and a code. |
 | 13 | The customer MAY cancel until the order is collected. The payment goes back at once. |
 
 ### In the store
@@ -114,7 +114,7 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 
 | No. | Rule |
 | ---: | :--- |
-| 19 | The employee MUST scan the code of the customer. Without a code, the employee types the surname from an identity document, and the device says whether it fits the order. |
+| 19 | The employee MUST scan the code of the customer. It works once. Without a code, the employee types the surname from an identity document, and the device says whether it fits the order. |
 | 20 | The order stays on the shelf until the end of the seventh day. The customer MUST receive a reminder on the fifth. |
 | 21 | After the seventh day, the order MUST be cancelled and paid back. |
 | 22 | Every step MUST be recorded with its time, and without the name of the employee. |
@@ -123,7 +123,7 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 
 | Order placed | Store closes | Collection time |
 | :--- | :--- | :--- |
-| 14:00 | 20:00 | Today from 16:00 |
+| 14:00, paid at 14:02 | 20:00 | Today from 16:00 |
 | 17:59 | 20:00 | Today from 19:59 |
 | 18:00 | 20:00 | **Tomorrow from 10:00.** "More than two hours" excludes the limit |
 | 18:30 | 20:00 | Tomorrow from 10:00 |
@@ -176,7 +176,7 @@ Furniture, chilled food and payment in the store [@del-handbook-12-6]. Also not:
 type: dataflow
 id: fig-owners
 title: "Each question has one owner"
-alt: "A customer chooses a store on the storefront. The storefront asks the availability function of fulfilment whether all items are in the store. The device in the store tells fulfilment when the store pauses. It asks the collection time function of ordering when they can be collected, which in turn reads opening hours from the store service. After payment, the order goes to the ordering team's order record, and from there to the device in the store."
+alt: "A customer chooses a store on the storefront. The storefront asks the availability function of fulfilment whether all items are in the store. The device in the store tells fulfilment when the store pauses. The storefront asks the collection time function of ordering when they can be collected, which in turn reads opening hours from the store service. After payment, the order goes to the ordering team's order record, and from there to the device in the store."
 elements:
   - {id: cust, kind: external, label: "Customer", at: [0, 0]}
   - {id: front, kind: process, label: "Storefront", at: [0, 1]}
@@ -225,7 +225,7 @@ The contracts, the two functions and the reservation are done first, then the ot
 | 12 Missing item | Fulfilment | 16 | Cases from the counter; red class |
 | 13 Reminder in the store | Fulfilment | 17 | Clock moved in the test |
 | 14 Message to the customer | Ordering | 18 | Sent once, also after a restart |
-| 15 Handover | Fulfilment | 19 | Recorded session; red class |
+| 15 Handover | Fulfilment | 19 | Recorded session; second use refused; red class |
 | 16 Expiry | Ordering | 20, 21 | Clock moved; red class |
 | 17 Record of steps | Fulfilment | 22 | Search for names finds none |
 
@@ -259,10 +259,11 @@ One agent builds all parts in three repositories, and we look at the result. It 
 
 # Migration and Rollout {#sec-migration_and_rollout}
 
-1. **Weeks 1 to 5,** from 19 June: contracts, both functions and reservation, then the red tasks, then the rest. Everything is switched off for customers.
+1. **Weeks 1 to 5,** from 19 June: contracts, both functions and reservation, then the red tasks, then the rest. Expiry may follow until week 8, because it is needed only on the eighth day. Everything is switched off for customers.
 2. **Weeks 6 and 7:** three of the twelve stores of week 8, with employees as customers.
 3. **Week 8,** to 11 August: twelve stores with customers, for one week.
-4. **Monday, 14 August:** all 180 stores. One switch for each store and one for all.
+4. **Friday, 11 August:** the store organization and the head of engineering decide on the next step. They need all 17 tasks accepted, 95% of the orders ready in time in the twelve stores, and the expiry shown with a moved clock, since no order is seven days old by then.
+5. **Monday, 14 August:** all 180 stores. One switch for each store and one for all.
 
 We expect five to ten orders a day for each store, so one late order says nothing. If fewer than 90% of the last 30 orders of a store were ready in time, we talk with the store on the same day. Without a remedy within two days, its switch is turned off [@del-assumptions].
 

@@ -40,7 +40,7 @@ Three teams have built same-day collection for 180 stores in seven and a half we
 
 It is not a list of all risks of the feature. Load, payment and the usual faults of software are treated where they always are. R-08 to R-10 are here because the first attempt failed at one of them, and stores have to live with the others.
 
-**Six of the twelve risks had happened to us before,** in other work, and four happened in this feature: R-01, R-10, R-11 and R-12. We did not have to imagine them.
+**Six of the twelve risks had happened to us before,** in other work, and five happened in this feature: R-01, R-06, R-10, R-11 and R-12. We did not have to imagine them.
 
 | Risk | What happened | Since then |
 | :--- | :--- | :--- |
@@ -100,11 +100,11 @@ The same incident showed a second thing. The text defines "ready" as scanned by 
 
 **A-01 is the assumption that we did not know we had.** Everybody took it for granted that the store service knows when a store is closed. It knew regular hours and national holidays. For a regional one it supplied nothing [@del-handbook-12-6]. From now on, we ask the owner of each source: for which cases do you have no answer, and what do we receive then? The action SC-11 of the postmortem makes a list of it.
 
-A-02 is still open for 168 stores.
+A-02 is still open for 168 stores. The feature has worked there for seven weeks, but nobody has looked at how long an order takes to the device.
 
 # Issues {#sec-issues}
 
-**I-01 is late, and it costs more than it seems.** As long as nobody pays for a missing item, no store has a reason to correct its stock. In August and September, 2.1% of the orders had at least one missing item [@del-assumptions]. **I-02 is as old.** A manager who does not know whether a pause counts against the store will wait too long.
+**I-01 is late, and it costs more than it seems.** As long as nobody pays for a missing item, no store has a reason to correct its stock. In August and September, 2.1% of the orders had at least one missing item [@del-assumptions]. **I-02 is as old.** A manager who does not know whether a pause counts against the store will wait too long. Until the decision, a pause does not count.
 
 # Dependencies {#sec-dependencies}
 
@@ -143,8 +143,8 @@ T-01 is retained until spring. Joining the two reservations now would change cod
 | :--- | :--- |
 | A list of assumptions is empty three times in a row | A person reads the change with one question: what was not said? |
 | A median of less than ten minutes for yellow changes | The team talks about its open work, not about persons |
-| A question to an owner stays open for more than five days | It goes to the head of the store organization |
-| Fewer than 90% of the last 30 orders of a store ready in time | The limit for this store goes down on the same day, and somebody calls |
+| A question to an owner stays open for more than five days | It goes to the head of engineering and the head of the store organization together |
+| Fewer than 90% of the last 30 orders of a store ready in time | Somebody calls on the same day. Without a remedy within two days, the store is switched off. From 3 November, its limit goes down first |
 | Any order for a closed store | R-01 is opened again as an issue |
 
 : Triggers [@del-assumptions] {#tbl-triggers}

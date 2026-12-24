@@ -8,7 +8,7 @@ assumptions:
     why: "The handbook gives durations and some months, and no years."
     status: proposed
   - id: specification
-    value: "The text of 20 of the 22 rules (the handbook gives rules 4 and 9); definition of available with one item in reserve and its effect of 4%; the examples beyond the three of the handbook; seven answered questions and the second open one; 60 orders a minute; 95% ready in time as a goal; plans and the 17 tasks with their checks; two of three parts built again in 2027; one agent for everything as a fourth way, with 9,000 lines; steps of the introduction; limits for switching off a store; five to ten orders a day for each store; two thirds of the 300 milliseconds for the stock system; two years with agents; privacy rules"
+    value: "The text of 20 of the 22 rules (the handbook gives rules 4 and 9); definition of available with one item in reserve and its effect of 4%; the examples beyond the three of the handbook; seven answered questions and the second open one; 60 orders a minute; 95% ready in time as a goal; plans and the 17 tasks with their checks; two of three parts built again in 2027; one agent for everything as a fourth way, with 9,000 lines; steps of the introduction; limits for switching off a store; five to ten orders a day for each store; two thirds of the 300 milliseconds for the stock system; two years with agents; two to three days for the collection of today; an offer held for 15 minutes; conditions of 11 August; privacy rules"
     used_in: [case, rfc]
     why: "The handbook gives the number of rules, tables, questions and tasks, two rules, one example and three exclusions."
     status: proposed

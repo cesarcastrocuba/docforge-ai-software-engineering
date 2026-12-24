@@ -24,8 +24,8 @@ have written a growing part of their code *(assumed)*.
 - **Same day.** Customers want to collect within two hours *(handbook 12.6)*.
 - **A first attempt that failed.** In summer 2027, three teams built three interpretations of
   "available" *(handbook 12.6; season assumed)*.
-- **Eight weeks.** The feature is to run before the changes of autumn are frozen *(handbook 12.6;
-  reason assumed)*.
+- **Eight weeks.** The stores want three months of practice before Christmas *(handbook 12.6; reason
+  assumed)*.
 
 ## 3. Current state
 
