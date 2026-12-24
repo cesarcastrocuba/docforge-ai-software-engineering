@@ -194,17 +194,18 @@ One evening in March, the payment service was slow for 20 minutes, and 187 refun
 
 # State Dynamics {#sec-state_dynamics}
 
-| State | Offered tools | Leaves when |
+| State | Offered tools | Next |
 | :--- | :--- | :--- |
-| Clarifying | Reading only | Order and item are known |
-| Waiting for the customer | None | Click on the button, photo, or 14 days are over: ended |
-| Waiting for the model | None | Model answers again, or two hours are over: handed over |
-| Checked | Register the return | Registration has a result |
-| Registered | Refund up to 20 euros; request for a larger one | Refund has a result, a request is made, or no refund is due yet: then the scan of the parcel takes over |
-| With an approver | None | Approved: code pays, with the key of this step. Refused: ended. After two working days the shift lead is called |
-| Outcome unknown | None; the clarifier works | The service has answered, or a person has after 24 hours |
+| Clarifying | Reading only | Checked, or waiting for the customer |
+| Waiting for the customer | None | Clarifying after a click or a photo; ended after 14 days |
+| Waiting for the model | None | The state before; with a person after two hours |
+| Checked | Register the return; refund without a return, where the mandate allows it | Registered or ended |
+| Registered | Refund up to 20 euros; request for a larger one | Ended; with an approver; ended without a refund if it follows the scan of the parcel |
+| With an approver | None | Approved: `pay`, then ended. Refused: ended. After two working days: with a person |
+| Outcome unknown | None; the clarifier works | The state before; with a person after 24 hours |
+| **Unreadable** | **None** | **With a person after one hour at most** |
+| With a person | None | Ended by this person. The process carries a name; after two working days the shift lead receives it |
 | Ended | None | |
-| **Unreadable** | **None** | **A person has looked at it** |
 
 : States of a process; the last one is new in version 1.1, and "with an approver" follows the mandate of 28 May [@ord-handbook-8-3] [@ord-assumptions] {#tbl-process-states}
 
@@ -216,13 +217,13 @@ When a process wakes up, it loads the order again. A customer sent the photo fro
 
 In the database, 1,900 processes waited in the old form. When they woke up, the new code found no `customer_ok`. The class had a default for that: `False`. **"I cannot read this" had become "the customer said no".** 380 people were asked again within six hours whether they wanted to return the kettle. In 41 cases, the return was already registered. The key contained the name of the field, the name was new, and so was the key. The warehouse received a second registration. Nine customers sent back a second item that they had wanted to keep [@ord-handbook-8-6].
 
-Our order system permits one open return for each item. It did not help here: the first one had been closed when the parcel was announced [@ord-assumptions].
+Our order system permitted one open return for each item. It did not help here: the first one had been closed when the parcel was announced. Since 11 June, it also counts closed ones. It refuses a return if more items would come back than were delivered, whichever process asks [@ord-assumptions].
 
 **Since version 1.1:**
 
 1. Each state carries the number of its format. The reader translates from one number to the next, 1 to 2 and 2 to 3, and never leaves out a step.
 2. **Reading has no defaults.** A missing field is an error, and the process becomes "unreadable".
-3. A number that no released program knows has the same effect. **During a release, old and new programs run side by side,** so a change has two steps. First, a release that can read the new form and still writes the old one. When it runs everywhere, a second one that writes the new form. If an older program meets a newer state all the same, it leaves the row alone, and a newer one takes it.
+3. A number above the highest released one has the same effect. That number stands in the database, and each release sets it. **During a release, old and new programs run side by side,** so a change has two steps. First, a release that can read the new form and still writes the old one. When it runs everywhere, a second one that writes the new form. If a program meets a number that it does not know and that has been released, it leaves the row alone, and a newer program takes it.
 4. The key uses numbers only. Processes from before the change keep their old keys, which are stored with the intention and not computed again.
 
 If more than five processes become unreadable within ten minutes, waking up pauses for all of them, and the person on duty is called. A customer who hears from us a little later has lost less than one who receives a wrong question.
@@ -234,21 +235,25 @@ The loop, shortened [@ord-handbook-8-1]:
 ```python
 if state.has_open_intention:                   # after a crash
     return hand_to_clarifier(state)            # the model is not asked
+if state.waits:                                # customer, model, approver
+    return suspend(state)                      # with a time limit
 while state.open and budget.left(state):
     proposal = model.propose(build_context(state))
-    if proposal is NoProposal or state.waits:  # model, customer, approver
-        return suspend(state)                  # with a time limit
+    if proposal is NoProposal:
+        return react(state, proposal.reason)   # table of errors
     decision = policy.check(proposal, state)
     state = store.append(state, decision)      # before the effect
     if decision.allowed:
-        result = tools.execute(decision.step, key=decision.key)
+        result = perform(decision.step, state)
         state = store.append(state, result)    # after the effect
         if result is Unknown:
             return hand_to_clarifier(state)    # it wakes the process
 return finish(state)
 ```
 
-**This is where it is decided that a refund may be executed.** The policy permits a step if three things hold: the customer may do it, this agent may do it, and it is planned in this state. For a refund, it also compares the item with the confirmed one. The table has one line for each state. The auditors read it in a quarter of an hour, and one of them found an error in it [@ord-handbook-8-1].
+**`policy.check` decides whether a refund may be executed, and `perform` is the only function that executes it.** Three paths lead to `perform`: the loop, an approval by a person, and the clarifier when it repeats a call. For each of them it reads the switch of the tool, loads the order again, compares amount and item with what was permitted or approved, and only then calls the service. If the tool is switched off, the clarifier may still ask and no longer repeat.
+
+The policy permits a step if three things hold: the customer may do it, this agent may do it, and it is planned in this state. For a refund, it also compares the item with the confirmed one. The table of the policy has one line for each state. The auditors read it in a quarter of an hour, and one of them found an error in it [@ord-handbook-8-1].
 
 **What one process cannot see.** Two conversations about the same order are two processes with two keys, and each may be right by itself. In April, the agent met the limit of 20 euros for each payment with several payments in one case. Our policy had compared each payment and never the sum, although it saw all steps. It now checks the sum of the case as well. Across cases it cannot see anything. There **the payment service counts and not we**, as the mandate of 28 May requires: 20 euros for a case, 60 euros for a customer in 30 days, one refund for an order line [@ord-assumptions]. The policy asks for nothing above it, and if the service refuses, code hands the case over. Since 7 June, a person approves each refund above 20 euros.
 
@@ -273,13 +278,13 @@ The first limits were 50 steps and two euros, set by feeling. In the first month
 
 | What goes wrong | Reaction | The customer reads |
 | :--- | :--- | :--- |
-| No proposal: model unavailable | Three attempts, then the process waits; after two hours, a person |
-| No proposal: declined, invalid or unknown | One more attempt, then a person | "This takes longer than usual" |
+| No proposal: model unavailable | Three attempts, then the process waits; after two hours, a person | "This takes longer than usual. We will write to you today" |
+| No proposal: declined, invalid or unknown | One more attempt, then a person | "A colleague takes over" |
 | Proposal forbidden | Rejected with a reason and recorded | Nothing |
 | Effect refused by the service | Stored as not executed, with the reason; over a limit, code hands over; otherwise the model may propose another way | What was not possible |
 | Outcome unknown | Clarifier | "Requested; we will confirm it" |
 | Half finished and limit reached | Counterparts in reverse order, then a person | What was undone, and who takes over |
-| State unreadable | Stop, alarm, a person | Nothing until somebody has looked |
+| State unreadable | Stop, alarm, a person within an hour | "A colleague looks at your return. You do not have to do anything" |
 
 : Errors and reactions [@ord-handbook-8-4] [@ord-handbook-8-5] [@ord-assumptions] {#tbl-errors}
 
@@ -298,7 +303,7 @@ A refund has no counterpart: money that has been paid is not asked back. It ther
 
 # Test Approach {#sec-test_approach}
 
-There are 164 tests without a model, and they run in 12 seconds. Four of the eleven weeks of building went into tests of interruption. A test ends the process after each single step and lets another instance continue. It found nine errors before the first customer did [@ord-handbook-8-6].
+Version 1.0 had 164 tests without a model, which ran in 12 seconds. Version 1.1 has 171. Four of the eleven weeks of building went into tests of interruption. A test ends the process after each single step and lets another instance continue. It found nine errors before the first customer did [@ord-handbook-8-6].
 
 **In May, all of them passed.** They tested the new code with states from the new code. Since version 1.1:
 

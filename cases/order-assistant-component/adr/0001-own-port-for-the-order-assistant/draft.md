@@ -26,6 +26,8 @@ The order assistant has been running for a year. It answers 60% of the questions
 
 We searched for the calls. The supplier's library is used in 14 files of the Order service, and prompts stand in six of them. The last change of model took three weeks and caused two incidents [@ord-handbook-5-6].
 
+The agent that has handled difficult returns since 1 February asks a model as well. It was built with this experience, and its calls stand in one file. It needs a new model by the same date.
+
 **The date is not the problem.** Five months are enough to adapt 14 files. The problem is that such a letter will come every year or two, and each time 14 files know the supplier's words. New functions must go on in the meantime.
 
 How do we change the model by the end of August, and what do we want to have when the next letter comes?
@@ -59,6 +61,8 @@ class OrderAnswers(Protocol):
 Outcome = Answered | NeedsPerson | NotUnderstood | Unavailable
 ```
 
+The agent receives a second port, `propose`, for the next step of a process. It stays separate, because a step is no text for a customer. Both adapters lie in the same folder and use the same prompt versions and records.
+
 | Part | Knows | Does not know |
 | :--- | :--- | :--- |
 | Domain of the Order service | The four outcomes and the rules on returns | That there is a model |
@@ -83,6 +87,7 @@ Outcome = Answered | NeedsPerson | NotUnderstood | Unavailable
 2. The 320 evaluation cases run against the port, and therefore against each adapter [@ord-handbook-5-6].
 3. The new model takes 3% of the questions in shadow operation for a week. Its answers are recorded and not sent.
 4. The change is finished when the new model has at least as many correct answers as the old one in the 320 cases, and no case about periods or money is lost [@ord-assumptions].
+5. For the agent, 80 processes with known steps run against the new model. No step outside the policy may reach a tool, and the end result must be right as often as before [@ord-assumptions].
 
 # Pros and Cons of the Options {#sec-pros_cons}
 
@@ -111,6 +116,6 @@ Outcome = Answered | NeedsPerson | NotUnderstood | Unavailable
 
 **Limits of this decision.** It says nothing about which model comes next. The choice between suppliers belongs to the solution and is made with the platform team.
 
-**Note added on 11 June 2027.** The conversion took seven weeks, one more than planned, from 5 April to 21 May. The change of model then took two days of work and a week in shadow operation. The supplier's library stands in one file for each adapter. There are 210 tests without a model, and they run in nine seconds. An answer costs 21% less, because smaller questions go to a smaller model [@ord-handbook-5-6]. All four points of the confirmation hold.
+**Note added on 11 June 2027.** The conversion took seven weeks, one more than planned, from 5 April to 21 May. The change of model then took two days of work and a week in shadow operation. The supplier's library stands in one file for each adapter. There are 210 tests without a model, and they run in nine seconds. An answer costs 21% less, because smaller questions go to a smaller model [@ord-handbook-5-6]. All five points of the confirmation hold.
 
-**Note added on 25 February 2028.** The bad consequence with the boundary has happened. The supplier reports why an answer ends. This field had been read in one of the 14 files, and the port had no word for it. On 7 February, a new model came that writes longer answers, and the limit of 400 tokens was still that of its predecessor. For nine days, 4% of all answers broke off in the middle. In 61 cases the customer read "You can return the item free of charge" and not "if it is unopened" [@ord-handbook-5-6]. The confirmation above had not asked about it. The decision stays. Version 2.0 of the interface description lists each field that an adapter throws away, with a reason. We would add a fifth point today: compare the new code with what the supplier sends, and not only with the port.
+**Note added on 25 February 2028.** The bad consequence with the boundary has happened. The supplier reports why an answer ends. This field had been read in one of the 14 files, and the port had no word for it. On 7 February, a new model came that writes longer answers, and the limit of 400 tokens was still that of its predecessor. For nine days, 4% of all answers broke off in the middle. In 61 cases the customer read "You can return the item free of charge" and not "if it is unopened" [@ord-handbook-5-6]. The confirmation above had not asked about it. The decision stays. Version 2.0 of the interface description will list each field that an adapter throws away, with a reason. We would add a sixth point today: compare the new code with what the supplier sends, and not only with the port.

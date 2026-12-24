@@ -129,7 +129,7 @@ Outcome = Answered | NeedsPerson | NotUnderstood | Unavailable
 | `question.text` | Up to 2,000 characters, as the customer wrote it |
 | `question.turns` | Up to six earlier turns |
 | `order` | Loaded by code before the call, with the rights of the customer or the employee (@tbl-consumers). **The model never names a customer** [@ord-handbook-5-3] |
-| `order.state` | A value of our list, or `unknown` with the original word |
+| `order.state` | A value of our list (@sec-states); the original word travels beside it for the record |
 
 : Input {#tbl-in}
 
@@ -163,6 +163,10 @@ Four services write the state of an order, and they do not agree on the notation
 
 For seven months, a function did this by comparing letters and choosing the most similar word. It had been written to make a strict check more tolerant, and the number of rejections fell to zero. On 4 October 2027 the warehouse began to split large orders and introduced `PARTIALLY_SHIPPED`. The most similar word was `SHIPPED`. In 17 days, 2,600 customers were told that everything was on its way, and 740 items were sent twice, for about 31,000 euros [@ord-handbook-7-6] [@ord-assumptions].
 
+**Our list:** `received`, `packing`, `shipped`, `partially_shipped`, `delivered`, `returned`, `cancelled` and `unknown`. `partially_shipped` has belonged to it since 5 November 2027, with a sentence of its own: which items are on their way and which are not.
+
+**The model does not see the original word.** It would do what our function did, only with better manners. It receives "the state is not known", and the adapter rejects an answer that contains a statement on delivery all the same. The original word goes to the record and to the employee.
+
 For an unknown state, the customer reads: "I cannot see the state of your order reliably. A colleague will look at it." After the third occurrence of the same word, an alarm goes to the ordering team. Every day, a test sends the state `BANANA` through the whole chain, and it must arrive as `unknown` [@ord-handbook-7-6].
 
 # Errors {#sec-errors}
@@ -187,7 +191,8 @@ Some calls end before a model is asked, or inside the adapter:
 | :--- | :--- | :--- |
 | The order belongs to somebody else | None. The service refuses the request before the port, as for every page | |
 | Question longer than 2,000 characters | None. The consumer rejects it with a message of its own | |
-| State of the order unknown, and the question is about it | `NeedsPerson` | `unknown_state` |
+| State of the order unknown, and the answer speaks about delivery | `NeedsPerson` | `unknown_state` |
+| The consumer's own four seconds are over | It shows the order page and a person, as for `Unavailable`. A late outcome is recorded and not shown | |
 | Rate limit reached | `Unavailable` | |
 | Error in the adapter itself | `NeedsPerson`, with an alarm | `unknown_end` |
 
@@ -227,12 +232,12 @@ The library returns an object with about 20 fields, and the adapter needs six. *
 | Time until an outcome | 4 seconds for 95% [@ord-handbook-9-6]; `Unavailable` counts as missed | At the caller |
 | Cost per solved question | Below five cents [@ord-handbook-9-6] | Record of each call |
 | Useful outcomes | 99.5% [@ord-handbook-9-6] | `Answered`, `NotUnderstood` and `NeedsPerson` with the reason `declined`; everything else counts as a failure |
-| All failures together | Alarm above 0.5% within an hour | For each adapter |
+| All failures together | Alarm above 0.5% in a day, or at five within an hour | For each adapter |
 | `declined` | Alarm if the share doubles against the week before | For each adapter |
 | A new unknown state | Alarm at the third occurrence of the same word | At once |
 | `unknown_end` | Alarm at the first occurrence | At once |
 
-: Targets; the last three are ours since version 2.0 [@ord-assumptions] {#tbl-sla}
+: Targets; the alarm for a new state is the handbook's [@ord-handbook-7-6], the other alarms are ours since version 2.0 [@ord-assumptions] {#tbl-sla}
 
 **A rise can be a fault.** In February, 64% answered questions were a record. In early 2027, zero rejected states were a success. Since then, an alarm also sounds if `Answered` rises by more than three points in a week, or if `NeedsPerson` falls to zero. The first question is then what we have stopped seeing.
 
