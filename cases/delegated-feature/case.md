@@ -15,9 +15,9 @@ illustrative and listed in `assumptions.yaml`.
 ## 1. Enterprise and background
 
 Quillmere Retail Group sells in stores and online. Customers can order online and collect in one of
-180 stores, but not on the same day *(handbook 12.6)*. Three teams of the checkout are involved:
-ordering, fulfilment and storefront. For two years, agents have written a growing part of their code
-*(assumed)*.
+180 stores, but not on the same day *(handbook 12.6)*. Three teams are involved:
+ordering and fulfilment from the checkout, and storefront as their neighbour. For two years, agents
+have written a growing part of their code *(assumed)*.
 
 ## 2. Business context and drivers
 

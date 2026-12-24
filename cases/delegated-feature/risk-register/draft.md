@@ -63,8 +63,8 @@ Likelihood and impact go from 1 to 5, and the score is their product. 15 and mor
 | 1 | We would be surprised | Noticed only by us |
 | 2 | Possible | Single customers, repaired the same day |
 | 3 | Would not surprise us | Hundreds of customers, or a store for a day |
-| 4 | More likely than not | Thousands of customers, or a promise broken in many stores |
-| 5 | Practically certain | Money, goods or data of many customers lost |
+| 4 | More likely than not | More than a thousand customers, or a promise broken in many stores; can be put right |
+| 5 | Practically certain | Money, goods or data of many customers lost for good |
 
 : Scale; the scores are judgements of the seven owners and not measurements [@del-assumptions] {#tbl-scale}
 
@@ -98,7 +98,7 @@ The same incident showed a second thing. The text defines "ready" as scanned by 
 
 # Assumptions {#sec-assumptions}
 
-**A-01 is the assumption that we did not know we had.** Everybody took it for granted that the store service knows when a store is closed. It knew regular hours and national holidays. For a regional one it supplied nothing [@del-handbook-12-6]. Since then, we ask the owner of each source: for which cases do you have no answer, and what do we receive then?
+**A-01 is the assumption that we did not know we had.** Everybody took it for granted that the store service knows when a store is closed. It knew regular hours and national holidays. For a regional one it supplied nothing [@del-handbook-12-6]. From now on, we ask the owner of each source: for which cases do you have no answer, and what do we receive then? The action SC-11 of the postmortem makes a list of it.
 
 A-02 is still open for 168 stores.
 
@@ -119,14 +119,14 @@ T-01 is retained until spring. Joining the two reservations now would change cod
 | Risk | Treatment | What it has shown by 6 October | Residual |
 | :--- | :--- | :--- | ---: |
 | **R-01** | Each pull request lists the assumptions of the agent, and a person approves each one or passes it on. Before approval, an agent is asked what the text does not say. By 13 October in all three repositories | Old text as a test: "regional holidays" in fourth place [@del-handbook-12-6] | 3 × 4 |
-| R-02 | Script that searches all repositories for readers; contracts in a folder of their own, where an agent stops | Task 1: four readers of the order event found, two of them unknown to us | 1 × 5 |
+| R-02 | Script that searches all repositories for readers; contracts in a folder of their own, where an agent stops | Task 1: four readers of the order event found, two of them unknown to us | 1 × 4 |
 | R-03 | Pipeline checks dates and names in the files with instructions | Two expired lines found and deleted | 1 × 4 |
 | R-04 | Cases that only the pipeline knows, one property for each function | `collection_time` failed in a hidden case, a store that closes at 19:00, and was corrected | 1 × 4 |
 | R-05 | Packages younger than 30 days are blocked; a new one needs two people | Three proposals: two not needed, one known and permitted | 1 × 5 |
 | **R-06** | Three classes; at most 400 lines; two open pull requests for each engineer | Median for yellow 19 minutes. But line 88 was in a small change, read with the usual care | 3 × 4 |
 | R-07 | Two people for each module explain it on a whiteboard; exercise in an unfamiliar module | Not begun | 2 × 3 |
 | R-08 | One function; a rule in the pipeline forbids access to the stock tables from elsewhere | No second calculation | 1 × 4 |
-| R-09 | Pause for a store; a limit of orders for each store and hour; more people on four Saturdays; decision on I-02 | Not yet tested by a strong day | 3 × 4 |
+| R-09 | Pause for a store; a limit of orders for each store and hour, built by the fulfilment team by 3 November; more people on four Saturdays; decision on I-02 | Not yet tested by a strong day | 3 × 4 |
 | R-10 | Retained: a code works once, and the loss is small | Two cases in seven weeks | 5 × 2 |
 | R-11 | The text of 2027 was removed from the folder and stands in the archive | An agent had cited it on the first day | 1 × 3 |
 | R-12 | "Ready" follows the scan now; the question before approval also asks for contradictions | Old text as a test: the contradiction in ninth place | 2 × 4 |
@@ -135,7 +135,7 @@ T-01 is retained until spring. Joining the two reservations now would change cod
 
 **Why R-06 goes down only to 12.** A person had read the change with the assumption about the holidays and had approved it. They had time, and the change was small. The comment was honest, and they did not see that it was a decision. No limit of size helps against that. The list of assumptions is therefore a treatment for R-06 as well: it puts the decision in front of the person who has to take it.
 
-**What we do not do.** We do not go back to writing everything by hand. The first attempt was written by hand, and it failed at R-08.
+**What we do not do.** We do not go back to writing everything by hand. The first attempt failed at R-08 because of three meanings, and not because of who typed. More typing by people would not have prevented it [@del-assumptions].
 
 # Monitoring and Review {#sec-monitoring_and_review}
 
@@ -144,8 +144,9 @@ T-01 is retained until spring. Joining the two reservations now would change cod
 | A list of assumptions is empty three times in a row | A person reads the change with one question: what was not said? |
 | A median of less than ten minutes for yellow changes | The team talks about its open work, not about persons |
 | A question to an owner stays open for more than five days | It goes to the head of the store organization |
+| Fewer than 90% of the last 30 orders of a store ready in time | The limit for this store goes down on the same day, and somebody calls |
 | Any order for a closed store | R-01 is opened again as an issue |
 
 : Triggers [@del-assumptions] {#tbl-triggers}
 
-The owners read the register every second Friday until the freeze on 17 November, and once in January. **They begin each time with the same question:** which of our risks is described in such a way that the next incident would not fit it?
+The owners read the register every second Friday until the freeze on 17 November. From 20 November to 24 December, R-07 and R-09 are read every Monday, because they belong to these weeks. **They begin each time with the same question:** which of our risks is described in such a way that the next incident would not fit it?

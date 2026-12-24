@@ -83,10 +83,10 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 | ---: | :--- |
 | 1 | When all items of an order are available in the chosen store, rule 4 permits it and the store is not paused, the storefront MUST offer collection in this store on the same day. |
 | 2 | When one item is not available, the storefront MUST offer the later collection for the whole order. It MUST NOT divide the order. |
-| 3 | When the stock system does not answer within 300 milliseconds, the storefront MUST NOT offer the same day. |
+| 3 | When the stock system does not answer within 200 milliseconds, the storefront MUST NOT offer the same day. |
 | 4 | When the order is placed more than two hours before closing time, collection is possible today [@del-handbook-12-6]. |
 | 5 | When it is placed later, or on a day on which the store is closed, the collection time MUST be one hour after opening on the next day on which the store is open, and 10:00 at the earliest. |
-| 6 | When the order is placed before the store opens on a day on which it is open, the two hours count from opening time. |
+| 6 | When the order is placed after midnight and before the store opens, rule 5 applies as in the evening. The next day is then the day that has just begun. |
 | 7 | The storefront MUST show the collection time before the customer pays. |
 | 8 | A store MUST be able to pause the same day by itself, on its device, for the rest of the day at most. Meanwhile, it offers the later collection. |
 | 9 | The opening hours are taken from the store service [@del-handbook-12-6]. |
@@ -128,7 +128,7 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 | 18:00 | 20:00 | **Tomorrow from 10:00.** "More than two hours" excludes the limit |
 | 18:30 | 20:00 | Tomorrow from 10:00 |
 | 18:30, store opens at 11:00 tomorrow | 20:00 | Tomorrow from 12:00 |
-| 07:15, store opens at 09:00 | 20:00 | Today from 11:00 |
+| 23:59 or 07:15, store opens at 09:00 | 20:00 | From 10:00 on the day that begins |
 | Saturday 19:00 | 20:00, closed on Sunday | Monday from 10:00 |
 | Sunday 12:00 | Closed on Sunday | Monday from 10:00 |
 
@@ -159,7 +159,7 @@ Cases from the counter, for rules 15 to 21 [@del-assumptions]:
 
 ## Qualities {#sec-qualities}
 
-- Availability is shown in under 300 milliseconds for 95% of requests [@del-handbook-12-6].
+- Availability is shown in under 300 milliseconds for 95% of requests [@del-handbook-12-6]. Two thirds of this time belong to the stock system.
 - 60 orders a minute can be placed for all stores together, four times what we expect at Christmas [@del-assumptions].
 - All texts exist in every language of the shop, and all pages can be used with a screen reader.
 - If the ordering of the same day fails, the later collection still works.
@@ -216,7 +216,7 @@ The contracts, the two functions and the reservation are done first, then the ot
 | 3 No answer from the stock system | Fulfilment | 3 | Stand-in that never answers |
 | 4 `collection_time` | Ordering | 4, 5, 6 | @tbl-times, six hidden cases, one property |
 | 5 Opening hours from the store service | Ordering | 9 | Test against the service |
-| 6 Reservation with the payment | Ordering | 10, 11 | Interruption after each step; last item sold during the payment |
+| 6 Reservation with the payment | Ordering | 10, 11 | Interruption after each step; last item sold during the payment; red class |
 | 7 Offer and collection time on the page | Storefront | 1, 2, 7 | Recorded page, screen reader |
 | 8 Choice of store, with what a paused store offers | Storefront | 8 | Pause seen within a minute |
 | 9 Confirmation | Storefront | 12 | Text in all languages |
@@ -230,7 +230,7 @@ The contracts, the two functions and the reservation are done first, then the ot
 | 17 Record of steps | Fulfilment | 22 | Search for names finds none |
 
 
-**How we work with agents.** We ask five questions before a task goes to an agent: goal, cost of checking, damage, learning, and who else reads this [@del-handbook-11-6]. Tasks 10, 12 and 16 move money, so engineers write them in conversation. An agent MUST stop when a rule contradicts another one or the code. A change of behaviour begins in this text [@del-handbook-12-4].
+**How we work with agents.** We ask five questions before a task goes to an agent: goal, cost of checking, damage, learning, and who else reads this [@del-handbook-11-6]. Tasks 6, 10, 12 and 16 move money, so engineers write them in conversation. An agent MUST stop when a rule contradicts another one or the code. A change of behaviour begins in this text [@del-handbook-12-4].
 
 # Alternatives Considered {#sec-alternatives_considered}
 
@@ -253,7 +253,7 @@ One agent builds all parts in three repositories, and we look at the result. It 
 # Drawbacks and Risks {#sec-drawbacks_and_risks}
 
 - **It costs nine days before the first line of code** [@del-handbook-12-6].
-- **The reserve of one item** hides about 4% of what stores really have [@del-assumptions]. We prefer that to a customer in front of an empty shelf.
+- **The reserve of one item** hides about 4% of what stores really have [@del-assumptions]. We prefer that to a customer in front of an empty shelf. For the same reason, up to 5% of requests lose the offer because the stock system is slow.
 - **Two hours are a promise by people.** On the Saturday before Christmas, a store may not keep it. Rule 8 exists for this.
 - **A text can be complete in form and wrong in content.** The risk register of this feature treats what follows from delegated work.
 
@@ -264,7 +264,7 @@ One agent builds all parts in three repositories, and we look at the result. It 
 3. **Week 8,** to 11 August: twelve stores with customers, for one week.
 4. **Monday, 14 August:** all 180 stores. One switch for each store and one for all.
 
-A store has about seven orders a day, so one late order says nothing. If fewer than 90% of the last 30 orders of a store were ready in time, we talk with the store on the same day. Without a remedy within two days, its switch is turned off [@del-assumptions].
+We expect five to ten orders a day for each store, so one late order says nothing. If fewer than 90% of the last 30 orders of a store were ready in time, we talk with the store on the same day. Without a remedy within two days, its switch is turned off [@del-assumptions].
 
 # Security and Privacy {#sec-security_and_privacy}
 

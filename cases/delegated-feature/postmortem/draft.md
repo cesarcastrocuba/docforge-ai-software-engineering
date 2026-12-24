@@ -2,7 +2,7 @@
 title: "Incident Postmortem: Line 88"
 subtitle: "190 orders for 23 closed stores, and a comment that told the truth"
 doc_type: "postmortem"
-incident_id: "SDC-2028-03"
+incident_id: "SDC-2028-01"
 service: "Same-day collection"
 severity: "sev3"
 status: "final"
@@ -129,14 +129,14 @@ A holiday that applies in one region. It was in the calendar of every household 
 
 : Options in the review of 4 October [@del-assumptions] {#tbl-options}
 
-**The store service now answers with one of three words** for each store and each date: open, with hours; closed; or unknown. Before, a normal Wednesday and a forgotten holiday looked the same, since neither had a special entry. Rule 23 reads: "When the store service answers unknown, the storefront MUST NOT offer collection on this date." Rule 18 now reads: "When an employee has scanned an order as ready, the customer receives the message." If the collection time comes first, the customer reads that it will take longer.
+**The store service now answers with one of three words** for each store and each date: open, with hours; closed; or unknown. Before, a normal Wednesday and a forgotten holiday looked the same, since neither had a special entry. Rule 23 reads: "When the store service answers unknown or does not answer, the storefront MUST NOT offer collection on this date." Rule 18 now reads: "When an employee has scanned an order as ready, the customer receives the message." If the collection time comes first, the customer reads that it will take longer.
 
 # Detection {#sec-detection}
 
 | Who could have known | When | What became of it |
 | :--- | :--- | :--- |
 | Everybody who lives in the region | Always | Nobody asked them |
-| The reviewer of line 88 | 27 June | Read the comment and took it for an explanation |
+| The reviewer of line 88 | 27 June | Skimmed the comment and took it for an explanation |
 | The evening shift in 23 stores | 26 September, 18:00 to 20:00 | Had the first orders for a closed day in their hands and left them for the morning |
 | The devices in 23 stores | 27 September, 09:30 | Reminders in locked rooms |
 | The contact centre | 27 September, 10:25 | "Please wait a little"; three more calls until noon, taken by three other people |
@@ -178,7 +178,7 @@ The third part is ours. It lets a person see within seconds which entries deserv
 
 - We had tested in twelve stores, and none of them had a holiday in those weeks.
 - We protected ourselves against misunderstandings. The risk register now describes silence as a risk of its own.
-- Rule 3 already said what applies when the stock system does not answer. Nobody asked the same question for the store service. Every source outside needs a rule for "no answer".
+- Rule 3 already said what applies when the stock system does not answer. Nobody asked the same question for the store service. Every source outside needs a rule for "no answer" (SC-11).
 - Four employees of the contact centre heard the same story within two hours, and each heard it for the first time.
 
 ## Where we got lucky {#sec-got_lucky}
@@ -195,4 +195,4 @@ The third part is ours. It lets a person see within seconds which entries deserv
 - The pull request of task 5 with its review.
 - The 26 answers to the question about the old text.
 
-*Added on 17 November 2028.* All ten tasks are done. In the first three months, until 13 November, 118,000 orders were collected on the same day, 97% of them within the promised time [@del-handbook-12-6]. In the next feature, the agents listed eleven assumptions. Eight were harmless, and three went to the business [@del-handbook-12-6]. The search for comments (SC-08) found 34 places in three repositories. Five of them were decisions that nobody had taken. One concerned the hour that exists twice when the clocks go back, on 29 October. It was decided nine days before [@del-assumptions].
+*Added on 17 November 2028.* All eleven tasks are done. In the first three months, until 13 November, 118,000 orders were collected on the same day, 97% of them within the promised time [@del-handbook-12-6]. In the next feature, the agents listed eleven assumptions. Eight were harmless, and three went to the business [@del-handbook-12-6]. The search for comments (SC-08) found 34 places in three repositories. Five of them were decisions that nobody had taken. One concerned the hour that exists twice when the clocks go back, on 29 October. It was decided nine days before [@del-assumptions].
