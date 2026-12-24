@@ -270,7 +270,7 @@ One agent builds all parts in three repositories, and we look at the result. It 
 2. **Weeks 6 and 7,** after the agreement of the works council: three of the twelve stores of week 8, with employees as customers.
    Meanwhile, each of the 180 stores is instructed: half an hour for each shift, and one order prepared as an exercise. We expect six minutes of work for each order, or half an hour to an hour a day for a store.
 3. **Week 8,** to 11 August: twelve stores with customers, for one week.
-4. **Friday, 11 August:** the store organization and the head of engineering decide on the next step. They need all 17 tasks accepted, answers to the two open questions, a passed test with 60 orders a minute, 95% of the orders ready in time in the twelve stores, and the expiry shown with a moved clock, since no order is seven days old by then. A store that has not done its exercise starts later.
+4. **Friday, 11 August:** the store organization and the head of engineering decide on the next step. They need all 17 tasks accepted, an answer to the two open questions or a rule for the time until it comes, a passed test with 60 orders a minute, 95% of the orders ready in time in the twelve stores, and the expiry shown with a moved clock, since no order of a customer is seven days old by then. Orders of employees that nobody collects are cancelled by hand until then. A store that has not done its exercise starts later.
 5. **Monday, 14 August:** all 180 stores. One switch for each store and one for all.
 
 We expect five to ten orders a day for each store, so one late order says nothing. If fewer than 90% of the last 30 orders of a store were ready in time, we talk with the store on the same day. Without a remedy within two days, its switch is turned off [@del-assumptions].
@@ -280,7 +280,7 @@ We expect five to ten orders a day for each store, so one late order says nothin
 - The code for collection says nothing about the customer and works once.
 - The device in the store shows first name, initial and order, and no address.
 - An identity document is looked at and never recorded.
-- Steps are recorded without the name of the employee, as proposed to the works council. Times are evaluated for each store and each week, and never beside a plan of shifts. **Without the agreement of the works council, no step is recorded.** The store organization brings it by 21 July, before week 6 [@del-assumptions].
+- Steps are recorded without the name of the employee, as proposed to the works council. Times are evaluated for each store, weekly and as a share of its last 30 orders, and never for a shift or a person. **Without the agreement of the works council, no step is recorded.** The store organization brings it by 21 July, before week 6 [@del-assumptions].
 
 # Open Questions {#sec-open_questions}
 

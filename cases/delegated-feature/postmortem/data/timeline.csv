@@ -12,5 +12,5 @@ time,event,source
 2028-09-27T14:50:00+02:00,The same day is switched off for the 23 stores,Switch log
 2028-09-27T16:30:00+02:00,All 190 customers have a message with an apology and three choices,Message records
 2028-09-28T08:40:00+02:00,Line 88 is found as the cause,Repository
-2028-09-28T14:00:00+02:00,The store service supplies regional holidays and planned closures until the end of 2029, confirmed store by store,Store service
+2028-09-28T14:00:00+02:00,"The store service supplies regional holidays and planned closures until the end of 2029, confirmed store by store",Store service
 2028-09-28T16:00:00+02:00,"The store service answers open or closed or unknown, and unknown means no offer. The 23 stores are switched on again",Release record

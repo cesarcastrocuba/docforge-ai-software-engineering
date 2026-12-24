@@ -1,5 +1,5 @@
 id,action,type,priority,owner,due,status,ticket
-SC-01,"Supply regional holidays and planned closures for all stores from the store service. Verified by the calendars of all regions and a confirmation from each store",prevent,p0,Store organization,2028-09-28,done,SDC-61
+SC-01,"Supply regional holidays and planned closures for all stores from the store service. Verified by the calendars of all regions and a confirmation from each store. An alarm comes when fewer than 60 confirmed days are left",prevent,p0,Store organization,2028-09-28,done,SDC-61
 SC-02,"Answer open or closed or unknown for each store and date, and offer nothing for unknown. Verified by a normal day, a holiday taken out on purpose and a week of closure",prevent,p0,Ordering team,2028-09-28,done,SDC-62
 SC-03,"Send the message that an order is ready only after an employee has scanned it as ready. Verified by an order that nobody prepares and by one that is ready on the evening before",prevent,p0,Ordering team,2028-10-06,done,SDC-63
 SC-04,"List the assumptions of the agent in each pull request, where a person approves each one or passes it on. Verified by a sample of ten changes",prevent,p1,Checkout architect,2028-10-13,done,SDC-64

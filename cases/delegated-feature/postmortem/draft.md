@@ -80,7 +80,7 @@ By the numbers, this was a small incident. Until then, 97% of the orders had bee
 | Open questions | A list with nine entries | It contained what we knew that we did not know |
 | Task for the agent | "It is all in the specification" | So the agent had no reason to ask, and the reviewer none to look |
 | Comment in the code | An honest sentence | A comment asks nobody |
-| Review | One person, with the usual care | They read whether the code did what the rule said, and it did |
+| Review | One person, small change | They read whether the code did what the rule said, and it did. Nobody read the file closely, because it was "all in the specification" |
 | Tests | Nine visible rows and six hidden cases for collection times | They came from the text and had the same gap |
 | **Message "ready"** | Rule 18 sends it by the clock | It said that an order was ready although nobody had touched it |
 | Reminder to the store | Rule 17, sent from 19:30 on the evening before | In the evening, "tomorrow from 10:00" looked like work for the morning shift. In the morning, the devices lay in locked rooms |

@@ -104,7 +104,7 @@ A-02 is still open for 168 stores. The feature has worked there for seven weeks,
 
 # Issues {#sec-issues}
 
-**I-01 is late, and it costs more than it seems.** As long as nobody pays for a missing item, no store has a reason to correct its stock. In August and September, 2.1% of the orders had at least one missing item [@del-assumptions]. **I-02 is as old.** A manager who does not know whether a pause counts against the store will wait too long. The trigger for open questions in @tbl-triggers is new, and both are its first cases: the two heads decide by 20 October. Until then, a pause does not count.
+**I-01 is late, and it costs more than it seems.** As long as nobody pays for a missing item, no store has a reason to correct its stock. In August and September, 2.1% of the orders had at least one missing item [@del-assumptions]. On 11 August, the start was decided with a rule for the time in between: nothing is charged to a store. For I-02, no such rule was written down, which was our mistake. **It is as old.** A manager who does not know whether a pause counts against the store will wait too long. The trigger for open questions in @tbl-triggers is new, and both are its first cases: the two heads decide by 20 October. Until then, a pause does not count.
 
 # Dependencies {#sec-dependencies}
 
@@ -123,17 +123,17 @@ T-01 is retained until spring. Joining the two reservations now would change cod
 | R-03 | Pipeline checks dates and names in the files with instructions | Two expired lines found and deleted | 1 × 4 |
 | R-04 | Cases that only the pipeline knows, one property for each function | `collection_time` failed in a hidden case, a store that closes at 19:00, and was corrected | 1 × 4 |
 | R-05 | Packages younger than 30 days are blocked; a new one needs two people | Three proposals: two not needed, one known and permitted | 1 × 5 |
-| **R-06** | Three classes; at most 400 lines; two open pull requests for each engineer | Median for yellow 19 minutes. But line 88 was in a small change, read with the usual care | 3 × 4 |
+| **R-06** | Three classes; at most 400 lines; two open pull requests for each engineer | Median for yellow 19 minutes. But line 88 was in a small change, and nobody read the file closely | 3 × 4 |
 | R-07 | Two people for each module explain it on a whiteboard; exercise in an unfamiliar module | Not begun | 2 × 3 |
 | R-08 | One function; a rule in the pipeline forbids access to the stock tables from elsewhere | No second calculation | 1 × 4 |
-| R-09 | Pause for a store; a limit of orders for each store and hour, built by the fulfilment team by 3 November; more people on four Saturdays; decision on I-02 | Not yet tested by a strong day | 3 × 4 |
+| R-09 | Pause for a store; a limit of orders for each store and hour, first as rule 24 with the store organization by 20 October (above the limit, collection by rule 5), then built by the fulfilment team by 3 November; more people on four Saturdays; decision on I-02 | Not yet tested by a strong day | 3 × 4 |
 | R-10 | Retained: a code works once, and the loss is small | Two cases in seven weeks | 5 × 2 |
 | R-11 | The text of 2027 was removed from the folder and stands in the archive | An agent had cited it on the first day | 1 × 3 |
 | R-12 | "Ready" follows the scan now; the question before approval also asks for contradictions | Old text as a test: the contradiction in ninth place | 2 × 4 |
 
 : Treatments and results; the residual scores are expected and not measured [@del-assumptions] {#tbl-treatment}
 
-**Why R-06 goes down only to 12.** A person had read the change with the assumption about the holidays and had approved it. They had time, and the change was small. The comment was honest, and they did not see that it was a decision. No limit of size helps against that. The list of assumptions is therefore a treatment for R-06 as well: it puts the decision in front of the person who has to take it.
+**Why R-06 goes down only to 12.** A person had read the change with the assumption about the holidays and had approved it. The change was small, and they had time. The task said that everything was in the specification, so nothing gave them a reason to use this time. The comment was honest, and they did not see that it was a decision. No limit of size helps against that. The list of assumptions is therefore a treatment for R-06 as well: it puts the decision in front of the person who has to take it.
 
 **What we do not do.** We do not go back to writing everything by hand. The first attempt failed at R-08 because of three meanings, and not because of who typed. More typing by people would not have prevented it [@del-assumptions].
 
