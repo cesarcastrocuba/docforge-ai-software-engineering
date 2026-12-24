@@ -13,6 +13,8 @@ reviewers:
   - "Storefront team"
   - "Checkout architect"
   - "Contact centre"
+  - "Security engineering"
+  - "Works council"
 created: "2028-06-02"
 review_until: "2028-06-16"
 date: "2028-06-14"
@@ -24,9 +26,11 @@ document_control:
   owner: "Product owner of the order process"
   reviewers:
     - "Store manager, one of the 180"
-    - "Checkout architect"
+    - "Contact centre"
+    - "Security engineering"
   approvers:
     - "Head of the store organization"
+    - "Checkout architect"
     - "Head of engineering"
   history:
     - version: "1.0.0"
@@ -76,11 +80,11 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 
 | No. | Rule |
 | ---: | :--- |
-| 1 | When all items of an order are available in the chosen store, the storefront MUST offer collection in this store on the same day. |
+| 1 | When all items of an order are available in the chosen store, rule 4 permits it and the store is not paused, the storefront MUST offer collection in this store on the same day. |
 | 2 | When one item is not available, the storefront MUST offer the later collection for the whole order. It MUST NOT divide the order. |
 | 3 | When the stock system does not answer within 300 milliseconds, the storefront MUST NOT offer the same day. |
 | 4 | When the order is placed more than two hours before closing time, collection is possible today [@del-handbook-12-6]. |
-| 5 | When it is placed later, the collection time MUST be 10:00 on the next day on which the store is open. |
+| 5 | When it is placed later, the collection time MUST be one hour after opening on the next day on which the store is open, and 10:00 at the earliest. |
 | 6 | When the order is placed before the store opens, the two hours count from opening time. |
 | 7 | The storefront MUST show the collection time before the customer pays. |
 | 8 | A store MUST be able to pause the same day by itself, for the rest of the day at most. |
@@ -101,15 +105,15 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 | ---: | :--- |
 | 14 | The order MUST appear on the devices of the store within one minute. |
 | 15 | An employee MUST confirm each item. When an item is missing, the employee reports it with one tap. |
-| 16 | When an item is missing, the customer MUST be told at once and choose: the rest today, everything later, or cancellation. |
-| 17 | When half of the time has passed and nobody has begun, the store manager MUST receive a reminder. |
+| 16 | When an item is missing, the customer MUST be told at once and choose: the rest today, everything later, or cancellation. Without an answer within one hour, the rest is prepared. What is missing MUST be paid back. |
+| 17 | When half of the time until collection has passed, counted in opening hours, and nobody has begun, the store manager MUST receive a reminder. |
 | 18 | When the collection time has come, the customer receives the message "Your order is ready for collection today from …". |
 
 ### Handover
 
 | No. | Rule |
 | ---: | :--- |
-| 19 | The employee MUST scan the code of the customer. Without a code, an identity document with the name on the order suffices. |
+| 19 | The employee MUST scan the code of the customer. Without a code, the employee types the surname from an identity document, and the device says whether it fits the order. |
 | 20 | The order stays on the shelf until the end of the seventh day. The customer MUST receive a reminder on the fifth. |
 | 21 | After the seventh day, the order MUST be cancelled and paid back. |
 | 22 | Every step MUST be recorded with its time, and without the name of the employee. |
@@ -122,6 +126,7 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 | 17:59 | 20:00 | Today from 19:59 |
 | 18:00 | 20:00 | **Tomorrow from 10:00.** "More than two hours" excludes the limit |
 | 18:30 | 20:00 | Tomorrow from 10:00 |
+| 18:30, store opens at 11:00 tomorrow | 20:00 | Tomorrow from 12:00 |
 | 07:15, store opens at 09:00 | 20:00 | Today from 11:00 |
 | Saturday 19:00 | 20:00, closed on Sunday | Monday from 10:00 |
 
@@ -142,7 +147,7 @@ Cases from the counter, for rules 15 to 21 [@del-assumptions]:
 
 | What happens | What the customer reads | What the store sees |
 | :--- | :--- | :--- |
-| One of two items is missing | Three choices, valid for one hour; then the rest is prepared | Order waits, clock stops |
+| One of two items is missing | Three choices, valid for one hour | Order waits, clock stops |
 | The customer comes before the collection time | Nothing new | "Ready" or "in progress" |
 | The customer comes on the eighth day | "Paid back on …" | Order no longer on the list |
 | Somebody else comes with the code | Nothing | Handover is permitted |
@@ -191,36 +196,36 @@ relations:
 
 | Team | Plan in short | Tasks |
 | :--- | :--- | ---: |
-| Fulfilment | One function `available(store, items)`, used by everybody; list on the device; reminder | 6 |
+| Fulfilment | One function `available(store, items)`, used by everybody; list on the device; reminder; record of steps | 7 |
 | Ordering | One function `collection_time(store, now)`; reservation in the order's own transaction; messages; expiry | 7 |
-| Storefront | Asks both functions and calculates nothing; choice of store; texts | 4 |
+| Storefront | Asks both functions and calculates nothing; choice of store; confirmation | 3 |
 
 : The plans; each has half a page in its repository [@del-handbook-12-6] [@del-assumptions] {#tbl-plans}
 
-The first two tasks and the red ones are done first [@del-assumptions]:
+The contracts, the two functions and the reservation are done first, then the red tasks 10, 12, 15 and 16 [@del-assumptions]:
 
-| Task | Rules | Proof |
-| :--- | :--- | :--- |
-| 1 Contracts of both functions and of the new event | 1, 4, 14 | Compatibility check; readers found by the script |
-| 2 `available`, with reservations | 1, 2 | @tbl-available, four hidden cases |
-| 3 No answer from the stock system | 3 | Stand-in that never answers |
-| 4 `collection_time` | 4, 5, 6 | @tbl-times, six hidden cases, one property |
-| 5 Opening hours from the store service | 9 | Test against the service |
-| 6 Reservation with the payment | 10, 11 | Interruption after each step |
-| 7 Offer and collection time on the page | 1, 2, 7 | Recorded page, screen reader |
-| 8 Choice of store with pause | 8 | Pause seen within a minute |
-| 9 Confirmation | 12 | Text in all languages |
-| 10 Cancellation and payment back | 13 | Red class: two people |
-| 11 List on the device | 14, 15 | Recorded session in one store |
-| 12 Missing item | 16 | Cases from the counter |
-| 13 Reminder in the store | 17 | Clock moved in the test |
-| 14 Message to the customer | 18 | Sent once, also after a restart |
-| 15 Handover | 19 | Recorded session; red class |
-| 16 Expiry | 20, 21 | Clock moved; red class |
-| 17 Record of steps | 22 | Search for names finds none |
+| Task | Team | Rules | Proof |
+| :--- | :--- | :--- | :--- |
+| 1 Contracts of both functions and of the new event | Ordering | 1, 4, 14 | Compatibility check; readers found by the script |
+| 2 `available`, with reservations | Fulfilment | 1, 2 | @tbl-available, four hidden cases |
+| 3 No answer from the stock system | Fulfilment | 3 | Stand-in that never answers |
+| 4 `collection_time` | Ordering | 4, 5, 6 | @tbl-times, six hidden cases, one property |
+| 5 Opening hours from the store service | Ordering | 9 | Test against the service |
+| 6 Reservation with the payment | Ordering | 10, 11 | Interruption after each step |
+| 7 Offer and collection time on the page | Storefront | 1, 2, 7 | Recorded page, screen reader |
+| 8 Choice of store with pause | Storefront | 8 | Pause seen within a minute |
+| 9 Confirmation | Storefront | 12 | Text in all languages |
+| 10 Cancellation and payment back | Ordering | 13 | Red class: two people |
+| 11 List on the device | Fulfilment | 14, 15 | Recorded session in one store |
+| 12 Missing item | Fulfilment | 16 | Cases from the counter; red class |
+| 13 Reminder in the store | Fulfilment | 17 | Clock moved in the test |
+| 14 Message to the customer | Ordering | 18 | Sent once, also after a restart |
+| 15 Handover | Fulfilment | 19 | Recorded session; red class |
+| 16 Expiry | Ordering | 20, 21 | Clock moved; red class |
+| 17 Record of steps | Fulfilment | 22 | Search for names finds none |
 
 
-**How we work with agents.** We ask five questions before a task goes to an agent: goal, cost of checking, damage, learning, and who else reads this [@del-handbook-11-6]. Tasks 10 and 16 move money, so engineers write them in conversation. An agent MUST stop when a rule contradicts another one or the code. A change of behaviour begins in this text [@del-handbook-12-4].
+**How we work with agents.** We ask five questions before a task goes to an agent: goal, cost of checking, damage, learning, and who else reads this [@del-handbook-11-6]. Tasks 10, 12 and 16 move money, so engineers write them in conversation. An agent MUST stop when a rule contradicts another one or the code. A change of behaviour begins in this text [@del-handbook-12-4].
 
 # Alternatives Considered {#sec-alternatives_considered}
 
@@ -249,8 +254,8 @@ One agent builds all parts in three repositories, and we look at the result. It 
 
 # Migration and Rollout {#sec-migration_and_rollout}
 
-1. **Weeks 1 to 5,** from 19 June: contracts, both functions, reservation. Everything is switched off for customers.
-2. **Weeks 6 and 7:** three stores with employees as customers.
+1. **Weeks 1 to 5,** from 19 June: contracts, both functions and reservation, then the red tasks, then the rest. Everything is switched off for customers.
+2. **Weeks 6 and 7:** three of the twelve stores of week 8, with employees as customers.
 3. **Week 8,** to 11 August: twelve stores with customers, for one week.
 4. **Monday, 14 August:** all 180 stores. One switch for each store and one for all.
 

@@ -1,9 +1,10 @@
 id,action,type,priority,owner,due,status,ticket
-SC-01,"Supply regional holidays for all stores from the store service. Verified by a comparison with the calendars of all regions",prevent,p0,Store organization,2028-09-28,done,SDC-61
-SC-02,"Treat a date without an entry as unknown and offer nothing for it. Verified by a store and a date that do not exist",prevent,p0,Ordering team,2028-09-28,done,SDC-62
+SC-01,"Supply regional holidays and planned closures for all stores from the store service. Verified by a comparison with the calendars of all regions",prevent,p0,Store organization,2028-09-28,done,SDC-61
+SC-02,"Answer open or closed or unknown for each store and date, and offer nothing for unknown. Verified by a normal day, a holiday taken out on purpose and a week of closure",prevent,p0,Ordering team,2028-09-28,done,SDC-62
 SC-03,"Send the message that an order is ready only after an employee has scanned it as ready. Verified by an order that nobody prepares",prevent,p0,Ordering team,2028-10-06,done,SDC-63
 SC-04,"List the assumptions of the agent in each pull request, where a person approves each one or passes it on. Verified by a sample of ten changes",prevent,p1,Checkout architect,2028-10-13,done,SDC-64
 SC-05,"Ask an agent what a specification does not say before anybody approves it. Verified with old texts whose gaps are known",prevent,p1,Product owner of the order process,2028-10-13,done,SDC-65
 SC-06,"Raise an alarm if three stores of a region do not begin with their orders. Verified with three devices that are switched off",detect,p1,Fulfilment team,2028-10-27,done,SDC-66
 SC-07,"Give the contact centre one button for a closed store. Two reports from one region within an hour call the ordering team. Verified by an exercise",detect,p1,Head of the contact centre,2028-10-20,done,SDC-67
 SC-08,"Search the three repositories for comments with assume or assumption and decide on each place. Verified by the list with decisions",process,p1,Checkout architect,2028-10-20,done,SDC-68
+SC-09,"Stop the messages of a store together with its offers and tell its customers with open orders within 15 minutes. Verified by an exercise in one store",mitigate,p0,Ordering team,2028-10-13,done,SDC-69

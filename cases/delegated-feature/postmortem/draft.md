@@ -67,9 +67,9 @@ The time to detect counts from the first order for the holiday. The first custom
 
 : Impact; all values but the first are ours [@del-assumptions] {#tbl-impact}
 
-**What we did for them.** Every customer could choose: collection from Thursday, delivery without cost, or the money back. Each received a voucher of ten euros. Nobody had to call [@del-assumptions].
+**What we did for them.** Every customer could choose: collection from Thursday, delivery without cost, or the money back. Each received a voucher of ten euros. Nobody had to call for it [@del-assumptions].
 
-By the numbers, this was a small incident. In the first three months, 97% of the orders would be ready in time [@del-handbook-12-6]. We write a whole report about it because of how it came about.
+By the numbers, this was a small incident. Until then, 97% of the orders had been ready in time [@del-assumptions]. We write a whole report about it because of how it came about.
 
 # Contributing Factors {#sec-contributing_factors}
 
@@ -111,7 +111,7 @@ While we were looking for the holiday, the contact centre asked another question
 
 The specification has a definition: ready means that an employee has scanned the order. A page later, rule 18 says that the message is sent when the collection time has come. **The text contradicted itself, and an agent was obliged to stop at a contradiction.** It did not notice, and neither did we. The message had been wrong before, for each order that was late. That was 3% of all orders, and we had taken their calls for impatience [@del-assumptions].
 
-This finding is worth more than the first. A holiday comes once a year. "Ready" was sent 1,100 times a day.
+This finding is worth more than the first. A holiday comes once a year. "Ready" was sent some 1,250 times a day.
 
 # Trigger {#sec-trigger}
 
@@ -128,7 +128,7 @@ A holiday that applies in one region. It was in the calendar of every household 
 
 : Options in the review of 4 October [@del-assumptions] {#tbl-options}
 
-Rule 23 reads: "When the store service has no entry for a date, the storefront MUST NOT offer collection on this date." Rule 18 now reads: "When an employee has scanned an order as ready, the customer receives the message." If the collection time comes first, the customer reads that it will take longer.
+**The store service now answers with one of three words** for each store and each date: open, with hours; closed; or unknown. Before, a normal Wednesday and a forgotten holiday looked the same, since neither had a special entry. Rule 23 reads: "When the store service answers unknown, the storefront MUST NOT offer collection on this date." Rule 18 now reads: "When an employee has scanned an order as ready, the customer receives the message." If the collection time comes first, the customer reads that it will take longer.
 
 # Detection {#sec-detection}
 
@@ -136,11 +136,13 @@ Rule 23 reads: "When the store service has no entry for a date, the storefront M
 | :--- | :--- | :--- |
 | Everybody who lives in the region | Always | Nobody asked them |
 | The reviewer of line 88 | 27 June | Read the comment and took it for an explanation |
-| The contact centre | 27 September, 10:25 | "Please wait a little"; four more calls until noon, taken by four people |
-| The devices in 23 stores | 11:00 | Reminders without an answer |
+| The devices in 23 stores | 27 September, 09:30 | Reminders without an answer |
+| The contact centre | 10:25 | "Please wait a little"; four more calls until noon, taken by four people |
 | A customer with a photo of the door | 14:25 | Heard |
 
 : Five chances [@del-assumptions] {#tbl-chances}
+
+**The switch did not stop the messages.** It ends new orders only. Between 14:50 and 16:30, the clock sent "ready" to 21 more customers, although we knew better. SC-09 closes this gap.
 
 From the photo to the switch it took 25 minutes. From the first call to the photo it took four hours.
 
@@ -176,7 +178,7 @@ The third part is ours. It lets a person see within seconds which entries deserv
 
 ## Where we got lucky {#sec-got_lucky}
 
-- It was a holiday in one region. The same line would have applied to a store that closes for a week of rebuilding.
+- It was a holiday in one region. The same line would have applied to a store that closes for a week of rebuilding. SC-01 covers these days as well.
 
 # Timeline {#sec-timeline}
 
@@ -188,4 +190,4 @@ The third part is ours. It lets a person see within seconds which entries deserv
 - The pull request of task 5 with its review.
 - The 26 answers to the question about the old text.
 
-*Added on 17 November 2028.* All eight tasks are done. In the first three months, until 13 November, 118,000 orders were collected on the same day, 97% of them within the promised time [@del-handbook-12-6]. In the next feature, the agents listed eleven assumptions. Eight were harmless, and three went to the business [@del-handbook-12-6]. The search for comments (SC-08) found 34 places in three repositories. Five of them were decisions that nobody had taken. One concerned the hour that exists twice when the clocks go back, on 29 October. It was decided nine days before [@del-assumptions].
+*Added on 17 November 2028.* All nine tasks are done. In the first three months, until 13 November, 118,000 orders were collected on the same day, 97% of them within the promised time [@del-handbook-12-6]. In the next feature, the agents listed eleven assumptions. Eight were harmless, and three went to the business [@del-handbook-12-6]. The search for comments (SC-08) found 34 places in three repositories. Five of them were decisions that nobody had taken. One concerned the hour that exists twice when the clocks go back, on 29 October. It was decided nine days before [@del-assumptions].

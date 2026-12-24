@@ -18,7 +18,7 @@ assumptions:
     why: "The handbook gives the earlier incidents and the remedies, and no register."
     status: proposed
   - id: incident
-    value: "Times of 26 to 28 September; task 5 on 26 June and its review; 58 customers at a door, 31 orders paid back, 3,400 euros, some 55,000 orders until then; choices and vouchers for customers; rule 18 and its contradiction, 3% late orders, 1,100 messages a day; reminders on devices; calls to the contact centre; wording of rules 18 and 23; third part of the list of assumptions; 26 answers, the contradiction in ninth place; tasks with owners and dates; 34 comments, five decisions and the hour that exists twice"
+    value: "Times of 26 to 28 September; task 5 on 26 June and its review; 58 customers at a door, 31 orders paid back, 3,400 euros, some 55,000 orders until then; choices and vouchers for customers; 97% ready in time until then; rule 18 and its contradiction, 3% late orders, 1,250 messages a day; 21 messages after the switch; the three answers of the store service; reminders on devices; calls to the contact centre; wording of rules 18 and 23; third part of the list of assumptions; 26 answers, the contradiction in ninth place; tasks with owners and dates; 34 comments, five decisions and the hour that exists twice"
     used_in: [case, postmortem]
     why: "The handbook gives the 23 stores, the 190 orders, the comment, the quotation, the remedy and its first results."
     status: proposed

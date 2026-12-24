@@ -1,6 +1,6 @@
 ---
 title: "Risk Register: A Feature Built by Agents"
-subtitle: "Eleven risks of delegated work, and the one that was described wrongly"
+subtitle: "Twelve risks of delegated work, and the one that was described wrongly"
 doc_type: risk-register
 initiative: "Same-day collection"
 version: "1.1.0"
@@ -31,7 +31,7 @@ document_control:
     - version: "1.1.0"
       date: "2028-10-06"
       author: "Checkout architect"
-      changes: "After the regional holiday of 27 September: R-01 described anew and scored higher; A-01 added; results of the treatments so far"
+      changes: "After the regional holiday of 27 September: R-01 described anew and scored higher; R-12, A-01 and I-02 added; results of the treatments so far"
 ---
 
 # Context and Scope {#sec-context_and_scope}
@@ -40,7 +40,7 @@ Three teams have built same-day collection for 180 stores in seven and a half we
 
 It is not a list of all risks of the feature. Load, payment and the usual faults of software are treated where they always are. R-08 to R-10 are here because the first attempt failed at one of them, and stores have to live with the others.
 
-**Six of the eleven risks have happened to us before,** in other work. We did not have to imagine them.
+**Six of the twelve risks had happened to us before,** in other work, and two happened in this feature: R-01 and R-12. We did not have to imagine them.
 
 | Risk | What happened | Since then |
 | :--- | :--- | :--- |
@@ -58,15 +58,17 @@ It is not a list of all risks of the feature. Load, payment and the usual faults
 
 Likelihood and impact go from 1 to 5, and the score is their product. 15 and more is high, 6 to 14 medium.
 
-| Value | Likelihood within a year | Impact |
+| Value | Likelihood within a year, with today's protection | Impact |
 | ---: | :--- | :--- |
 | 1 | We would be surprised | Noticed only by us |
 | 2 | Possible | Single customers, repaired the same day |
-| 3 | Has happened in another team | Hundreds of customers, or a store for a day |
-| 4 | Has happened to us | Thousands of customers, or a promise broken in many stores |
-| 5 | Expected | Money, goods or data of many customers lost |
+| 3 | Would not surprise us | Hundreds of customers, or a store for a day |
+| 4 | More likely than not | Thousands of customers, or a promise broken in many stores |
+| 5 | Practically certain | Money, goods or data of many customers lost |
 
-: Scale; the scores are judgements of the four owners and not measurements [@del-assumptions] {#tbl-scale}
+: Scale; the scores are judgements of the seven owners and not measurements [@del-assumptions] {#tbl-scale}
+
+A risk that has happened to us can still have a low likelihood now, because something was done about it.
 
 **What we accept.** The head of engineering accepts a high risk only with a date by which its treatment works. A risk of lost customer data is not accepted at any score.
 
@@ -90,6 +92,10 @@ On 27 September, 190 orders were accepted for 23 stores that were closed for a r
 
 R-01 now describes silence. Its likelihood is 4, since a text of four pages leaves many things open, and it is meant to. Its impact is 4: the next gap may concern all stores.
 
+## R-12 is new {#sec-r12}
+
+The same incident showed a second thing. The text defines "ready" as scanned by an employee, and rule 18 sent the message "ready" by the clock. An agent has the order to stop at a contradiction. It did not notice this one, and neither did three teams. **A rule that says "stop at a contradiction" helps only against contradictions that somebody sees.**
+
 # Assumptions {#sec-assumptions}
 
 **A-01 is the assumption that we did not know we had.** Everybody took it for granted that the store service knows when a store is closed. It knew regular hours and national holidays. For a regional one it supplied nothing [@del-handbook-12-6]. Since then, we ask the owner of each source: for which cases do you have no answer, and what do we receive then?
@@ -98,7 +104,7 @@ A-02 is still open for 168 stores.
 
 # Issues {#sec-issues}
 
-**I-01 is late, and it costs more than it seems.** As long as nobody pays for a missing item, no store has a reason to correct its stock. In August and September, 2.1% of the orders had at least one missing item [@del-assumptions].
+**I-01 is late, and it costs more than it seems.** As long as nobody pays for a missing item, no store has a reason to correct its stock. In August and September, 2.1% of the orders had at least one missing item [@del-assumptions]. **I-02 is as old.** A manager who does not know whether a pause counts against the store will wait too long.
 
 # Dependencies {#sec-dependencies}
 
@@ -120,13 +126,14 @@ T-01 is retained until spring. Joining the two reservations now would change cod
 | **R-06** | Three classes; at most 400 lines; two open pull requests for each engineer | Median for yellow 19 minutes. But line 88 was in a change that had been read for 19 minutes | 3 × 4 |
 | R-07 | Two people for each module explain it on a whiteboard; exercise in an unfamiliar module | Not begun | 2 × 3 |
 | R-08 | One function; a rule in the pipeline forbids access to the stock tables from elsewhere | No second calculation | 1 × 4 |
-| R-09 | Pause for a store; more people on four Saturdays; decision on I-01 | Not yet tested by a strong day | 3 × 3 |
-| R-10 | Retained: a code works once, and the loss is small | Two cases in seven weeks | 2 × 3 |
+| R-09 | Pause for a store; a limit of orders for each store and hour; more people on four Saturdays; decision on I-02 | Not yet tested by a strong day | 3 × 4 |
+| R-10 | Retained: a code works once, and the loss is small | Two cases in seven weeks | 4 × 2 |
 | R-11 | The text of 2027 was removed from the folder and stands in the archive | An agent had cited it on the first day | 1 × 3 |
+| R-12 | "Ready" follows the scan now; the question before approval also asks for contradictions | Old text as a test: the contradiction in ninth place | 2 × 4 |
 
 : Treatments and results; the residual scores are expected and not measured [@del-assumptions] {#tbl-treatment}
 
-**Why R-06 stays high in our eyes.** A person had read the change with the assumption about the holidays and had approved it. They had time, and the change was small. The comment was honest, and they did not see that it was a decision. No limit of size helps against that. The list of assumptions is therefore a treatment for R-06 as well: it puts the decision in front of the person who has to take it.
+**Why R-06 goes down only to 12.** A person had read the change with the assumption about the holidays and had approved it. They had time, and the change was small. The comment was honest, and they did not see that it was a decision. No limit of size helps against that. The list of assumptions is therefore a treatment for R-06 as well: it puts the decision in front of the person who has to take it.
 
 **What we do not do.** We do not go back to writing everything by hand. The first attempt was written by hand, and it failed at R-08.
 
@@ -141,4 +148,4 @@ T-01 is retained until spring. Joining the two reservations now would change cod
 
 : Triggers [@del-assumptions] {#tbl-triggers}
 
-The four owners read the register every second Friday until the freeze on 17 November, and once in January. **They begin each time with the same question:** which of our risks is described in such a way that the next incident would not fit it?
+The owners read the register every second Friday until the freeze on 17 November, and once in January. **They begin each time with the same question:** which of our risks is described in such a way that the next incident would not fit it?
