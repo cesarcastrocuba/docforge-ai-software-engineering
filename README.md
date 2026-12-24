@@ -18,3 +18,4 @@ examples, so the documents of one case are the context of the next.
 | Case | The question | Documents |
 | --- | --- | --- |
 | [Correct and incomplete](cases/stance-and-evidence/case.md) | What do we know, what may we do, and what does our way of asking not show? | Technology evaluation, engineering standards, presentation |
+| [Unknown is a value](cases/order-assistant-component/case.md) | What does our code do when it does not know? | Decision record, interface description, low-level design |

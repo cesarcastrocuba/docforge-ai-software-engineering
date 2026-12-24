@@ -1,0 +1,29 @@
+# Figures the handbook does not give. Each one is illustrative; the reader should replace
+# it with a measured value of their own.
+case: order-assistant-component
+assumptions:
+  - id: calendar
+    value: "Assistant live on 2 March 2026; tools of the order system since 2 November 2026; runtime built from 9 November 2026 to 22 January 2027, in use since 1 February 2027; function that chooses the most similar state since March 2027; letter of the supplier on 15 March 2027 with the end on 31 August; decision on 2 April; conversion from 5 April to 21 May; renamed field on 18 May; change of model in early June 2027; partial deliveries from 4 to 20 October 2027; one more change of model in autumn 2027; answers cut off from 7 to 15 February 2028"
+    used_in: [case, adr, interface-spec, lld]
+    why: "The handbook gives durations and the month of October, and no years."
+    status: proposed
+  - id: decision
+    value: "End of the old model by 31 July; at most eight weeks for two people; about 700 lines of own code; condition for finishing the change of model"
+    used_in: [adr]
+    why: "The handbook gives the options, the planned six weeks and the result."
+    status: proposed
+  - id: contract
+    value: "Versions 1.0, 1.1 and 2.0; what the caller does for each outcome; one repetition; limits of 20 calls for an instance and ten a minute for a customer; certificate of the adapter; reasons in NeedsPerson; field ended with one value; limits for text and turns; time limit of 3.5 seconds in the adapter and 1,200 tokens; the five entries of the table of states; list of fields that are thrown away; alarms for the share of cut-off answers and for figures that improve suddenly; ten contract tests; contact centre as second caller since August 2027; 30 days for texts"
+    used_in: [interface-spec]
+    why: "The handbook gives the four outcomes, the table with five entries, the test with BANANA, the list with reasons and the alert after the third occurrence."
+    status: proposed
+  - id: runtime
+    value: "Trial of the first version with employees of the contact centre; names of modules and records; formats 1 to 3; 14 days for waiting with a reminder after seven; times for asking about unknown outcomes; 24 hours until a person decides; pause after five unreadable processes in ten minutes; 90 days for texts and photos and two years for steps; key 8841-6; the slow evening in March; one open return for each item and its closing when the parcel is announced; comparison of the fields of the class in the pipeline; share of a third for translation, waiting and resumption"
+    used_in: [lld]
+    why: "The handbook gives the size of the loop and the policy, the tests, the limits and the incident."
+    status: proposed
+  - id: document-dates
+    value: "dates and versions in document control"
+    used_in: [adr, interface-spec, lld]
+    why: "The handbook gives no dates; the documents are dated in the calendar above."
+    status: proposed

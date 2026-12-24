@@ -40,3 +40,77 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-24"
     url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch04-principles-and-an-engineering-ai-stance.qmd"
+  - id: ord-handbook-5-1
+    title: "AI Software Engineering Handbook, Section 5.1: The Model as an Unreliable Dependency"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch05-model-backed-components-and-boundaries.qmd"
+  - id: ord-handbook-5-2
+    title: "AI Software Engineering Handbook, Section 5.2: Ports, Adapters and Anti-Corruption Layers"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch05-model-backed-components-and-boundaries.qmd"
+  - id: ord-handbook-5-3
+    title: "AI Software Engineering Handbook, Section 5.3: Domain Logic Outside the Model"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch05-model-backed-components-and-boundaries.qmd"
+  - id: ord-handbook-5-6
+    title: "AI Software Engineering Handbook, Section 5.6: Worked Example — A Port for the Order Assistant"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch05-model-backed-components-and-boundaries.qmd"
+  - id: ord-handbook-6-6
+    title: "AI Software Engineering Handbook, Section 6.6: Worked Example — Refactoring a Six-Hundred-Line Prompt"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch06-prompts-and-context-as-software-artifacts.qmd"
+  - id: ord-handbook-7-5
+    title: "AI Software Engineering Handbook, Section 7.5: Versioning Tool Contracts"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch07-structured-output-tools-and-contracts.qmd"
+  - id: ord-handbook-7-6
+    title: "AI Software Engineering Handbook, Section 7.6: Worked Example — Tools for Order Status and Changes"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch07-structured-output-tools-and-contracts.qmd"
+  - id: ord-handbook-8-1
+    title: "AI Software Engineering Handbook, Section 8.1: The Agent Loop in Code"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch08-agent-runtime-design.qmd"
+  - id: ord-handbook-8-2
+    title: "AI Software Engineering Handbook, Section 8.2: State, Checkpoints and Resumption"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch08-agent-runtime-design.qmd"
+  - id: ord-handbook-8-3
+    title: "AI Software Engineering Handbook, Section 8.3: Sandboxes and Permissions"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch08-agent-runtime-design.qmd"
+  - id: ord-handbook-8-4
+    title: "AI Software Engineering Handbook, Section 8.4: Retries, Idempotency and Compensation"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch08-agent-runtime-design.qmd"
+  - id: ord-handbook-8-5
+    title: "AI Software Engineering Handbook, Section 8.5: Budgets and Termination"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch08-agent-runtime-design.qmd"
+  - id: ord-handbook-8-6
+    title: "AI Software Engineering Handbook, Section 8.6: Worked Example — A Runtime for the Order Agent"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch08-agent-runtime-design.qmd"
+  - id: ord-handbook-9-6
+    title: "AI Software Engineering Handbook, Section 9.6: Worked Example — Tactics for the Order Assistant"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch09-quality-attributes-of-model-backed-components.qmd"
+  - id: ord-assumptions
+    title: "Unknown is a value: illustrative assumptions (cases/order-assistant-component/assumptions.yaml)"
+    publisher: "DocForge AI software engineering examples"
+    date: "2026-12-24"

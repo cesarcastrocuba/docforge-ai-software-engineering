@@ -9,9 +9,7 @@ pending:
   diagram_types:
     - c4-context
     - c4-container
-    - c4-component
     - deployment
-    - sequence
     - attack-tree
     - capability-map
     - class-diagram
