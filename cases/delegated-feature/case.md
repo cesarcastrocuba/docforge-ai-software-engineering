@@ -4,7 +4,7 @@ summary: Coding agents build same-day collection for 180 stores from a specifica
 source:
   title: AI Software Engineering Handbook
   url: https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch12-specification-driven-development.qmd
-  section: "11.3, 11.6, 12.1 to 12.6, 13.6, 14.5, 14.6, 15.1 to 15.6"
+  section: "11.3, 11.6, 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 13.6, 14.5, 14.6, 15.1, 15.2, 15.3, 15.4, 15.5, 15.6"
 ---
 # Nobody heard what was missing
 

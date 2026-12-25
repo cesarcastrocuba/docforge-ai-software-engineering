@@ -4,7 +4,7 @@ summary: Forty repositories get one place for their coding agents, and 34 more t
 source:
   title: AI Software Engineering Handbook
   url: https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch19-the-developer-platform-for-agents.qmd
-  section: "19.1 to 19.6, 20.6, 21.6, 22.6, 23.1 to 23.6"
+  section: "19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 20.6, 21.6, 22.6, 23.1, 23.2, 23.3, 23.4, 23.5, 23.6"
 ---
 # A day would be more convenient
 

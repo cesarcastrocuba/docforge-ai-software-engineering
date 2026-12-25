@@ -4,7 +4,7 @@ summary: An order assistant is protected by retries in three layers and by a gat
 source:
   title: AI Software Engineering Handbook
   url: https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch10-testing-and-evaluation-in-code.qmd
-  section: "9.1, 9.3, 9.6, 10.3 to 10.6"
+  section: "9.1, 9.3, 9.6, 10.3, 10.4, 10.5, 10.6"
 ---
 # Nobody had counted
 
