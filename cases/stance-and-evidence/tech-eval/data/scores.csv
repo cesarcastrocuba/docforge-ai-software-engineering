@@ -1,0 +1,6 @@
+criterion,group,weight,"Agent A, the present tool","Agent B, first in the public ranking","Agent C, runs at its provider"
+Solves our own tasks,Functional Suitability,30,4,4,4
+Control over rights and network,Security,25,5,5,2
+Effort to introduce and support,Maintainability,20,5,3,1
+Cost per solved task,Cost,15,4,2,5
+Time per task,Performance Efficiency,10,4,2,5

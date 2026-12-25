@@ -1,0 +1,39 @@
+# Figures the handbook does not give. Each one is illustrative; the reader should replace
+# it with a measured value of their own.
+case: stance-and-evidence
+assumptions:
+  - id: calendar
+    value: "Survey in June 2026, script running since February and found in October 2026; experiment with predictions in July and August; comparison of three agents from 2 to 27 November 2026; page in force on 6 November 2026; experiment with 212 tasks from 11 January to 5 March 2027, report on 9 April; slide and plan in May, question of the works council on 4 June, correction on 9 July 2027; calculation of partial refunds moved in April, changed on 14 June and repaired on 25 June 2027; repetition of the experiment in August 2027; last positions back in summer 2028"
+    used_in: [case, tech-eval, tech-standards, deck]
+    why: "The handbook gives durations, months such as February and May, and no years."
+    status: proposed
+  - id: candidates
+    value: "Three agents without names, their place in the public ranking, where they run and how they reach the model; two people used agent B until June; 38 licences and contract to December 2027; announced version of agent C for customers' containers; conditions for candidates"
+    used_in: [case, tech-eval, tech-standards]
+    why: "The handbook says that three agents were tested with 48 tasks and that the first of the public list came last, since 14 tasks concerned an internal framework."
+    status: proposed
+  - id: comparison
+    value: "Three attempts per task; solved runs 84, 75 and 87 of 144, then 100, 92 and 99; 42 runs with the framework; 16 tasks kept aside with 27 and 32 of 48, five of them with the framework (5 and 9 of 15); ranges from pairs of tasks; nine tasks judged by the business; changes written by agent A left out; 1.10, 2.90 and 0.85 euros for a run; 11, 26 and 9 minutes; three days for the two pages"
+    used_in: [tech-eval, deck]
+    why: "The handbook gives an improvement of 8 to 12 points for all three."
+    status: proposed
+  - id: scoring
+    value: "Criteria, weights, anchors, scores and sensitivity; 400 runs a week; 25 days at 640 euros for a change; 17 days and 1,400 euros for the evaluation; condition of ten points for 27 further days, met in February 2027 with 14 points and a range from 4 to 24 in 40 tasks; next steps with effort, owners and dates; risks; expiry on 30 September 2027"
+    used_in: [tech-eval]
+    why: "A technology evaluation needs them; the handbook gives none."
+    status: proposed
+  - id: standards
+    value: "The 25 standards with owners, status and review dates; 17 of them in the first version; new checks and the old ones beside them, two of them until 30 September; what each standard requires and who checks it; right of one engineer to pass the protection of branches, removed in October 2026; 23 places with plain numbers in six repositories; 20 attempts to get past the checks, 18 stopped; calls that move money without calculating, the search for three functions and the date of 17 September 2027; three known gaps with owners; licences for the other teams from the platform team; exemptions and their owners; way for urgent repairs; question about commits at night with the agreement of the works council on 14 July 2027; pilot for 400 changed lines; target of 85% who know the rules"
+    used_in: [case, tech-standards]
+    why: "The handbook gives the eight sentences, their support and the rewritten last one, and says that two other sentences had also been tied to places."
+    status: proposed
+  - id: deck
+    value: "Dates of report, slide and question; order of the arguments; proposal for the seven positions; five frameworks described; four of six repositories with fast tests, the others by 30 September 2027; trial of smaller changes in two teams; two weeks for a handover; raw data seen by two people and deleted on 30 April 2027; rule for the repetition"
+    used_in: [deck]
+    why: "The handbook gives the experiment, the 40%, the seven positions and the rules for reports."
+    status: proposed
+  - id: document-dates
+    value: "dates and versions in document control"
+    used_in: [tech-eval, tech-standards, deck]
+    why: "The handbook gives no dates; the documents are dated in the calendar above."
+    status: proposed

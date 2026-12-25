@@ -1,3 +1,42 @@
 # Sources the example documents cite with [@id]. One registry for the repository,
 # with ids prefixed by case.
-sources: []
+sources:
+  - id: sta-handbook-1-6
+    title: "AI Software Engineering Handbook, Section 1.6: Worked Example — Mapping AI in Five Checkout Teams"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch01-ai-software-engineering-foundations.qmd"
+  - id: sta-handbook-2-4
+    title: "AI Software Engineering Handbook, Section 2.4: How Coding Agents Work"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch02-how-models-and-coding-agents-behave.qmd"
+  - id: sta-handbook-2-5
+    title: "AI Software Engineering Handbook, Section 2.5: Benchmarks and Their Limits"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch02-how-models-and-coding-agents-behave.qmd"
+  - id: sta-handbook-2-6
+    title: "AI Software Engineering Handbook, Section 2.6: Worked Example — Predicting Where an Agent Will Fail"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch02-how-models-and-coding-agents-behave.qmd"
+  - id: sta-handbook-3-6
+    title: "AI Software Engineering Handbook, Section 3.6: Worked Example — An Internal Experiment on Pull Requests"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch03-what-the-evidence-says.qmd"
+  - id: sta-handbook-4-6
+    title: "AI Software Engineering Handbook, Section 4.6: Worked Example — The Retailer's Engineering AI Stance"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch04-principles-and-an-engineering-ai-stance.qmd"
+  - id: sta-assumptions
+    title: "Correct and incomplete: illustrative assumptions (cases/stance-and-evidence/assumptions.yaml)"
+    publisher: "DocForge AI software engineering examples"
+    date: "2026-12-24"
+  - id: sta-handbook-4-4
+    title: "AI Software Engineering Handbook, Section 4.4: Data, Licences and Confidentiality"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch04-principles-and-an-engineering-ai-stance.qmd"

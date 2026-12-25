@@ -27,12 +27,10 @@ pending:
     - module-dependencies
     - pyramid
     - state-machine
-    - stats
-    - steps
     - swimlane
     - timeline
     - units
     - value-stream
     - infra-model
-  styles: [classic, outline, cloud]
+  styles: [outline, cloud]
   icon_packs: [aws, azure, gcp, k8s]
