@@ -2,5 +2,5 @@ summary: "Code left a run through a host that was permitted. A threat model that
 section: "19.2, 19.4, 19.6"
 shows:
   - "An attack step by step, with what held and what did not"
-  - "Six safeguards, four of them open in a failure"
+  - "Safeguards, four of them open in a failure"
   - "Tests that contradicted the answers on paper"

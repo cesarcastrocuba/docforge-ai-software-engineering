@@ -87,7 +87,7 @@ Please do not ask when the three will catch up. They are finished for now. The t
 
 <!-- layout: content -->
 Kicker: What people say
-# 71% say that their work has become better, and we called the others
+# 71% say that their work has become better, and we called those who said worse
 
 ```diagram
 type: stats
@@ -122,7 +122,7 @@ Kicker: The money
 Source: [@ada-assumptions]
 
 Note:
-The total is from our books, the 95,000 are an estimate, and the lines are rounded. Accompanying cost less than planned, because the multipliers used less of their time than planned. Month seven was nearly all time, too. One thing is not in this table. The areas have spent about 295,000 euros of their own time on tests and on a second person for each module. What did we get? I can offer an estimate and not a proof. In the checkout, a lasting change became 21% cheaper after a year. If the 34 teams reach half of that, the second year pays for both. I would not put this figure into a plan yet, and I ask you not to do so either.
+The total is from our books, the 95,000 are an estimate, and the lines are rounded. Accompanying cost less than planned, because the multipliers used less of their time than planned. Month seven was nearly all time, too. One thing is not in this table. The areas have spent about 295,000 euros of their own time on tests and on a second person for each module, and operations about 100,000 on a fourth person for the platform. What did we get? I can offer an estimate and not a proof. In the checkout, a lasting change became 21% cheaper after a year. If the 34 teams reach half of that, the second year pays for both. I would not put this figure into a plan yet, and I ask you not to do so either.
 
 ---
 
@@ -174,7 +174,7 @@ Kicker: The decision
 Source: [@ada-assumptions]
 
 Note:
-If you say no, I expect the gain to shrink, and I cannot say how much. Until June, models and platform cost about 240,000 euros, and the areas have agreed to pay them. With the practice, 2030 costs about 1.2 million euros in all, and I ask you for 380,000 of them. The 290,000 euros are for the half year after that, with all 34 teams at work. The 90,000 euros pay for two engineers, half of their time, until August. They accompany teams and test new versions. You can decide on each point by itself. If you strike one, please strike the money for people and not the practice. The practice is not in the 380,000. It is working time of the areas: 282 engineers, 24 hours a year each. I say it here so that nobody finds it later. The third point needs your support. In the checkout, somebody once made the number of runs a goal. The runs rose by 210% and the merged changes by 3%. If one of you wants to know whether an area uses agents enough, please ask what has become better there. I will answer that gladly. We make no figures about persons. The record of runs knows who started them, for security only, and the agreement with the works council forbids any other use.
+If you say no, I expect the gain to shrink, and I cannot say how much. Until June, models and platform cost about 240,000 euros, and the areas have agreed to pay them. The practice costs 550,000, the multipliers about 230,000 with half of last year's hours, and the fourth person of the platform 135,000. Together, 2030 costs about 1.5 million euros, and I ask you for 380,000 of them. The 290,000 euros are for the half year after that, with all 34 teams at work. The 90,000 euros pay for two engineers, half of their time, until August. They accompany teams and test new versions. You can decide on each point by itself. If you strike one, please strike the money for people and not the practice. The practice is not in the 380,000. It is working time of the areas: 282 engineers, 24 hours a year each. I say it here so that nobody finds it later. The third point needs your support. In the checkout, somebody once made the number of runs a goal. The runs rose by 210% and the merged changes by 3%. If one of you wants to know whether an area uses agents enough, please ask what has become better there. I will answer that gladly. We make no figures about persons. The record of runs knows who started them, for security only, and the agreement with the works council forbids any other use.
 
 ---
 

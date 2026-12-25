@@ -122,7 +122,7 @@ Each line is a night, a weekend or a quarter that the 34 teams need not repeat.
 
 : Plateaus [@ada-handbook-23-6] {#tbl-plateaus}
 
-**In every wave, a team enters stage two when two things are true:** its tests run without help, and two people can explain each module that agents change. The 21 teams without such tests begin with them (WP-12, WP-14): one person for four weeks in each team. In 15 teams, a second person learns each module (WP-13, WP-15): seven teams before June and eight before September, two days for each, on average for four modules. This is working time of their own areas, about 220,000 and 75,000 euros. It is not in the 900,000, and the board knows this [@ada-assumptions].
+**In every wave, a team enters stage two when two things are true:** its tests run without help, and two people can explain each module that agents change. The 21 teams without such tests begin with them (WP-12, WP-14): one person for four weeks in each team. In 15 teams, a second person learns each module (WP-13, WP-15, WP-16): two teams before March, five before June and eight before September, two days for each, on average for four modules. This is working time of their own areas, about 220,000 and 75,000 euros. It is not in the 900,000, and the board knows this [@ada-assumptions].
 
 **A condition that is not met moves the wave and does not count as a delay.** This sentence was the hardest one to get through the board.
 
@@ -151,6 +151,8 @@ After three weeks, a multiplier in the merchandise team laid two runs beside eac
 
 The new version was better. It took one of our sentences more literally: "Leave the code cleaner than you found it." With four altered lines, the share of rejected changes fell to 14% [@ada-handbook-23-6].
 
+**The eight new teams get two more weeks** of company, from 20 to 31 August. The six engineers have no wave then, and the cost is part of the 95,000 euros.
+
 **Our conditions had not helped.** The failure rate was unchanged, because the reviews had stopped the bad changes. The platform bore the load. The community was active, and it discussed the wrong question. We had asked of each wave whether the teams were ready. We had not asked whether the ground would stay where it was.
 
 | New condition for every wave | What we do |
@@ -158,6 +160,7 @@ The new version was better. It took one of our sentences more literally: "Leave 
 | Every version of models and tools is fixed in one place | The gateway accepts only exact versions, from 17 August. The systems for customers have done this since 2027. A check in the pipeline refuses "latest" |
 | A new version runs through 60 tasks, then two teams, then everybody | The platform team decides after each step and sends a message two days in advance |
 | Ten of these tasks run every morning with the fixed version | Providers also change things under the same name. Failed tasks run three times more. If the fall is confirmed, all teams go to the last good version or to the second model |
+| Every fixed version has a date on which it ends | One person and a deputy in the AI platform team read what providers announce, and the date stands in the list of the gateway |
 | Rejected changes above 25% for a week | Somebody compares two runs before anybody changes an instruction |
 
 : Added on 10 August [@ada-handbook-23-6]; the limit of 25% is ours [@ada-assumptions] {#tbl-new}
@@ -187,10 +190,10 @@ Almost half is for the time of people. Of the 130,000 euros for the platform, 95
 | Risk | What we do | What would tell us |
 | :--- | :--- | :--- |
 | The six engineers are missing in the checkout | At most three at the same time from one team | Lead time of the checkout |
-| Three people run a platform for 39 teams instead of five | Each area names who comes when its stop is pressed; a fourth person comes from operations in April, and operations pays for them | Requests older than five days |
+| Three people run a platform for 39 teams instead of five | Each area names who comes when its stop is pressed; a fourth person comes from operations in April, and operations pays for them, about 100,000 euros outside this budget | Requests older than five days |
 | Tests in 21 teams are too slow or missing | They begin with tests, and an agent helps with these | Share of runs that a team can check itself |
 | Confidence after month seven | A visit and an apology for the two teams that went back | Do they ask for a new date? |
-| A provider ends a version | A second model is tested each quarter | Morning tasks |
+| A provider ends a version | A second model is tested each quarter | The date in the list of the gateway |
 | Wave 3 starts later and ends against the freeze | Two weeks later, on 17 September; ends on 9 November | A team that is not ready waits until February |
 
 : Risks [@ada-handbook-23-6] [@ada-assumptions] {#tbl-risks}

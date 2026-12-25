@@ -67,7 +67,7 @@ After the first year with agents, each team had its own set-up. Our standard had
 
 # Principles Applied {#sec-principles_applied}
 
-1. **Nothing worth stealing.** No permanent secret is in an environment. A token lives for an hour at most [@ada-handbook-19-2]. One token is in the environment, for source control, since the tools there need it. The broker keeps all others. It adds them to the requests of a run on their way to the gateway, the register and the catalogue.
+1. **Nothing worth stealing.** No permanent secret is in an environment. A token lives for an hour at most [@ada-handbook-19-2]. One token is in the environment, for source control, since the tools there need it. The broker keeps all others. It hands them to the gateway, the register and the catalogue for each run, and the run itself never sees them. @fig-overview shows this for the gateway only.
 2. **A safeguard that fails, fails closed.** If it cannot answer, the run stops and says why. This principle was added on 28 April.
 3. **What happens is written down elsewhere.** An agent cannot change its own record [@ada-handbook-19-5].
 4. **The proper way is the quickest.** If it is not, people find another one, and they are right.
@@ -97,6 +97,7 @@ elements:
 relations:
   - {from: eng, to: broker, label: "Starts", technology: HTTPS}
   - {from: broker, to: env, label: "Creates, gives token", technology: HTTPS}
+  - {from: broker, to: gateway, label: "Adds credential", technology: HTTPS}
   - {from: env, to: gateway, label: "Asks", technology: HTTPS}
   - {from: env, to: cat, label: "Looks up", technology: HTTPS}
   - {from: env, to: reg, label: "Gets packages", technology: HTTPS}
@@ -116,7 +117,8 @@ This table did not exist in version 1.0. An incident in March wrote it.
 | Environments | No unattended run starts. People work on their own computers, with the same image | Everybody | Twice a year |
 | Broker | No run starts; running ones lose models, packages and tools at once, and the token for source control within an hour | Everybody | Monthly, together with the stop |
 | Register | The build fails and names the reason. **Never another source** | The run | Both are blocked for a test run each month, and the build must fail. One is switched off each quarter |
-| Network proxy | No way out | The run | Monthly |
+| Image | An unsigned image, or one older than two days, is not started by the broker | Platform team | Monthly |
+| Network proxy | No way out. The network of our cloud account permits only the blocks, whatever an image says | The run | Monthly |
 | Model gateway | The run waits for ten minutes and ends | The run | With the exercises of the gateway |
 | Catalogue | The run gets no tool that is not in its own repository | The run | Monthly |
 | Record of runs | No new run starts, and running ones are held after five minutes | On-call service | Monthly |
@@ -158,6 +160,7 @@ The register is the block at which it happened. In the seventh week, it was slow
 | Start until ready for work | 11 minutes | 40 seconds | 60 seconds |
 | Runs failed because of the environment | 34% | 6% | 5% |
 | Valid permanent secrets in reach, on the platform | 61 on ten computers | 0 | 0 |
+| Valid permanent secrets on computers of engineers | 61 on ten computers | Not measured again; survey in July | 0 |
 | Share of runs on the platform | none | 87% | 90% |
 | Cost of environments in a month | Unknown | 3,900 euros | 5,000 euros at most |
 
@@ -171,7 +174,7 @@ The register is the block at which it happened. In the seventh week, it was slow
 
 | Variation | When | Condition |
 | :--- | :--- | :--- |
-| Reading from nine repositories instead of one | Changes across repositories | Named in the task; still writing to one |
+| Reading from more than one repository | Changes across repositories | Each one named in the task, nine at most; still writing to one |
 | Run without a way to the network | The task is to read text of outsiders, such as their issues | It reaches the model through the gateway and returns text, which a person reads. No token, no push |
 | Longer runs, up to four hours | Migrations | A new token each hour; a named person |
 | Special hardware | Payment terminals | Own environment, same broker |

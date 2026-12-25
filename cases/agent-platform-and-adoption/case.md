@@ -115,6 +115,7 @@ illustrative; `assumptions.yaml` lists them.
 - **14 March 2028.** An agent installs a package that is two days old. Two repositories are presumably
   copied *(handbook 19.6; day assumed)*.
 - **30 June 2028.** 87% of the runs take place on the platform, and no permanent secret is in reach
+  there
   *(handbook 19.6; day assumed)*.
 - **9 July 2029.** The provider of the model sets a new version as its default. For three weeks, 22
   teams look for the fault in themselves *(handbook 23.6; year assumed)*.

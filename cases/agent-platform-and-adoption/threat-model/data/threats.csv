@@ -1,8 +1,8 @@
 id,element,stride,title,likelihood,impact,mitigation,status,residual
 T-01,register,T,A package whose maintainer was taken over is installed in a run,high,high,Packages wait for 30 days; versions pinned with a checksum; installation scripts off; no other source when the register fails; a security fix may come earlier if two people release it,mitigated,medium
-T-02,image,T,A setting in the image opens a way that the lists do not know,high,high,Second person for changes to network and packages; settings for a day carry a date and break the build after it,mitigated,low
+T-02,image,T,A setting in the image opens a way that the lists do not know,high,high,Second person for changes to network and packages; settings for a day carry a date and break the build after it; the network permits only the blocks,mitigated,medium
 T-03,env,I,A run sends code out through a host that is permitted,medium,high,Hosts permitted by direction; upload to a register refused; alarm on each upload and each refused host; names looked up only by the proxy; proxy accepts only our organization at the source control,mitigated,medium
-T-04,broker,E,A stolen token is used from outside,medium,medium,One hour; writing to one repository; tokens accepted only from addresses of the platform,mitigated,low
+T-04,broker,E,A stolen token is used from outside,medium,medium,One hour; writing to one repository; reading one unless the task names others; tokens accepted only from addresses of the platform,mitigated,low
 T-05,broker,D,The broker fails and nobody can withdraw rights,low,high,Tokens end by themselves; the account at the provider is blocked by hand; exercise twice a year,mitigated,low
 T-06,env,T,Foreign text in an issue or readme gives the agent another task,high,medium,Runs whose task is text of outsiders have no token and no push; commissions only from team members; lists limit all other runs,mitigated,medium
 T-07,scm,E,An agent changes the rules that check it,medium,high,Pipeline and rule files need named people; checks run from the main branch,mitigated,low
@@ -14,3 +14,4 @@ T-12,scm,T,A harmful change of an agent is merged because its reviewer overlooks
 T-13,build,T,A component with malicious code enters the image and so reaches every run,low,high,Own list of hosts for the build; components pinned with a checksum and older than 30 days; image signed; yesterday's image kept,mitigated,medium
 T-14,env,T,The answer of a tool contains an instruction,medium,medium,Tools only from the catalogue; owner and check for each; reading tools without any right to write,mitigated,medium
 T-15,record,I,The names in the record are used to compare people,medium,medium,Only the platform team and the on-call service read them; provisional agreement; a separate store for names is being built,mitigated,medium
+T-16,env,D,A run repeats itself and uses up the budget or the environments,medium,medium,Limits of time and money for each run; budget for each team; alarm at half of the budget,mitigated,low

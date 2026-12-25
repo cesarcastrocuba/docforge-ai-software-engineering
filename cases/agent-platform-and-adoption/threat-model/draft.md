@@ -1,6 +1,6 @@
 ---
 title: "Threat Model: The Agent Platform"
-subtitle: "We said that almost every safeguard had held. Four of six were open"
+subtitle: "We said that almost every safeguard had held. Four were open"
 doc_type: "threat-model"
 system: "Agent platform of the checkout"
 version: "1.1.0"
@@ -27,7 +27,7 @@ document_control:
     - version: "1.1.0"
       date: "2028-04-28"
       author: "Security engineer for the platform"
-      changes: "After the incident of 14 March: T-02 and T-11 to T-15 added; T-01 and T-03 described anew; each safeguard with its behaviour in a failure"
+      changes: "After the incident of 14 March: T-02 and T-11 to T-16 added; T-01 and T-03 described anew; each safeguard with its behaviour in a failure"
 ---
 
 # Scope and Assets {#sec-scope_and_assets}
@@ -86,14 +86,14 @@ relations:
   - {from: record, to: oncall, label: "Alarm"}
 ```
 
-@fig-dfd shows the ways as they are meant to be. From 3 to 14 March, there was one more, from the environment straight to the public register. No diagram showed it. Code, answers and the catalogue of tools come back on the same ways and are left out. The case that an engineer runs an agent's branch on their own computer stays in the older model. So does a model endpoint that has been taken over and proposes harmful code: its residual risk is medium there, and T-12 is our last defence against it.
+@fig-dfd shows the ways as they are meant to be. From 3 to 14 March, there was one more, from the environment straight to the public register. No diagram showed it. Code, answers and the catalogue of tools come back on the same ways and are left out, and so are the credentials that the broker hands to the gateway and the register. The case that an engineer runs an agent's branch on their own computer stays in the older model. So does a model endpoint that has been taken over and proposes harmful code: its residual risk is medium there, and T-12 is our last defence against it.
 
 # Trust Boundaries {#sec-trust_boundaries}
 
 | Boundary | What crosses it | What must hold |
 | :--- | :--- | :--- |
 | Person to platform | A task | The person is known, and the kind of task decides on the rights |
-| Platform to environment | Token, image | One hour, writing to one repository; image signed |
+| Platform to environment | Token, image | One hour; writing to one repository, reading one unless the task names others; image signed |
 | Environment to anywhere | Packages, prompts, code | Only through a block that can say no, and each direction separately |
 | Branch to main branch | A change | A person who has not commissioned it |
 
@@ -101,7 +101,7 @@ relations:
 
 # Threats {#sec-threats}
 
-Fifteen threats, in order of their risk. T-02 describes what we did to ourselves. T-11 to T-15 are new as well: the incident made us ask what else we had taken for granted. T-01 and T-03 stood in version 1.0 with a likelihood of "medium" and "low".
+Sixteen threats, in order of their risk. T-02 describes what we did to ourselves. T-11 to T-16 are new as well: the incident made us ask what else we had taken for granted. T-01 and T-03 stood in version 1.0 with a likelihood of "medium" and "low".
 
 <!-- threat-table -->
 
@@ -132,7 +132,8 @@ The attacker needed both halves of @fig-attack. On 14 March, both were there [@a
 | :--- | :--- | :--- | :--- |
 | 10:09 | The internal register is slow. After five seconds, the public one answers | One source of packages | **No. We had switched it off on 3 March** |
 | 10:11 | A package that is two days old is installed and runs a script | Waiting time, pinned versions | No. It applied only to the internal register |
-| 10:11 | The script looks for credentials and finds one token | No permanent secrets | Yes. The token could read nine repositories |
+| 10:11 | The script looks for credentials and finds one token | No permanent secrets | Yes. One token for an hour, nothing permanent |
+| 10:11 | The token can read nine repositories, for a small tool for test reports | Rights by kind of task | **No. Nine were the default for reading** |
 | 10:12 | It sends to an unknown address | List of hosts | Yes. Refused |
 | 10:13 | It uploads a new package to the public register | List of hosts | **No. The host was permitted, for the image build** |
 | 10:14 | "Upload from an agent environment" | Alarm | Yes. It had never been triggered before |
@@ -158,12 +159,13 @@ In version 1.0, each safeguard had a purpose. Now it also has an answer to the q
 | List of hosts | Closed | Closed |
 | Waiting time for packages | **Open:** only one of two sources knew it | Closed: there is one source |
 | Pinned versions | **Open:** a warning | Closed: the build breaks |
+| Signature and age of the image | Closed for the signature; age was not checked | Closed: the broker does not start it |
 | Record | **Open:** runs went on without it | Closed: running runs are held after five minutes |
 | Token | Closed: it ends | Closed: it ends |
 
 : Open or closed [@ada-handbook-19-6] [@ada-assumptions] {#tbl-open}
 
-**Four of six were open.** Three of them met on 14 March. We found the fourth, the record, only when we asked the question for each line. And the list of hosts was closed on paper: in three repositories, the test of 26 April found a way around it.
+**Four were open.** Three of them met on 14 March. We found the fourth, the record, only when we asked the question for each line. And the list of hosts was closed on paper: in three repositories, the test of 26 April found a way around it.
 
 ## What it costs to be closed {#sec-closed}
 
@@ -173,6 +175,7 @@ If the register fails, 40 repositories cannot build. This is why it received a s
 
 | Threat | Residual | Why it remains | Accepted by |
 | :--- | :--- | :--- | :--- |
+| T-02 | Medium | Three repositories found a way in April. The new block has to prove itself in October | Security lead, until 28 October |
 | T-01 | Medium | A security fix may come before 30 days, and an attacker could disguise a package as one | Security lead, until 28 October |
 | T-03 | Medium | Code must leave the environment, because this is the purpose of a run. The proxy sees where it goes and not what it is | Security lead, until 28 October |
 | T-06 | Medium | A run whose task is foreign text has no token. But every run reads the texts in its packages, and it has one. Persuasion is possible there, and the lists limit what it can do | Security lead, until 28 October |
@@ -198,7 +201,8 @@ If the register fails, 40 repositories cannot build. This is why it received a s
 | Upload from an environment to the public register | 12 April | Refused; alarm after 40 seconds |
 | Stop for one repository, pressed by an engineer of the ordering team | 19 April | Tokens withdrawn after 20 seconds, all runs ended after 50 |
 | Harmless package with an installation script | 19 April | Not installed: too new. After an exception: installed, script not run |
-| Proxy switched off | 26 April | Runs in three of the 40 repositories still found a way, through an old image. Repaired on the same day |
+| Proxy switched off | 26 April | Runs in three of the 40 repositories still found a way, through an old image. Since then, the network of the cloud account permits only the blocks, and the broker refuses images older than two days |
+| Reading a repository that the task does not name | 26 April | Refused |
 
 : Tests since the incident [@ada-assumptions] {#tbl-tests}
 
