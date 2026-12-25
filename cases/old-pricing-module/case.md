@@ -4,7 +4,7 @@ summary: A pricing module of 2006 has to be replaced before its support ends. On
 source:
   title: AI Software Engineering Handbook
   url: https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch18-modernizing-legacy-systems-with-agents.qmd
-  section: "16.4, 16.6, 17.6, 18.1 to 18.6"
+  section: "16.4, 16.6, 17.6, 18.1, 18.2, 18.3, 18.4, 18.5, 18.6"
 ---
 # Very likely dead
 
