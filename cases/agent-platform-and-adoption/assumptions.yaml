@@ -1,0 +1,29 @@
+# Figures the handbook does not give. Each one is illustrative; the reader should replace
+# it with a measured value of their own.
+case: agent-platform-and-adoption
+assumptions:
+  - id: calendar
+    value: "Platform built from 17 January to 31 March 2028, first eight repositories in February, last ones in April; second source from 3 to 14 March 2028; threat model of 4 February and 28 April; figures of 30 June 2028; agreement with the works council on 30 June 2028; plan of 1 December 2028; adoption from January to December 2029; wave 1 from March to May, wave 2 from 4 June, eight teams from 9 July, wave 3 from 17 September to 9 November; board on 18 January 2030"
+    used_in: [case, reference-arch, threat-model, roadmap, deck]
+    why: "The handbook gives months and durations, and no years."
+    status: proposed
+  - id: platform
+    value: "Behaviour of the blocks in a failure and their tests; names and owners of the building blocks; a second token for one run in 25; goals of 60 seconds, 5%, 90% and 5,000 euros; half of the failed runs wait for a database, three in a hundred avoid the platform; variations with runs of four hours and special hardware; record kept for 12 months; provisional agreement on the names in the record; approval of models by name, with an owner and no date; one token in the environment; release of security fixes by two people within four hours; figures measured again in October with 84%, 5% and 4,100 euros; nine credentials found in July and withdrawn; three repositories at most for reading; separate store for names; build of the image in a failure; settings for a day with a date, two of them on 7 July; no records before the platform"
+    used_in: [case, reference-arch]
+    why: "The handbook gives the blocks, four measures and the decisions, and no goals."
+    status: proposed
+  - id: incident
+    value: "Times of 14 March; four safeguards that were open in a failure; two hours a year without builds at 6,000 euros; decision of 24 March on the price logic; tests of 12, 19, 26 and 27 April with their results; three repositories that still found a way; assets, ratings and residual ratings; nightly comparison of settings; older threat model that was not read again; package loaded eleven times and removed; names looked up by the proxy; nine repositories as the default for reading; block in the network of the cloud account since April; monthly tests; tokens withdrawn by hand"
+    used_in: [threat-model]
+    why: "The handbook gives the order of events, 37 minutes, 25 minutes, three hours and 14 runs."
+    status: proposed
+  - id: adoption
+    value: "Answers of the 34 teams to three questions; four rules until the platform comes; result of wave 1 with 4.1 and 4.0%; one team that stays at stage one; split of the budget and of the spending; limit of 25% for rejected changes; repetitions, way back, dates of an end and check in the pipeline; gateway with exact versions from 17 August; state of the teams on 10 August; threat model 1.2 and renewed acceptance; risks; two people for each module at the 29 teams; 3.6 for the understanding of the code; 18% without a change and 26 calls; reasons of those who were called; the two teams that went back; 380,000 euros for the second year and their split; 550,000 euros of working time for practice, at the hourly rate of Section 22.6; two groups in wave 2; tests in 21 teams, one person for four weeks each, 220,000 euros; a second person for modules in 15 teams, 75,000 euros; models and platform for half a year, 240,000 euros until June; 95,000 euros for environments at half the use of the checkout; a fourth person for the platform, 100,000 euros in 2029 and 135,000 in 2030; multipliers with a twentieth of their time, 230,000 euros; estimates of 3.0 and 1.5 million euros from Section 21.6 by number of engineers; three conditions for the money in June; use of the other 35,000 euros; two more weeks for eight teams; platform paid until 30 June 2030; rework in waves 1 and 2"
+    used_in: [roadmap, deck]
+    why: "The handbook gives the waves, their conditions, the total and the results after twelve months."
+    status: proposed
+  - id: document-dates
+    value: "dates and versions in document control"
+    used_in: [reference-arch, threat-model, roadmap, deck]
+    why: "The handbook gives no dates; the documents are dated in the calendar above."
+    status: proposed

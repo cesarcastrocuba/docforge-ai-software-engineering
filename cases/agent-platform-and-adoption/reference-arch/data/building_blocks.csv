@@ -1,0 +1,19 @@
+id,name,kind,domain,realises,description,standard,lifecycle,owner
+ABB-01,Environment for a run,abb,technology,,"Isolated place for one run that ends with it",,current,Platform team
+ABB-02,Identity and broker,abb,technology,,"Gives a run what its kind of task needs, for an hour at most",,current,Platform team
+ABB-03,Way to the network,abb,technology,,"List of hosts, by direction and by user",,current,Platform team
+ABB-04,Source of packages,abb,technology,,"Passes on what is known and old enough",,current,Platform team
+ABB-05,Access to models,abb,application,,"One address, a list of approved names of models, a budget for each team",,current,Platform team
+ABB-06,Catalogue of tools and knowledge,abb,application,,"What an agent may use and may ask",,current,Platform team
+ABB-07,Record of runs,abb,data,,"Who, what, with which versions, at what cost; outside the environment",,current,Platform team
+ABB-08,Stop,abb,business,,"Ends one run, one repository, one kind or everything",,current,On-call service
+SBB-01,Environments of a provider in our own cloud account,sbb,technology,ABB-01,"Bought; ready in 40 seconds",Container,current,Platform team
+SBB-02,One image for each kind of repository,sbb,technology,ABB-01,"Rebuilt daily and signed; also used on the computers of engineers",OCI image,current,Platform team
+SBB-03,Token broker,sbb,technology,ABB-02,"Own code; gives a token for source control and adds every other credential itself",OpenID Connect,current,Platform team
+SBB-04,Network proxy,sbb,technology,ABB-03,"Separate lists for image build and for agents; reading and writing separately",HTTPS,current,Platform team
+SBB-05,Internal register with two instances,sbb,technology,ABB-04,"No way around it; packages wait for 30 days, except released security fixes",Checksums,current,Platform team
+SBB-06,Model gateway of the company,sbb,application,ABB-05,"Shared with the systems for customers",HTTPS,current,AI platform team
+SBB-07,Tool list in the repository,sbb,application,ABB-06,"Purpose, data, read or write, owner, date of the check",Model Context Protocol,current,Platform team
+SBB-08,Service catalogue,sbb,application,ABB-06,"Who owns what, and what depends on what",,current,Platform team
+SBB-09,Record store with rules for alarms,sbb,data,ABB-07,"Kept for 12 months, as for the background agent; no contents of prompts",OpenTelemetry,current,Platform team
+SBB-10,Stop switch,sbb,business,ABB-08,"Withdraws tokens first, then ends environments, prevents new starts and holds open pull requests of the runs",,current,On-call service

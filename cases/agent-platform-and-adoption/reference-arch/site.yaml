@@ -1,0 +1,6 @@
+summary: "One place for the coding agents of 40 repositories, in eight blocks that a team of three can run, with what each does when it fails."
+section: "19.1 to 19.6"
+shows:
+  - "One run and the ways out of its environment"
+  - "What each block does when it does not answer"
+  - "Two goals that are missed, and why"

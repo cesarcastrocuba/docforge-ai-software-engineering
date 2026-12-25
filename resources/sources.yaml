@@ -231,3 +231,57 @@ sources:
     title: "Very likely dead: illustrative assumptions (cases/old-pricing-module/assumptions.yaml)"
     publisher: "DocForge AI software engineering examples"
     date: "2026-12-24"
+  - id: ada-handbook-19-2
+    title: "AI Software Engineering Handbook, Section 19.2: Credentials and Permissions for Coding Agents"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch19-the-developer-platform-for-agents.qmd"
+  - id: ada-handbook-19-4
+    title: "AI Software Engineering Handbook, Section 19.4: Supply Chain Controls for Agents"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch19-the-developer-platform-for-agents.qmd"
+  - id: ada-handbook-19-5
+    title: "AI Software Engineering Handbook, Section 19.5: Observability and Cost of Coding Agents"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch19-the-developer-platform-for-agents.qmd"
+  - id: ada-handbook-19-6
+    title: "AI Software Engineering Handbook, Section 19.6: Worked Example — A Platform for Forty Repositories"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch19-the-developer-platform-for-agents.qmd"
+  - id: ada-handbook-20-6
+    title: "AI Software Engineering Handbook, Section 20.6: Worked Example — A Parallel Dependency Upgrade"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch20-multi-agent-development-workflows.qmd"
+  - id: ada-handbook-21-6
+    title: "AI Software Engineering Handbook, Section 21.6: Worked Example — A Dashboard for Five Teams"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch21-measuring-impact-and-economics.qmd"
+  - id: ada-handbook-22-6
+    title: "AI Software Engineering Handbook, Section 22.6: Worked Example — Growing Engineers in the Checkout Teams"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch22-teams-skills-and-careers.qmd"
+  - id: ada-handbook-23-1
+    title: "AI Software Engineering Handbook, Section 23.1: Adoption Stages"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch23-adopting-and-evolving-the-practice.qmd"
+  - id: ada-handbook-23-3
+    title: "AI Software Engineering Handbook, Section 23.3: Policies and Guardrails That Evolve"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch23-adopting-and-evolving-the-practice.qmd"
+  - id: ada-handbook-23-6
+    title: "AI Software Engineering Handbook, Section 23.6: Worked Example — A Twelve-Month Adoption Plan"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch23-adopting-and-evolving-the-practice.qmd"
+  - id: ada-assumptions
+    title: "A day would be more convenient: illustrative assumptions (cases/agent-platform-and-adoption/assumptions.yaml)"
+    publisher: "DocForge AI software engineering examples"
+    date: "2026-12-24"
