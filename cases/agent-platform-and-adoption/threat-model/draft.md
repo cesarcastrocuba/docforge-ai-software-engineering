@@ -115,18 +115,16 @@ Seventeen threats, in order of their risk. T-02 describes what we did to ourselv
 type: attack-tree
 id: fig-attack
 title: "Get the price logic out of a run"
-alt: "Attack tree. The goal is to get code out of a run. One needs a foothold in the environment and a way out. The foothold can be a package with an installation script, which now meets waiting time and scripts that are off, foreign text that instructs the agent, which meets few rights, a component in the image or the answer of a tool. The way out can be an unknown host, which meets the list of hosts, an upload to a permitted register, which now meets lists by direction, names that are looked up, which meet a service for internal names only, or a push to another organization, which meets the proxy."
+alt: "Attack tree. The goal is to get code out of a run. One needs a foothold in the environment and a way out. The foothold can be a package with an installation script, which now meets waiting time and scripts that are off, foreign text or the answer of a tool that instructs the agent, which meets few rights, or a component in the image. The way out can be an unknown host, which meets the list of hosts, an upload to a permitted register, which now meets lists by direction, or a push to another organization, which meets the proxy."
 nodes:
   - {id: goal, label: "Get code out of a run", gate: and}
   - {id: foot, label: "Get into the environment", parent: goal}
   - {id: out, label: "Find a way out", parent: goal}
   - {id: pkg, label: "Package with an installation script", parent: foot, feasibility: high, mitigations: ["30 days; scripts off; no second source"]}
-  - {id: text, label: "Foreign text instructs the agent", parent: foot, feasibility: high, mitigations: ["Few rights; lists; own runs for foreign text"]}
+  - {id: text, label: "Text or answer of a tool instructs", parent: foot, feasibility: high, mitigations: ["Few rights; lists; catalogue"]}
   - {id: comp, label: "Component in the image", parent: foot, feasibility: low, mitigations: ["Pinned, 30 days, signed"]}
-  - {id: tool, label: "Answer of a tool", parent: foot, feasibility: medium, mitigations: ["Catalogue with owners"]}
-  - {id: host, label: "Send to an unknown host", parent: out, feasibility: high, mitigations: ["List of hosts"]}
+  - {id: host, label: "Unknown host, or looking up its name", parent: out, feasibility: high, mitigations: ["Lists; names only by the proxy"]}
   - {id: upload, label: "Upload to a permitted register", parent: out, feasibility: medium, mitigations: ["Lists by direction; alarm"]}
-  - {id: dns, label: "Send in names that are looked up", parent: out, feasibility: medium, mitigations: ["Only internal names; proxy looks up"]}
   - {id: push, label: "Push to a foreign organization", parent: out, feasibility: medium, mitigations: ["Proxy knows our organization"]}
 ```
 
