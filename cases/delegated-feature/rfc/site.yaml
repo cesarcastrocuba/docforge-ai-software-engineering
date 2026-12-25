@@ -1,0 +1,6 @@
+summary: "Four pages on behaviour with 22 numbered rules, three tables of examples and nine questions, written for a store manager and for coding agents."
+section: "12.1 to 12.6"
+shows:
+  - "A specification that the business can check and agents can build from"
+  - "17 tasks, each with the rules it fulfils and the check that proves it"
+  - "A text as it was approved, with a gap that its reader may look for"

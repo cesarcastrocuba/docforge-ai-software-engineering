@@ -1,0 +1,13 @@
+id,action,type,priority,owner,due,status,ticket
+SC-01,"Supply regional holidays and planned closures for all stores from the store service. Verified by the calendars of all regions and a confirmation from each store. An alarm comes when fewer than 30 confirmed days are left",prevent,p0,Store organization,2028-09-28,done,SDC-61
+SC-02,"Answer open or closed or unknown for each store and date, and offer nothing for unknown. Verified by a normal day, a holiday taken out on purpose and a week of closure",prevent,p0,Store service team and ordering team,2028-09-28,done,SDC-62
+SC-03,"Send the message that an order is ready only after an employee has scanned it as ready. Verified by an order that nobody prepares and by one that is ready on the evening before",prevent,p0,Ordering team,2028-10-06,done,SDC-63
+SC-04,"List the assumptions of the agent in each pull request, where a person approves each one or passes it on. Verified by a sample of ten changes",prevent,p1,Checkout architect,2028-10-13,done,SDC-64
+SC-05,"Ask an agent what a specification does not say before anybody approves it. Verified with old texts whose gaps are known",prevent,p1,Product owner of the order process,2028-10-13,done,SDC-65
+SC-06,"Call the ordering team if three stores of a region have not begun an order for today 30 minutes after opening. Verified with three devices switched off and by an evening without an alarm",detect,p1,Fulfilment team,2028-10-27,done,SDC-66
+SC-07,"Give the contact centre one button for a closed store. Two reports from one region within an hour call the ordering team. Ten calls a week about orders that were not ready go to the product owner. Verified by an exercise",detect,p1,Head of the contact centre,2028-10-20,done,SDC-67
+SC-08,"Search the three repositories for comments with assume or assumption and decide on each place. Verified by the list with decisions",process,p1,Checkout architect,2028-10-20,done,SDC-68
+SC-09,"Stop the messages of a store together with its offers and tell its customers with open orders within 15 minutes. Verified by an exercise in one store",mitigate,p0,Ordering team,2028-10-13,done,SDC-69
+SC-10,"Give the devices a button for a day on which the store is closed. It pauses the store for this day and tells the customers. Verified in two stores with an invented day",detect,p1,Fulfilment team,2028-10-27,done,SDC-70
+SC-11,"List all sources outside the feature with a rule for no entry and one for no answer. Verified by switching off each source in the test environment",prevent,p1,Checkout architect,2028-11-03,done,SDC-71
+SC-12,"Let each store confirm its days until the end of 2029 with planned closures. Verified by 180 confirmations",prevent,p1,Store organization,2028-10-27,done,SDC-72

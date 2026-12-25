@@ -148,3 +148,42 @@ sources:
     title: "Nobody had counted: illustrative assumptions (cases/evaluation-gate/assumptions.yaml)"
     publisher: "DocForge AI software engineering examples"
     date: "2026-12-24"
+  - id: del-handbook-11-6
+    title: "AI Software Engineering Handbook, Section 11.6: Worked Example — Choosing Modes for a Sprint"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch11-from-assistance-to-delegation.qmd"
+  - id: del-handbook-12-3
+    title: "AI Software Engineering Handbook, Section 12.3: Writing Specifications Agents Can Use"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch12-specification-driven-development.qmd"
+  - id: del-handbook-12-4
+    title: "AI Software Engineering Handbook, Section 12.4: Keeping Specification and Code Aligned"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch12-specification-driven-development.qmd"
+  - id: del-handbook-12-6
+    title: "AI Software Engineering Handbook, Section 12.6: Worked Example — Specifying Click and Collect Changes"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch12-specification-driven-development.qmd"
+  - id: del-handbook-13-6
+    title: "AI Software Engineering Handbook, Section 13.6: Worked Example — An AGENTS.md That Works"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch13-context-engineering-for-codebases.qmd"
+  - id: del-handbook-14-6
+    title: "AI Software Engineering Handbook, Section 14.6: Worked Example — Verifying a Generated Discount Engine"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch14-verification-first-development.qmd"
+  - id: del-handbook-15-6
+    title: "AI Software Engineering Handbook, Section 15.6: Worked Example — A Review Policy by Risk"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch15-code-review-and-ownership-of-generated-code.qmd"
+  - id: del-assumptions
+    title: "Nobody heard what was missing: illustrative assumptions (cases/delegated-feature/assumptions.yaml)"
+    publisher: "DocForge AI software engineering examples"
+    date: "2026-12-24"

@@ -1,0 +1,16 @@
+time,event,source
+2028-06-12T10:00:00+02:00,A store manager reads the specification aloud and nobody misses anything,Minutes
+2028-06-26T15:40:00+02:00,"Task 5: an agent reads the opening hours from the store service. Line 88 says: no special entry: assume regular hours",Repository
+2028-06-27T11:05:00+02:00,The change is approved after a review and merged,Pipeline
+2028-08-14T06:00:00+02:00,Same-day collection starts in all 180 stores,Release record
+2028-09-26T18:00:00+02:00,"First order with a collection time on the holiday: tomorrow from 10:00",Order records
+2028-09-26T19:30:00+02:00,"First reminder that nobody has begun. The order stays for the morning, as every order for tomorrow does",Device records
+2028-09-27T09:30:00+02:00,"Reminders for the orders of the night arrive on devices in locked rooms",Device records
+2028-09-27T10:00:00+02:00,"The first messages: ready for collection today. All 23 stores are closed",Message records
+2028-09-27T10:25:00+02:00,"First call of a customer in front of a closed store. The contact centre advises them to wait a little",Contact centre
+2028-09-27T14:25:00+02:00,"A customer sends a photo of the door with the notice of the holiday. The contact centre calls the ordering team",Contact centre
+2028-09-27T14:50:00+02:00,The same day is switched off for the 23 stores,Switch log
+2028-09-27T16:30:00+02:00,All 190 customers have a message with an apology and three choices,Message records
+2028-09-28T08:40:00+02:00,Line 88 is found as the cause,Repository
+2028-09-28T14:00:00+02:00,"The store service supplies the regional holidays of all regions, and each store has confirmed the next 60 days",Store service
+2028-09-28T16:00:00+02:00,"The store service answers open or closed or unknown, and unknown means no offer. The 23 stores are switched on again",Release record
