@@ -13,3 +13,4 @@ T-11,broker,E,Whoever controls the broker issues rights for all 40 repositories,
 T-12,scm,T,A harmful change of an agent is merged because its reviewer overlooks it,medium,high,Review by a person who has not commissioned it; two for the red class; checks that agents cannot change,mitigated,medium
 T-13,build,T,A component with malicious code enters the image and so reaches every run,low,high,Own list of hosts for the build; components pinned with a checksum and older than 30 days; image signed; yesterday's image kept,mitigated,medium
 T-14,env,T,The answer of a tool contains an instruction,medium,medium,Tools only from the catalogue; owner and check for each; reading tools without any right to write,mitigated,medium
+T-15,record,I,The names in the record are used to compare people,medium,medium,Only the platform team and the on-call service read them; provisional agreement; a separate store for names is being built,mitigated,medium

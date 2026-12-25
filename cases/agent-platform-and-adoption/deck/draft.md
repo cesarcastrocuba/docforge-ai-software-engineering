@@ -55,7 +55,7 @@ items:
 Source: [@ada-handbook-23-6]
 
 Note:
-The average hides a lot. In one team, the lead time rose by 4%, and in another it fell by 38%. We compare each team with itself in the year before, so this is no experiment. Other things changed too, for instance the new price module. I would say: most of it comes from the agents, and I cannot prove how much. The failure rate is the figure I watch most, and it did not move.
+The average hides a lot. In one team, the lead time rose by 4%, and in another it fell by 38%. We compare each team with itself in the year before, so this is no experiment. Other things changed too, for instance the new price module. I would say: most of it comes from the agents, and I cannot prove how much. Twelve teams have worked this way for two months only, and their figures are provisional. The failure rate is the figure I watch most, and it did not move.
 
 ---
 
@@ -122,7 +122,7 @@ Kicker: The money
 Source: [@ada-assumptions]
 
 Note:
-The total is from our books, the 95,000 are an estimate, and the lines are rounded. Accompanying cost less than planned, because the multipliers used less of their time than planned. Month seven was nearly all time, too. What did we get? I can offer an estimate and not a proof. In the checkout, a lasting change became 21% cheaper after a year. If the 34 teams reach half of that, the second year pays for both. I would not put this figure into a plan yet, and I ask you not to do so either.
+The total is from our books, the 95,000 are an estimate, and the lines are rounded. Accompanying cost less than planned, because the multipliers used less of their time than planned. Month seven was nearly all time, too. One thing is not in this table. The areas have spent about 295,000 euros of their own time on tests and on a second person for each module. What did we get? I can offer an estimate and not a proof. In the checkout, a lasting change became 21% cheaper after a year. If the 34 teams reach half of that, the second year pays for both. I would not put this figure into a plan yet, and I ask you not to do so either.
 
 ---
 
@@ -153,10 +153,11 @@ The second one worries me. In the checkout, the understanding of the code fell i
 
 <!-- layout: cards -->
 Kicker: The decision
-# Approve a second year of 380,000 euros, for depth and not for speed
+# Approve 380,000 euros and time to practise, for depth and not for speed
 
 ## We ask for
-- 380,000 euros: 290,000 for models and platform, 90,000 for people
+- 290,000 euros for models and platform, July to December
+- 90,000 euros for two engineers who accompany
 - Two hours of practice a month, about 550,000 euros of working time
 - No goals for the use of agents
 
@@ -173,7 +174,7 @@ Kicker: The decision
 Source: [@ada-assumptions]
 
 Note:
-If you say no, I expect the gain to shrink, and I cannot say how much. The 90,000 euros for people pay for two engineers, half of their time, who accompany teams and test new versions. Please approve all three points or none. The practice is not in the 380,000. It is working time of the areas: 282 engineers, 24 hours a year each. I say it here so that nobody finds it later. The third point needs your support. In the checkout, somebody once made the number of runs a goal. The runs rose by 210% and the merged changes by 3%. If one of you wants to know whether an area uses agents enough, please ask what has become better there. I will answer that gladly. We make no figures about persons. The record of runs knows who started them, for security only, and the agreement with the works council forbids any other use.
+If you say no, I expect the gain to shrink, and I cannot say how much. Until June, models and platform are paid from the budgets of the areas. The 290,000 euros are for the half year after that, with all 34 teams at work. The 90,000 euros pay for two engineers, half of their time, until August. They accompany teams and test new versions. You can decide on each point by itself. If you strike one, please strike the money for people and not the practice. The practice is not in the 380,000. It is working time of the areas: 282 engineers, 24 hours a year each. I say it here so that nobody finds it later. The third point needs your support. In the checkout, somebody once made the number of runs a goal. The runs rose by 210% and the merged changes by 3%. If one of you wants to know whether an area uses agents enough, please ask what has become better there. I will answer that gladly. We make no figures about persons. The record of runs knows who started them, for security only, and the agreement with the works council forbids any other use.
 
 ---
 

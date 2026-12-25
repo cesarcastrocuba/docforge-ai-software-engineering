@@ -1,6 +1,6 @@
 ---
 title: "Threat Model: The Agent Platform"
-subtitle: "Almost every safeguard held, except the one that we had switched off ourselves"
+subtitle: "We said that almost every safeguard had held. Four of six were open"
 doc_type: "threat-model"
 system: "Agent platform of the checkout"
 version: "1.1.0"
@@ -27,7 +27,7 @@ document_control:
     - version: "1.1.0"
       date: "2028-04-28"
       author: "Security engineer for the platform"
-      changes: "After the incident of 14 March: T-02 and T-11 to T-14 added; T-01 and T-03 described anew; each safeguard with its behaviour in a failure"
+      changes: "After the incident of 14 March: T-02 and T-11 to T-15 added; T-01 and T-03 described anew; each safeguard with its behaviour in a failure"
 ---
 
 # Scope and Assets {#sec-scope_and_assets}
@@ -86,7 +86,7 @@ relations:
   - {from: record, to: oncall, label: "Alarm"}
 ```
 
-@fig-dfd shows the ways as they are meant to be. From 3 to 14 March, there was one more, from the environment straight to the public register. No diagram showed it. Code, answers and the catalogue of tools come back on the same ways and are left out. The case that an engineer runs an agent's branch on their own computer stays in the older model.
+@fig-dfd shows the ways as they are meant to be. From 3 to 14 March, there was one more, from the environment straight to the public register. No diagram showed it. Code, answers and the catalogue of tools come back on the same ways and are left out. The case that an engineer runs an agent's branch on their own computer stays in the older model. So does a model endpoint that has been taken over and proposes harmful code: its residual risk is medium there, and T-12 is our last defence against it.
 
 # Trust Boundaries {#sec-trust_boundaries}
 
@@ -101,7 +101,7 @@ relations:
 
 # Threats {#sec-threats}
 
-Fourteen threats, in order of their risk. T-02 describes what we did to ourselves. T-11 to T-14 are new as well: the incident made us ask what else we had taken for granted. T-01 and T-03 stood in version 1.0 with a likelihood of "medium" and "low".
+Fifteen threats, in order of their risk. T-02 describes what we did to ourselves. T-11 to T-15 are new as well: the incident made us ask what else we had taken for granted. T-01 and T-03 stood in version 1.0 with a likelihood of "medium" and "low".
 
 <!-- threat-table -->
 
@@ -157,7 +157,7 @@ In version 1.0, each safeguard had a purpose. Now it also has an answer to the q
 | List of hosts | Closed | Closed |
 | Waiting time for packages | **Open:** only one of two sources knew it | Closed: there is one source |
 | Pinned versions | **Open:** a warning | Closed: the build breaks |
-| Record | **Open:** runs went on without it | Closed after five minutes |
+| Record | **Open:** runs went on without it | Closed: running runs are held after five minutes |
 | Token | Closed: it ends | Closed: it ends |
 
 : Open or closed [@ada-handbook-19-6] [@ada-assumptions] {#tbl-open}
@@ -176,6 +176,7 @@ If the register fails, 40 repositories cannot build. This is why it received a s
 | T-06 | Medium | A run whose task is foreign text has no token. But every run reads the texts in its packages, and it has one. Persuasion is possible there, and the lists limit what it can do | Security lead, until 28 October |
 | T-11 | Medium | Three people run the broker, and any of them could change it with a second one | Security lead, until 28 October |
 | T-12 | Medium | A reviewer can overlook something | Head of engineering, until 28 October |
+| T-15 | Medium | The agreement with the works council is a draft, and a rule on paper stops nobody who has a query tool | Head of engineering, until 30 June |
 | T-13, T-14 | Medium | We trust what we have not written: components and tools | Security lead, until 28 October |
 | T-10 | Medium | On a computer of an engineer, an agent has the rights of the engineer | Head of engineering, until the survey in July |
 

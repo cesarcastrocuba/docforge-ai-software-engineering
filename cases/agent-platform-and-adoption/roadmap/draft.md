@@ -121,7 +121,7 @@ Each line is a night, a weekend or a quarter that the 34 teams need not repeat.
 
 : Plateaus [@ada-handbook-23-6] {#tbl-plateaus}
 
-**In every wave, a team enters stage two when two things are true:** its tests run without help, and two people can explain each module that agents change. The 21 teams without such tests begin with them (WP-12). This is work of their own areas, about four weeks for each team, and it is not in the 900,000 euros [@ada-assumptions].
+**In every wave, a team enters stage two when two things are true:** its tests run without help, and two people can explain each module that agents change. The 21 teams without such tests begin with them (WP-12, WP-14): one person for four weeks in each team. In 15 teams, a second person learns each module (WP-13): two days for each, on average for four modules. This is working time of their own areas, about 220,000 and 75,000 euros. It is not in the 900,000, and the board knows this [@ada-assumptions].
 
 **A condition that is not met moves the wave and does not count as a delay.** This sentence was the hardest one to get through the board.
 

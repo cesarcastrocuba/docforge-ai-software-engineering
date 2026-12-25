@@ -119,8 +119,8 @@ This table did not exist in version 1.0. An incident in March wrote it.
 | Network proxy | No way out | The run | Monthly |
 | Model gateway | The run waits for ten minutes and ends | The run | With the exercises of the gateway |
 | Catalogue | The run gets no tool that is not in its own repository | The run | Monthly |
-| Record of runs | No new run starts after five minutes | On-call service | Monthly |
-| Stop | Tokens end by themselves within an hour. The provider's account is blocked by hand, in 15 minutes | On-call service | Twice a year |
+| Record of runs | No new run starts, and running ones are held after five minutes | On-call service | Monthly |
+| Stop | The broker renews no token while the stop does not answer, so all end within an hour. The provider's account is blocked by hand, in 15 minutes | On-call service | Twice a year |
 
 : Behaviour in a failure [@ada-assumptions] {#tbl-fail}
 
@@ -180,7 +180,7 @@ The register is the block at which it happened. In the seventh week, it was slow
 
 - No access to production, for nobody's agent and for no reason. Emergencies are the business of people [@ada-handbook-19-2].
 - The platform team has three people. A block that needs a fourth is bought or left out.
-- The record names who commissioned a run. From February, only the platform team and the on-call service could read this, by a provisional agreement for the security of the platform. Figures are kept for teams and not for persons. The agreement with the works council was signed on 30 June [@ada-handbook-21-6] [@ada-assumptions].
+- The record names who commissioned a run. By a provisional agreement of February, only the platform team and the on-call service were to read this. In May, a table with the runs of each person was made from it all the same [@ada-handbook-21-6]. Since then, the names are kept in a store of their own, which only security can open, with a reason that is recorded. Figures are kept for teams and not for persons. The agreement with the works council was signed on 30 June [@ada-handbook-21-6] [@ada-assumptions].
 
 # Conformance {#sec-conformance}
 
@@ -195,6 +195,8 @@ A repository conforms when five questions have the answer yes. A script answers 
 # Governance {#sec-governance}
 
 **A change to the image, the lists, the broker or the register needs a second person** when it touches the network or packages [@ada-handbook-19-6]. The line of March had been a change to the image, and one person was enough.
+
+**A security fix need not wait for 30 days.** The on-call person of the security team releases it within four hours, for one version of one package. The register records who and why [@ada-handbook-19-4] [@ada-assumptions].
 
 A setting "for a day" gets a date in the file. When the date has passed, the build of the image breaks. The platform team reads the list of these settings every Friday. On 7 July, it has two entries [@ada-assumptions].
 
