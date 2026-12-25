@@ -132,3 +132,4 @@ These cases of other handbooks take up a related subject.
 
 - *Software architecture cases*: [Extracting Payment from the core](https://cesarcastrocuba.github.io/docforge-software-architecture/site/payment-extraction/index.html)
 - *Software architecture cases*: [Two years of evolution](https://cesarcastrocuba.github.io/docforge-software-architecture/site/platform-evolution/index.html)
+- *Secure software delivery cases*: [19 of 19: an emergency patch that was not running](https://cesarcastrocuba.github.io/docforge-secure-software-delivery/site/emergency-patch/index.html)
