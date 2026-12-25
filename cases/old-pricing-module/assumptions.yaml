@@ -1,0 +1,34 @@
+# Figures the handbook does not give. Each one is illustrative; the reader should replace
+# it with a measured value of their own.
+case: old-pricing-module
+assumptions:
+  - id: calendar
+    value: "Agents in the checkout since January 2027; seven rules from 6 March 2028, state after twelve weeks on 14 July; record of the cache on 3 April 2028, in use from 4 May, database reduced on 25 May, sale from 1 July 2028; pipeline checks numbers in records since July 2028; tax rule in September and invoices from 1 October 2028; shared rounding on 20 October; review on 9 November 2028; plan 1.0 on 24 November 2028 and 2.0 on 27 April 2029; end of support on 31 January 2030; retirement on 29 March 2029; recording from 8 January to 18 March 2029; slices from 8 May to 23 October 2029; report of 5 October 2029; incident on 30 November 2029; changes frozen from 17 November 2028 and from 16 November 2029 until January"
+    used_in: [case, arch-review, migration-plan, postmortem]
+    why: "The handbook gives months and durations, and no years."
+    status: proposed
+  - id: review
+    value: "70 pages and four repositories read; 34 questions, of which 23 were answered in writing, six crossed out and five discussed; five scenarios; modules in the figure; exercise with an error from 2025; findings, owners and dates; the last known price for up to ten minutes; ways around four of the rules; results of the two tests in November; scope of the load test of July, with its change of prices at night; no restart since 2025; steps of a new kind of price; description of the old module as stable; limit of 6,000 requests; margin of 30%"
+    used_in: [arch-review]
+    why: "The handbook describes the method and three incidents, and no review of prices."
+    status: proposed
+  - id: database
+    value: "Limits of 5,130, 2,560 and 1,280 requests a second, by proportion from 78% at 4,000; hit rates of 93% on normal days and 60% after a change of all prices; 40% of all prices changed on 1 July; full size since the same day; 2,200 euros a month saved by the smaller size"
+    used_in: [arch-review]
+    why: "The handbook gives the load, one hit rate, the loss and the reduction to a quarter."
+    status: proposed
+  - id: plan
+    value: "3,970 branches; nine ways past the interface; restart in 47 minutes on 16 January 2029; 56 of 60 statements right; masking of personal data; split of the budget; names, order, rules and dates of the slices; steps of a switch; 45,000 euros for longer support until January 2031; eleven hours a week and 40 questions; building of slice 1 and slice 2 before the approval; four engineers and six weeks for a slice; a day a week for rules in the old module; 110,000 euros for slice 2, of which 20,000 are additional, two people of a supplier for twelve weeks and its dates; counters without a restart; sixth condition with its limits; 31 lines without an explanation, five of them open; both modules calculate changed prices for a year; five reports and two exports; 20 hours of the retired engineer; 61 seasonal cases; drawers for unreached branches; dates and owners of the switching off; risks; target of two weeks for a new kind of price"
+    used_in: [case, migration-plan]
+    why: "The handbook gives the three ways with their estimates, the numbers of rules and cases, the months and the two people."
+    status: proposed
+  - id: incident
+    value: "Times of 30 November; limit of two for each customer; 2,900 customers without an offer and its repetition with 214 larger orders; decision on the time until January; projection to the evening; end of the evening reading; check of the 417 explained branches and its state; reason for the higher cost; words of the head of the department; use of the 16 other branches; place of the 19 branches in the code; six of 20 hours used; period set by mail and release without a signature; three wrong explanations and their slices; exception for two tasks; tasks with owners and dates; return of slice 8 on 15 January 2030; old module able to run until 15 January 2031; end of calculating along on 6 November; 58 branches with a date or a campaign"
+    used_in: [case, postmortem]
+    why: "The handbook gives the branch, the orders, the loss, the time of the notice, the quotation and the new rule."
+    status: proposed
+  - id: document-dates
+    value: "dates and versions in document control"
+    used_in: [arch-review, migration-plan, postmortem]
+    why: "The handbook gives no dates; the documents are dated in the calendar above."
+    status: proposed

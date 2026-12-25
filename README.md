@@ -21,3 +21,4 @@ examples, so the documents of one case are the context of the next.
 | [Unknown is a value](cases/order-assistant-component/case.md) | What does our code do when it does not know? | Decision record, interface description, low-level design |
 | [Nobody had counted](cases/evaluation-gate/case.md) | How often does each of our protections act, and what does that mean? | Quality scenarios, readiness review, postmortem |
 | [Nobody heard what was missing](cases/delegated-feature/case.md) | How do we hand a feature to agents, and who decides what the text does not say? | Request for comments, risk register, postmortem |
+| [Very likely dead](cases/old-pricing-module/case.md) | How do we replace what nobody knows completely, and how do we know what we say about it? | Architecture review, migration plan, postmortem |

@@ -1,0 +1,15 @@
+time,event,source
+2029-10-05T15:00:00+02:00,"Final report on the old module: 436 branches, 417 explained, 19 very likely dead. The list is in an appendix",Repository
+2029-10-08T09:10:00+02:00,"The pricing department receives the report of 60 pages for approval, in the week before the autumn holidays",Mail
+2029-10-19T17:00:00+02:00,"The period ends without a question. The report counts as approved",Minutes
+2029-10-23T11:00:00+02:00,"Slice 8 answers all requests for limits and special cases",Switch log
+2029-11-30T00:00:00+01:00,"The campaign of the last Friday in November begins. Prices are right and quantities are not limited",Campaign plan
+2029-11-30T00:41:00+01:00,"One customer orders 40 espresso machines below cost price",Order records
+2029-11-30T07:20:00+01:00,"The offer is described in a forum for dealers",Forum
+2029-11-30T10:30:00+01:00,"A clerk in the warehouse sees a whole pallet for a private address and calls",Telephone note
+2029-11-30T10:48:00+01:00,"The engineer on duty finds orders above the limit and switches slice 8 back to the old module",Switch log
+2029-11-30T10:49:00+01:00,"The old module answers. The limit applies again after 5300 orders above it",Order records
+2029-11-30T12:15:00+01:00,"The head of the pricing department decides that all orders are delivered at the price shown",Minutes
+2029-11-30T19:40:00+01:00,"The retired engineer explains type K on the telephone",Telephone note
+2029-12-05T17:00:00+01:00,"All 18 other branches have an answer to the question when they live",Repository
+2030-01-15T11:00:00+01:00,"Slice 8 returns with the limit and three new cases",Switch log

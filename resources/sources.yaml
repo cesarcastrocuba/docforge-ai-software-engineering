@@ -187,3 +187,47 @@ sources:
     title: "Nobody heard what was missing: illustrative assumptions (cases/delegated-feature/assumptions.yaml)"
     publisher: "DocForge AI software engineering examples"
     date: "2026-12-24"
+  - id: pri-handbook-16-4
+    title: "AI Software Engineering Handbook, Section 16.4: Architecture Reviews with AI"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch16-architecture-work-with-agents.qmd"
+  - id: pri-handbook-16-6
+    title: "AI Software Engineering Handbook, Section 16.6: Worked Example — Deciding the Pricing Cache"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch16-architecture-work-with-agents.qmd"
+  - id: pri-handbook-17-6
+    title: "AI Software Engineering Handbook, Section 17.6: Worked Example — Stopping Erosion in the Checkout"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch17-guarding-the-architecture-against-generated-code.qmd"
+  - id: pri-handbook-18-1
+    title: "AI Software Engineering Handbook, Section 18.1: Understanding Legacy Code with Agents"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch18-modernizing-legacy-systems-with-agents.qmd"
+  - id: pri-handbook-18-2
+    title: "AI Software Engineering Handbook, Section 18.2: Characterization Tests and Safety Nets"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch18-modernizing-legacy-systems-with-agents.qmd"
+  - id: pri-handbook-18-4
+    title: "AI Software Engineering Handbook, Section 18.4: Incremental Replacement"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch18-modernizing-legacy-systems-with-agents.qmd"
+  - id: pri-handbook-18-5
+    title: "AI Software Engineering Handbook, Section 18.5: Economics and Limits"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch18-modernizing-legacy-systems-with-agents.qmd"
+  - id: pri-handbook-18-6
+    title: "AI Software Engineering Handbook, Section 18.6: Worked Example — Migrating the Pricing Module"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch18-modernizing-legacy-systems-with-agents.qmd"
+  - id: pri-assumptions
+    title: "Very likely dead: illustrative assumptions (cases/old-pricing-module/assumptions.yaml)"
+    publisher: "DocForge AI software engineering examples"
+    date: "2026-12-24"
