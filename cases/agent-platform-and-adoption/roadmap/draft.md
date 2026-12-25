@@ -58,7 +58,7 @@ The 34 teams differ more from each other than from the checkout. Some have good 
 
 **The third line surprised us.** In 28 of 34 teams, somebody had already begun. We are not introducing agents. We are giving a place to what is happening anyway.
 
-**The platform itself was measured again in October 2028.** 84% of the runs take place on it, 5% fail because of the environment, and it costs 4,100 euros a month. When the proxy was switched off, no run found a way out. The survey of July had found nine valid credentials on 38 computers of the checkout, none with access to production, and they were withdrawn. The head of engineering has accepted this risk of local work until July 2029, with a search each quarter [@ada-assumptions].
+**The platform itself was measured again in October 2028.** 84% of the runs take place on it, 5% fail because of the environment, and it costs 4,100 euros a month. When the proxy was switched off, no run found a way out. The survey of July had found nine valid credentials on 38 computers of the checkout, none with access to production, and they were withdrawn. The head of engineering has accepted this risk of local work until the last team has the platform, with a search each quarter [@ada-assumptions].
 
 **Until a team has the platform,** four rules apply from January (WP-01): the approved tool, the image of the company, no run without a person beside it, and one search for permanent secrets on each computer. The last teams wait until September, and this is too long without rules.
 
@@ -121,7 +121,7 @@ Each line is a night, a weekend or a quarter that the 34 teams need not repeat.
 | January, February | Preparation | all 34 | Everybody knows the rules; data are available |
 | March to May | Wave 1 | 8 | Change failure rate not higher than before |
 | June to August | Wave 2 | 14 | Platform bears the load; community is active |
-| September to 9 November | Wave 3 | 12 | Each team has a multiplier |
+| September to 9 November | Wave 3 | 12 | Each team has a multiplier; versions are fixed |
 | From mid-November | No changes; evaluation | | Decision about the second year |
 
 : Plateaus [@ada-handbook-23-6] {#tbl-plateaus}
@@ -157,7 +157,11 @@ The new version was better. It took one of our sentences more literally: "Leave 
 
 **The eight new teams get two more weeks** of company, from 20 to 31 August. The six engineers have no wave then, and the cost is part of the 95,000 euros.
 
+**The threat model was forgotten as well.** Its accepted risks ended in October 2028, and it was written for five teams. The security lead has renewed them until 14 September. Until then, version 1.2 treats 39 teams and the change behind a name (WP-18). Without it, wave 3 does not begin.
+
 **Our conditions had not helped.** The failure rate was unchanged, because the reviews had stopped the bad changes. The platform bore the load. The community was active, and it discussed the wrong question. We had asked of each wave whether the teams were ready. We had not asked whether the ground would stay where it was.
+
+**On 10 August,** eleven of the 14 teams of wave 2 are at stage two. Two went back, and one stays at stage one on purpose. Of the twelve teams of wave 3, nine have tests that run without help, and ten have a second person for each module. The others have five weeks left [@ada-assumptions].
 
 | New condition for every wave | What we do |
 | :--- | :--- |
@@ -167,7 +171,7 @@ The new version was better. It took one of our sentences more literally: "Leave 
 | Every fixed version has a date on which it ends | One person and a deputy in the AI platform team read what providers announce, and the date stands in the list of the gateway |
 | Rejected changes above 25% for a week | Somebody compares two runs before anybody changes an instruction |
 
-: Added on 10 August [@ada-handbook-23-6]; the limit of 25% is ours [@ada-assumptions] {#tbl-new}
+: Added on 10 August [@ada-handbook-23-6]; the limit of 25%, the repetitions, the way back, the dates of an end and the check are ours [@ada-assumptions] {#tbl-new}
 
 # Work Packages {#sec-work_packages}
 

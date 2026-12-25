@@ -124,7 +124,7 @@ This table did not exist in version 1.0. An incident in March wrote it.
 | Model gateway | The run waits for ten minutes and ends | The run | With the exercises of the gateway |
 | Catalogue | The run gets no tool that is not in its own repository | The run | Monthly |
 | Record of runs | No new run starts, and running ones are held after five minutes | On-call service | Monthly |
-| Stop | The broker renews no token while the stop does not answer, so all end within an hour. The provider's account is blocked by hand, in 15 minutes | On-call service | Twice a year |
+| Stop | The broker renews no token while the stop does not answer, so all end within an hour. The provider's account is blocked by hand, in 15 minutes | On-call service | The stop monthly; blocking by hand twice a year |
 
 : Behaviour in a failure [@ada-assumptions] {#tbl-fail}
 
