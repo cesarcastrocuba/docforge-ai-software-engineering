@@ -28,7 +28,7 @@ document_control:
     - version: "1.1.0"
       date: "2028-04-28"
       author: "Security engineer for the platform"
-      changes: "After the incident of 14 March: T-02 and T-11 to T-16 added; T-01 and T-03 described anew; each safeguard with its behaviour in a failure"
+      changes: "After the incident of 14 March: T-02 and T-11 to T-17 added; T-01 and T-03 described anew; each safeguard with its behaviour in a failure"
 ---
 
 # Scope and Assets {#sec-scope_and_assets}
@@ -56,7 +56,7 @@ Customer data are not on this list, since there are none in the environments. Th
 type: dataflow
 id: fig-dfd
 title: "A run and its ways out"
-alt: "An engineer sends a task to the broker, which gives a token for one hour to the environment of the agent. The image build takes components from public sources and writes a signed image each day, from which the environment is created. The agent gets packages from the internal register, which takes them from public sources after 30 days. It sends prompts to the model gateway and pushes a branch through the network proxy to source control. Its steps go to the record, which alarms the on-call service."
+alt: "An engineer sends a task to the broker, which gives a token for one hour to the environment of the agent. The image build takes components from public sources and writes a signed image each day, from which the environment is created. The agent gets packages from the internal register, which takes them from public sources after 30 days. It sends prompts to the model gateway and pushes a branch through the network proxy to source control. Its steps and the hosts seen by the proxy go to the record, which alarms the on-call service."
 elements:
   - {id: engineer, kind: external, label: "Engineer", at: [0, 0]}
   - {id: broker, kind: process, label: "1. Broker", at: [0, 1]}
@@ -83,7 +83,8 @@ relations:
   - {from: public, to: register, label: "Older than 30 days"}
   - {from: public, to: build, label: "Components"}
   - {from: build, to: image, label: "Signed, daily"}
-  - {from: env, to: record, label: "Steps, hosts"}
+  - {from: env, to: record, label: "Steps"}
+  - {from: proxy, to: record, label: "Hosts"}
   - {from: record, to: oncall, label: "Alarm"}
 ```
 
@@ -102,7 +103,7 @@ relations:
 
 # Threats {#sec-threats}
 
-Sixteen threats, in order of their risk. T-02 describes what we did to ourselves. T-11 to T-16 are new as well: the incident made us ask what else we had taken for granted. T-01 and T-03 stood in version 1.0 with a likelihood of "medium" and "low".
+Seventeen threats, in order of their risk. T-02 describes what we did to ourselves. T-11 to T-17 are new as well: the incident made us ask what else we had taken for granted. T-01 and T-03 stood in version 1.0 with a likelihood of "medium" and "low".
 
 <!-- threat-table -->
 
@@ -140,7 +141,8 @@ The attacker needed both halves of @fig-attack. On 14 March, both were there [@a
 | 10:14 | "Upload from an agent environment" | Alarm | Yes. It had never been triggered before |
 | 10:21 | The on-call service stops all runs | Stop | Partly. Nobody had to be asked, but it ended runs and no tokens |
 | 10:36 | The token has been withdrawn, by hand | One hour | Not needed: it would have ended at 10:48 |
-| 13:20 | 14 runs had used the second source. 13 are clean | Record | Yes |
+| 13:20 | 14 runs had used the second source. 13 are clean | Record | Yes. The register and the proxy had reported this, and not the runs |
+| 16:00 | The branches of the 14 runs are held and compared; the one of the affected run is discarded | Review | Yes |
 
 : The 14th of March; times are ours [@ada-handbook-19-6] [@ada-assumptions] {#tbl-attack}
 

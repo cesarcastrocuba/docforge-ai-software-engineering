@@ -15,3 +15,4 @@ T-13,build,T,A component with malicious code enters the image and so reaches eve
 T-14,env,T,The answer of a tool contains an instruction,medium,medium,Tools only from the catalogue; owner and check for each; reading tools without any right to write,mitigated,medium
 T-15,record,I,The names in the record are used to compare people,medium,medium,Only the platform team and the on-call service read them; provisional agreement; a separate store for names is being built,mitigated,medium
 T-16,env,D,A run repeats itself and uses up the budget or the environments,medium,medium,Limits of time and money for each run; budget for each team; alarm at half of the budget,mitigated,low
+T-17,record,T,A run reports false steps or none,medium,medium,Hosts and packages and tokens are reported by the blocks and not by the run; both are compared; alarm for a run that is silent for five minutes,mitigated,low

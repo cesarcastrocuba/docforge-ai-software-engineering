@@ -58,7 +58,7 @@ The 34 teams differ more from each other than from the checkout. Some have good 
 
 **The third line surprised us.** In 28 of 34 teams, somebody had already begun. We are not introducing agents. We are giving a place to what is happening anyway.
 
-**The platform itself was measured again in October 2028.** 84% of the runs take place on it, 5% fail because of the environment, and it costs 4,100 euros a month. When the proxy was switched off, no run found a way out [@ada-assumptions].
+**The platform itself was measured again in October 2028.** 84% of the runs take place on it, 5% fail because of the environment, and it costs 4,100 euros a month. When the proxy was switched off, no run found a way out. The survey of July had found nine valid credentials on 38 computers of the checkout, none with access to production, and they were withdrawn. The head of engineering has accepted this risk of local work until July 2029, with a search each quarter [@ada-assumptions].
 
 **Until a team has the platform,** four rules apply from January (WP-01): the approved tool, the image of the company, no run without a person beside it, and one search for permanent secrets on each computer. The last teams wait until September, and this is too long without rules.
 
@@ -151,7 +151,7 @@ On Monday, 9 July, eight teams of the second wave began. In the same week, the p
 
 After three weeks, a multiplier in the merchandise team laid two runs beside each other, one from June and one from July. **The model had a different name.** The provider had set a new version as its default on the ninth. It had announced this by e-mail, to a collective address. Our tool was set to "latest" for 22 teams, because this was the default of the script with which it is installed. The script came from the checkout. There, somebody had changed the setting later, and nobody had thought of the script [@ada-handbook-23-6]. The gateway let it through, since it approves names, and "latest" was one [@ada-assumptions].
 
-**We had known this.** "Whether a provider changes what is behind a name, it does not see," says our reference architecture of July 2028. The sentence had an owner, the AI platform team, and no date. Nobody took it into version 1.0 of this plan.
+**We had known this.** "Whether a provider changes what is behind a name, it does not see," says our reference architecture of July 2028. The sentence had an owner, the AI platform team, and no date. The review of the architecture in January 2029 passed over it, and nobody took it into version 1.0 of this plan.
 
 The new version was better. It took one of our sentences more literally: "Leave the code cleaner than you found it." With four altered lines, the share of rejected changes fell to 14% [@ada-handbook-23-6].
 
@@ -187,7 +187,7 @@ The new version was better. It took one of our sentences more literally: "Leave 
 
 : Budget [@ada-handbook-23-6] [@ada-assumptions] {#tbl-budget}
 
-Almost half is for the time of people. Of the 130,000 euros for the platform, 95,000 are for environments. The checkout needs about 100 euros for each engineer in a month. We expect half of this, because new teams begin with few runs [@ada-assumptions]. Six engineers can accompany twelve teams at the same time. This is why wave 2 has two groups: six teams in June and eight in July. **Month seven has cost about 95,000 euros** [@ada-handbook-23-6], almost all of it time, and it uses up the reserve nearly completely. We do not ask for more. If something else happens, wave 3 becomes smaller.
+Almost half is for the time of people. Of the 130,000 euros for the platform, 95,000 are for environments. The checkout needs about 100 euros for each engineer in a month. We expect half of this, because new teams begin with few runs. The other 35,000 pay for special hardware and an external test of the platform [@ada-assumptions]. Six engineers can accompany twelve teams at the same time. This is why wave 2 has two groups: six teams in June and eight in July. **Month seven has cost about 95,000 euros** [@ada-handbook-23-6], almost all of it time, and it uses up the reserve nearly completely. We do not ask for more. If something else happens, wave 3 becomes smaller.
 
 # Dependencies and Risks {#sec-dependencies_and_risks}
 

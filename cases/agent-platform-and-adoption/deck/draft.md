@@ -55,7 +55,7 @@ items:
 Source: [@ada-handbook-23-6]
 
 Note:
-The average hides a lot. In one team, the lead time rose by 4%, and in another it fell by 38%. We compare each team with itself in the year before, so this is no experiment. Other things changed too, for instance the new price module. I would say: most of it comes from the agents, and I cannot prove how much. Twelve teams have worked this way for two months only, and their figures are provisional. The failure rate is the figure I watch most, and it did not move.
+The average hides a lot. In one team, the lead time rose by 4%, and in another it fell by 38%. We compare each team with itself in the year before, so this is no experiment. Other things changed too, for instance the new price module. How much of it comes from the agents, I cannot say. Twelve teams have worked this way for two months only, and their figures are provisional. The failure rate is the figure I watch most, and it did not move.
 
 ---
 
@@ -123,7 +123,7 @@ Kicker: The money
 Source: [@ada-assumptions]
 
 Note:
-The total is from our books, and the lines are rounded. The 95,000 for month seven are the hours that the accompanying engineers and the multipliers booked for it, and two more weeks for eight teams. The lost time of the teams is not in it, and we do not know it. Accompanying cost less than planned, because the multipliers used less of their time than planned. Month seven was nearly all time, too. The last line is not from your budget. The areas have spent about 295,000 euros of their own time on tests and on a second person for each module, and operations about 100,000 on a fourth person for the platform. What did we get? I can offer an estimate and not a proof. In the checkout, a lasting change became 21% cheaper after a year. If the 34 teams reach half of that, the second year pays for both. I would not put this figure into a plan yet, and I ask you not to do so either.
+The total is from our books, and the lines are rounded. The 95,000 for month seven are the hours that the accompanying engineers and the multipliers booked for it, and two more weeks for eight teams. The lost time of the teams is not in it, and we do not know it. Accompanying cost less than planned, because the multipliers used less of their time than planned. Month seven was nearly all time, too. The last line is not from your budget. The areas have spent about 295,000 euros of their own time on tests and on a second person for each module, and operations about 100,000 on a fourth person for the platform. What did we get? I can offer an estimate and not a proof. In the checkout, a lasting change became 21% cheaper after a year. If the 34 teams reach half of that, it is worth about 3.0 million euros a year, against 2.7 million for both years. With the lower limit that we gave you for the checkout, it is 1.5 million, and then it does not pay within two years. I would not put either figure into a plan yet, and I ask you not to do so.
 
 ---
 
@@ -166,7 +166,7 @@ Kicker: The decision
 - All costs in 2030: about 1.5 million euros, 380,000 of them from you
 - Rules read every quarter
 - Lasting changes measured
-- The next report in July
+- A report in June, before the money is released
 
 ## If you say no
 - The areas have paid until 30 June
@@ -176,10 +176,10 @@ Kicker: The decision
 Source: [@ada-assumptions]
 
 Note:
-If you say no, I expect the gain to shrink, and I cannot say how much. Until June, models and platform cost about 240,000 euros, and the areas have agreed to pay them. The practice costs 550,000, the multipliers about 230,000 with half of last year's hours, and the fourth person of the platform 135,000. Together, 2030 costs about 1.5 million euros, and I ask you for 380,000 of them. The 290,000 euros are for the half year after that, and they are 50,000 more than for the first half, since we expect more runs in each team. The 90,000 euros pay for two engineers, half of their time, until August. They accompany teams and test new versions. You can decide on each point by itself. If you strike one, please strike the money for people and not the practice. The practice is not in the 380,000. It is working time of the areas: 282 engineers, 24 hours a year each. I say it here so that nobody finds it later. The third point needs your support. In the checkout, somebody once made the number of runs a goal. The runs rose by 210% and the merged changes by 3%. If one of you wants to know whether an area uses agents enough, please ask what has become better there. I will answer that gladly. We make no figures about persons. The record of runs knows who started them, for security only, and the agreement with the works council forbids any other use.
+If you say no, I expect the gain to shrink, and I cannot say how much. Until June, models and platform cost about 240,000 euros, and the areas have agreed to pay them. The practice costs 550,000, the multipliers about 230,000 with half of last year's hours, and the fourth person of the platform 135,000. Together, 2030 costs about 1.5 million euros, and I ask you for 380,000 of them. The 290,000 euros are for the half year after that, and they are 50,000 more than for the first half, since we expect more runs in each team. The 90,000 euros pay for two engineers, half of their time, until August. They accompany teams and test new versions. The 290,000 are released in June, if three things are true: rework in wave 3 has not risen, the understanding of the code has not fallen below 3.6, and the change failure rate is not higher. You can decide on each point by itself. If you strike one, please strike the money for people and not the practice. The practice is not in the 380,000. It is working time of the areas: 282 engineers, 24 hours a year each. I say it here so that nobody finds it later. The third point needs your support. In the checkout, somebody once made the number of runs a goal. The runs rose by 210% and the merged changes by 3%. If one of you wants to know whether an area uses agents enough, please ask what has become better there. I will answer that gladly. We make no figures about persons. The record of runs knows who started them, for security only, and the agreement with the works council forbids any other use.
 
 ---
 
 <!-- layout: closing -->
 # We noticed it because people had written down what they were doing
-Next report: July 2030
+Next report: June 2030

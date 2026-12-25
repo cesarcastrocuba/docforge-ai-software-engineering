@@ -69,7 +69,7 @@ After the first year with agents, each team had its own set-up. Our standard had
 
 1. **Nothing worth stealing.** No permanent secret is in an environment. A token lives for an hour at most [@ada-handbook-19-2]. One token is in the environment, for source control, since the tools there need it. The broker keeps all others. It hands them to the gateway, the register and the catalogue for each run, and the run itself never sees them. @fig-overview shows this for the gateway only.
 2. **A safeguard that fails, fails closed.** If it cannot answer, the run stops and says why. This principle was added on 28 April.
-3. **What happens is written down elsewhere.** An agent cannot change its own record [@ada-handbook-19-5].
+3. **What happens is written down elsewhere.** An agent cannot change its own record [@ada-handbook-19-5]. A run reports only its steps. Hosts, uploads, packages, tokens and cost are reported by the proxy, the register, the broker and the gateway.
 4. **The proper way is the quickest.** If it is not, people find another one, and they are right.
 
 # Architecture Overview {#sec-architecture_overview}
@@ -103,7 +103,8 @@ relations:
   - {from: env, to: reg, label: "Gets packages", technology: HTTPS}
   - {from: env, to: proxy, label: "Any other way out", technology: HTTPS}
   - {from: proxy, to: scm, label: "Pushes a branch", technology: HTTPS}
-  - {from: env, to: record, label: "Reports", technology: HTTPS}
+  - {from: broker, to: record, label: "Reports", technology: HTTPS}
+  - {from: env, to: record, label: "Steps", technology: HTTPS}
   - {from: record, to: oncall, label: "Alarms", technology: HTTPS}
   - {from: oncall, to: broker, label: "Stops", technology: HTTPS}
 ```
@@ -175,7 +176,7 @@ The register is the block at which it happened. In the seventh week, it was slow
 
 | Variation | When | Condition |
 | :--- | :--- | :--- |
-| Reading from more than one repository | Changes across repositories | Each one named in the task, nine at most; still writing to one |
+| Reading from more than one repository | Changes across repositories | Each one named in the task. Three at most, and more only with a second person, since nine were open on 14 March; still writing to one |
 | Run without a way to the network | The task is to read text of outsiders, such as their issues | It reaches the model through the gateway and returns text, which a person reads. No token, no push |
 | Longer runs, up to four hours | Migrations | A new token each hour; a named person |
 | Special hardware | Payment terminals | Own environment, same broker |
