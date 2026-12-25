@@ -1,0 +1,6 @@
+summary: "A panel follows one question through all layers before the peak, and asks every protection how often it acts."
+section: "9.3, 9.6"
+shows:
+  - "A review by path and not by team"
+  - "A decision with one item not met, and the reason why it is acceptable"
+  - "Signals for the peak, led by the number of calls for each question"

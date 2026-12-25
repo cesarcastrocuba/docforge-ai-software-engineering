@@ -1,0 +1,10 @@
+id,action,type,priority,owner,due,status,ticket
+EG-01,"Run each case three times from the beginning and count every run. Verified with a planted decline that the gate stops",prevent,p0,Owner of the gate,2028-06-07,done,ORD-841
+EG-02,"Permit one rerun whose results are added and replace nothing. The button is called Measure more. Verified when a second rerun is refused, also after an empty commit",prevent,p0,Owner of the gate,2028-06-07,done,ORD-842
+EG-03,"Treat a critical case that fails once, in three runs or in six, as a failure. Critical is only a case that main has passed in 100 runs in a row. Verified for all 44",prevent,p0,Owner of the gate,2028-06-07,done,ORD-843
+EG-04,"Give each flaky case an owner and 14 days. Afterwards it is repaired or removed by a decision of a specialist. Verified by the share of red without a cause",process,p1,Ordering team,2028-07-14,done,ORD-844
+EG-05,"Go back to the previous bundle by itself if a critical case fails twice in the night run, with three more attempts after a first failure. A single failure and every return are reported at 07:00 to the person on duty and the author. Agreed with the works council. Verified by a planted case",detect,p0,Platform team,2028-06-07,done,ORD-845
+EG-06,"Keep the longer period for all 1150 club members and write to them. Verified by a sample of 40 returns",mitigate,p0,Head of the contact centre,2028-06-02,done,ORD-846
+EG-07,"Calculate the return period in code and give it to the model as a fact. Verified when no prompt contains a number of days",prevent,p1,Ordering team,2028-07-07,done,ORD-847
+EG-08,"Show the number of attempts in each pull request and count them for the gate and never for a person. Agreed with the works council",detect,p1,Platform team,2028-06-30,done,ORD-848
+EG-09,"Put a button for wrong answers beside each answer in the contact centre. It sends the number of the record to the person on duty, who looks at it within two hours. It does not send who pressed it, as agreed with the works council. Verified by a planted wrong answer each month",detect,p0,Head of the contact centre,2028-06-23,done,ORD-849

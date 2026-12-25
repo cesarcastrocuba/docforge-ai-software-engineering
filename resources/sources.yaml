@@ -119,3 +119,32 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-24"
     url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch09-quality-attributes-of-model-backed-components.qmd"
+  - id: gate-handbook-9-1
+    title: "AI Software Engineering Handbook, Section 9.1: Latency and Streaming Tactics"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch09-quality-attributes-of-model-backed-components.qmd"
+  - id: gate-handbook-9-3
+    title: "AI Software Engineering Handbook, Section 9.3: Availability and Fallback Tactics"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch09-quality-attributes-of-model-backed-components.qmd"
+  - id: gate-handbook-9-6
+    title: "AI Software Engineering Handbook, Section 9.6: Worked Example — Tactics for the Order Assistant"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch09-quality-attributes-of-model-backed-components.qmd"
+  - id: gate-handbook-10-5
+    title: "AI Software Engineering Handbook, Section 10.5: Flakiness, Cost and Test Data"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch10-testing-and-evaluation-in-code.qmd"
+  - id: gate-handbook-10-6
+    title: "AI Software Engineering Handbook, Section 10.6: Worked Example — An Evaluation Gate for Pull Requests"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-24"
+    url: "https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch10-testing-and-evaluation-in-code.qmd"
+  - id: gate-assumptions
+    title: "Nobody had counted: illustrative assumptions (cases/evaluation-gate/assumptions.yaml)"
+    publisher: "DocForge AI software engineering examples"
+    date: "2026-12-24"
