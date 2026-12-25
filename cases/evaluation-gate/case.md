@@ -120,3 +120,10 @@ The calendar, the levels of the signals and the times of the incident are illust
 
 The facts come from Chapters 9 and 10 of the *AI Software Engineering Handbook*, mainly from Sections
 9.6 and 10.6.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Software architecture cases*: [The order-support assistant](https://cesarcastrocuba.github.io/docforge-software-architecture/site/order-assistant/index.html)
+- *AI systems architecture cases*: [Better on average](https://cesarcastrocuba.github.io/docforge-ai-systems-architecture/site/release-and-model-change/index.html)

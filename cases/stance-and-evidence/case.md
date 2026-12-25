@@ -136,3 +136,10 @@ in December 2026.
 ## Provenance
 
 The facts come from Sections 1.6, 2.4, 2.5, 2.6, 3.6 and 4.6 of the *AI Software Engineering Handbook*.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Secure software delivery cases*: [A coding agent that opens pull requests](https://cesarcastrocuba.github.io/docforge-secure-software-delivery/site/coding-agent/index.html)
+- *Enterprise AI governance cases*: [From 12 known uses to 47, and a strategy on one page](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/site/inventory-and-strategy/index.html)

@@ -127,3 +127,9 @@ It is the text that was approved on 16 June. Then read the postmortem.
 
 The facts come from Chapters 11 to 15 of the *AI Software Engineering Handbook*, mainly from Sections
 11.6, 12.6, 13.6, 14.6 and 15.6.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Secure software delivery cases*: [A coding agent that opens pull requests](https://cesarcastrocuba.github.io/docforge-secure-software-delivery/site/coding-agent/index.html)

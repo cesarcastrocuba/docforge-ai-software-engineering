@@ -125,3 +125,10 @@ use is the subject of the postmortem.
 
 The facts come from Chapters 16 to 18 of the *AI Software Engineering Handbook*, mainly from Sections
 16.6, 17.6 and 18.6.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Software architecture cases*: [Extracting Payment from the core](https://cesarcastrocuba.github.io/docforge-software-architecture/site/payment-extraction/index.html)
+- *Software architecture cases*: [Two years of evolution](https://cesarcastrocuba.github.io/docforge-software-architecture/site/platform-evolution/index.html)
