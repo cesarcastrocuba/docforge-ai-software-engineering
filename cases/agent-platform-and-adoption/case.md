@@ -117,6 +117,8 @@ illustrative; `assumptions.yaml` lists them.
 - **30 June 2028.** 87% of the runs take place on the platform, and no permanent secret is in reach
   there
   *(handbook 19.6; day assumed)*.
+- **October 2028.** The figures are measured again: 84% of the runs on the platform. The proxy is switched
+  off once more, and no run finds a way out *(assumed)*.
 - **9 July 2029.** The provider of the model sets a new version as its default. For three weeks, 22
   teams look for the fault in themselves *(handbook 23.6; year assumed)*.
 - **December 2029.** 29 of 34 teams are at stage two or higher, for 840,000 euros *(handbook 23.6; year

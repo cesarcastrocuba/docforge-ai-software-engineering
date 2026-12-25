@@ -15,6 +15,7 @@ document_control:
   owner: "Security engineer for the platform"
   reviewers:
     - "Platform team"
+    - "Works council, for T-15"
     - "Detection team"
     - "One engineer from the ordering team"
   approvers:
@@ -143,7 +144,7 @@ The attacker needed both halves of @fig-attack. On 14 March, both were there [@a
 
 : The 14th of March; times are ours [@ada-handbook-19-6] [@ada-assumptions] {#tbl-attack}
 
-Two repositories were presumably copied. They contained no customer data and no secrets, but they did contain the price logic [@ada-handbook-19-6]. The operators of the public register removed the package on the same afternoon. It had been loaded eleven times. We cannot say by whom, so we treat the price logic as known. The refused address of 10:12 raised no alarm, and it does now [@ada-assumptions].
+Two repositories were presumably copied. They contained no customer data and no secrets, but they did contain the price logic [@ada-handbook-19-6]. The operators of the public register removed the package on the same afternoon. It had been loaded eleven times. We cannot say by whom, so we treat the price logic as known. The head of engineering told the board and the legal department on 15 March. The pricing department decided on 24 March to change nothing: the logic shows how prices are formed, and not the prices. The refused address of 10:12 raised no alarm, and it does now [@ada-assumptions].
 
 **What was the hour worth?** On this day, nothing: we withdrew the token twelve minutes before it ended. If nobody had noticed, it would have been worth 23 hours, since a token for a day is valid until the next morning. And nobody could know beforehand that the example in the documentation would trigger. A short life protects on the day on which everything else fails.
 
@@ -175,13 +176,13 @@ If the register fails, 40 repositories cannot build. This is why it received a s
 
 | Threat | Residual | Why it remains | Accepted by |
 | :--- | :--- | :--- | :--- |
-| T-02 | Medium | Three repositories found a way in April. The new block has to prove itself in October | Security lead, until 28 October |
+| T-02 | Medium | Three repositories found a way in April. The new block has held once, and the whole series follows in October | Security lead, until 28 October |
 | T-01 | Medium | A security fix may come before 30 days, and an attacker could disguise a package as one | Security lead, until 28 October |
 | T-03 | Medium | Code must leave the environment, because this is the purpose of a run. The proxy sees where it goes and not what it is | Security lead, until 28 October |
 | T-06 | Medium | A run whose task is foreign text has no token. But every run reads the texts in its packages, and it has one. Persuasion is possible there, and the lists limit what it can do | Security lead, until 28 October |
 | T-11 | Medium | Three people run the broker, and any of them could change it with a second one | Security lead, until 28 October |
 | T-12 | Medium | A reviewer can overlook something | Head of engineering, until 28 October |
-| T-15 | Medium | The agreement with the works council is a draft, and a rule on paper stops nobody who has a query tool | Head of engineering, until 30 June |
+| T-15 | Medium | The agreement with the works council is a draft, and a rule on paper stops nobody who has a query tool. The works council has asked for pseudonyms, and they come by 30 June | Head of engineering, with the works council, until 30 June |
 | T-13, T-14 | Medium | We trust what we have not written: components and tools | Security lead, until 28 October |
 | T-10 | Medium | On a computer of an engineer, an agent has the rights of the engineer | Head of engineering, until the survey in July |
 
@@ -201,9 +202,10 @@ If the register fails, 40 repositories cannot build. This is why it received a s
 | Upload from an environment to the public register | 12 April | Refused; alarm after 40 seconds |
 | Stop for one repository, pressed by an engineer of the ordering team | 19 April | Tokens withdrawn after 20 seconds, all runs ended after 50 |
 | Harmless package with an installation script | 19 April | Not installed: too new. After an exception: installed, script not run |
-| Proxy switched off | 26 April | Runs in three of the 40 repositories still found a way, through an old image. Since then, the network of the cloud account permits only the blocks, and the broker refuses images older than two days |
+| Proxy switched off | 26 April | Runs in three of the 40 repositories still found a way, through an old image. Since 27 April, the network of the cloud account permits only the blocks, and the broker refuses images older than two days |
+| Proxy switched off again, with the block in the cloud account | 27 April | No run found a way, in any of the 40 repositories |
 | Reading a repository that the task does not name | 26 April | Refused |
 
 : Tests since the incident [@ada-assumptions] {#tbl-tests}
 
-The last line is the reason why the tests are repeated. **We had asked the question on paper, and three repositories answered differently.** The register, the stop, the proxy and the record are tested monthly from now on, and the whole series again in October.
+The test of the proxy is the reason why the tests are repeated. **We had asked the question on paper, and three repositories answered differently.** The register, the stop, the proxy and the record are tested monthly from now on, and the whole series again in October.

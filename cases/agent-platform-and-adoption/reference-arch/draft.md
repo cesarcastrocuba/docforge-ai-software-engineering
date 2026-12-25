@@ -117,6 +117,7 @@ This table did not exist in version 1.0. An incident in March wrote it.
 | Environments | No unattended run starts. People work on their own computers, with the same image | Everybody | Twice a year |
 | Broker | No run starts; running ones lose models, packages and tools at once, and the token for source control within an hour | Everybody | Monthly, together with the stop |
 | Register | The build fails and names the reason. **Never another source** | The run | Both are blocked for a test run each month, and the build must fail. One is switched off each quarter |
+| Build of the image | The image of the day before is used for one more day, and the on-call service is called | On-call service | Monthly |
 | Image | An unsigned image, or one older than two days, is not started by the broker | Platform team | Monthly |
 | Network proxy | No way out. The network of our cloud account permits only the blocks, whatever an image says | The run | Monthly |
 | Model gateway | The run waits for ten minutes and ends | The run | With the exercises of the gateway |
@@ -203,6 +204,6 @@ A repository conforms when five questions have the answer yes. A script answers 
 
 **A security fix need not wait for 30 days.** Two people release it within four hours, one of them from the security team, for one version of one package. They need a published advisory and look at the difference from the version before. The register records who and why [@ada-handbook-19-4] [@ada-assumptions].
 
-A setting "for a day" gets a date in the file. When the date has passed, the build of the image breaks. The platform team reads the list of these settings every Friday. On 7 July, it has two entries [@ada-assumptions].
+A setting "for a day" gets a date in the file. Two days before the date, its owner is told. On the date, the image is built without the setting. If this fails, the on-call service is called. The platform team reads the list of these settings every Friday. On 7 July, it has two entries [@ada-assumptions].
 
 **Before another area joins,** its lead answers three questions: which of your repositories can an agent test by itself, who comes when your stop is pressed, and what do your people do beside the platform today? The third answer decides what we build next.

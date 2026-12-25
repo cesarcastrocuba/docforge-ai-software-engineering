@@ -58,6 +58,10 @@ The 34 teams differ more from each other than from the checkout. Some have good 
 
 **The third line surprised us.** In 28 of 34 teams, somebody had already begun. We are not introducing agents. We are giving a place to what is happening anyway.
 
+**The platform itself was measured again in October 2028.** 84% of the runs take place on it, 5% fail because of the environment, and it costs 4,100 euros a month. When the proxy was switched off, no run found a way out [@ada-assumptions].
+
+**Until a team has the platform,** four rules apply from January (WP-01): the approved tool, the image of the company, no run without a person beside it, and one search for permanent secrets on each computer. The last teams wait until September, and this is too long without rules.
+
 # Target Architecture {#sec-target_architecture}
 
 @fig-stages shows the four stages. A team is at a stage for an area of its code and not as a whole. The arrows back belong to the plan.
@@ -66,7 +70,7 @@ The 34 teams differ more from each other than from the checkout. Some have good 
 type: state-machine
 id: fig-stages
 title: "Four stages, with ways back"
-alt: "Four stages. Stage 1: assistants for individuals. Stage 2: delegated tasks. Stage 3: an adapted environment with rules and measurements. Stage 4: parallel and scheduled agents. A team moves forward when it shows that the conditions are met: from 1 to 2 with trusted tests and two people who can explain each module, from 2 to 3 with a measured state and owners for the rules, from 3 to 4 with a stable failure rate, a working stop and months of evidence. A trigger leads one stage back."
+alt: "Four stages. Stage 1: assistants for individuals. Stage 2: delegated tasks. Stage 3: an adapted environment with rules and measurements. Stage 4: parallel and scheduled agents. A team moves forward when it shows that the conditions are met: from 1 to 2 with trusted tests and two people who can explain each module, from 2 to 3 with a measured state and owners for the rules, from 3 to 4 with a stable failure rate, a working stop, months of evidence and a graph of the dependencies. A trigger leads one stage back."
 states:
   - {id: start, kind: initial, at: [0, 0]}
   - {id: s1, label: "1 Assistants", at: [0, 1]}
@@ -79,7 +83,7 @@ transitions:
   - {from: s2, to: s1, trigger: "step back"}
   - {from: s2, to: s3, trigger: "rules owned"}
   - {from: s3, to: s2, trigger: "step back"}
-  - {from: s3, to: s4, trigger: "months of evidence"}
+  - {from: s3, to: s4, trigger: "evidence, graph"}
   - {from: s4, to: s3, trigger: "step back"}
 ```
 
@@ -94,7 +98,7 @@ Each line is a night, a weekend or a quarter that the 34 teams need not repeat.
 | What happened | What it cost | What stands in this plan because of it |
 | :--- | :--- | :--- |
 | A second source of packages "for a day" [@ada-handbook-19-6] | Two repositories, presumably copied | One platform; safeguards that fail closed (WP-03) |
-| 40 green repositories, and one combination that nobody tested [@ada-handbook-20-6] | 2,300 parcels announced twice; 26,000 euros | Stage 4 only with a graph of the dependencies |
+| 40 green repositories, and one combination that nobody tested [@ada-handbook-20-6] | 2,300 parcels announced twice; 26,000 euros | Stage 4 only with a graph of the dependencies (WP-05) |
 | A table "Agent runs per person and week" [@ada-handbook-21-6] | 19,000 euros, and three months of useless figures | Agreement signed before the first figure (WP-02) |
 | A module that one person had approved and nobody had read [@ada-handbook-22-6] | 6,100 late deliveries; 38,000 euros | Two people who can explain each module that agents change, before stage two |
 
@@ -190,6 +194,7 @@ Almost half is for the time of people. Of the 130,000 euros for the platform, 95
 | Risk | What we do | What would tell us |
 | :--- | :--- | :--- |
 | The six engineers are missing in the checkout | At most three at the same time from one team | Lead time of the checkout |
+| Agents run on the computers of engineers until September | The four rules of WP-01; the search for secrets is repeated each quarter | Secrets found |
 | Three people run a platform for 39 teams instead of five | Each area names who comes when its stop is pressed; a fourth person comes from operations in April, and operations pays for them, about 100,000 euros outside this budget | Requests older than five days |
 | Tests in 21 teams are too slow or missing | They begin with tests, and an agent helps with these | Share of runs that a team can check itself |
 | Confidence after month seven | A visit and an apology for the two teams that went back | Do they ask for a new date? |
