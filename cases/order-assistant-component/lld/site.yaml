@@ -1,0 +1,6 @@
+summary: "The runtime around a loop of 140 lines: stored intentions, a table of permitted steps and stored states that are read as they were meant, or not at all."
+section: "8.1 to 8.6"
+shows:
+  - "A state machine in which the outcome of a step may be unknown"
+  - "What changed after a renamed field sent 41 second registrations"
+  - "Requirements traced to the test that proves them"

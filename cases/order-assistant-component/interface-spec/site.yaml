@@ -1,0 +1,6 @@
+summary: "A port with four outcomes, rewritten after two incidents in which our own code had turned 'I do not know' into something convenient."
+section: "5.1, 5.2, 5.6, 7.5, 7.6"
+shows:
+  - "Every way in which a call can end, with a line for what is invented tomorrow"
+  - "A list of what an adapter throws away, with reasons"
+  - "Alarms for figures that become suspiciously good"
