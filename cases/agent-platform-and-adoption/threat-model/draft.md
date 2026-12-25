@@ -113,7 +113,7 @@ Fifteen threats, in order of their risk. T-02 describes what we did to ourselves
 type: attack-tree
 id: fig-attack
 title: "Get the price logic out of a run"
-alt: "Attack tree. The goal is to get code out of a run. One needs a foothold in the environment and a way out. The foothold can be a package with an installation script, which now meets waiting time and scripts that are off, or foreign text that instructs the agent, which meets runs without a way out. The way out can be an unknown host, which meets the list of hosts, an upload to a permitted register, which now meets lists by direction, or a push to another organization, which meets the proxy."
+alt: "Attack tree. The goal is to get code out of a run. One needs a foothold in the environment and a way out. The foothold can be a package with an installation script, which now meets waiting time and scripts that are off, or foreign text that instructs the agent, which meets runs without a way out. The way out can be an unknown host, which meets the list of hosts, an upload to a permitted register, which now meets lists by direction, names that are looked up, which meet a service for internal names only, or a push to another organization, which meets the proxy."
 nodes:
   - {id: goal, label: "Get code out of a run", gate: and}
   - {id: foot, label: "Get into the environment", parent: goal}
@@ -122,6 +122,7 @@ nodes:
   - {id: text, label: "Foreign text instructs the agent", parent: foot, feasibility: high, mitigations: ["Few rights; lists; own runs for foreign text"]}
   - {id: host, label: "Send to an unknown host", parent: out, feasibility: high, mitigations: ["List of hosts"]}
   - {id: upload, label: "Upload to a permitted register", parent: out, feasibility: medium, mitigations: ["Lists by direction; alarm"]}
+  - {id: dns, label: "Send in names that are looked up", parent: out, feasibility: medium, mitigations: ["Only internal names; proxy looks up"]}
   - {id: push, label: "Push to a foreign organization", parent: out, feasibility: medium, mitigations: ["Proxy knows our organization"]}
 ```
 
@@ -141,7 +142,7 @@ The attacker needed both halves of @fig-attack. On 14 March, both were there [@a
 
 : The 14th of March; times are ours [@ada-handbook-19-6] [@ada-assumptions] {#tbl-attack}
 
-Two repositories were presumably copied. They contained no customer data and no secrets, but they did contain the price logic [@ada-handbook-19-6].
+Two repositories were presumably copied. They contained no customer data and no secrets, but they did contain the price logic [@ada-handbook-19-6]. The operators of the public register removed the package on the same afternoon. It had been loaded eleven times. We cannot say by whom, so we treat the price logic as known. The refused address of 10:12 raised no alarm, and it does now [@ada-assumptions].
 
 **What was the hour worth?** On this day, nothing: we withdrew the token twelve minutes before it ended. If nobody had noticed, it would have been worth 23 hours, since a token for a day is valid until the next morning. And nobody could know beforehand that the example in the documentation would trigger. A short life protects on the day on which everything else fails.
 
@@ -172,6 +173,7 @@ If the register fails, 40 repositories cannot build. This is why it received a s
 
 | Threat | Residual | Why it remains | Accepted by |
 | :--- | :--- | :--- | :--- |
+| T-01 | Medium | A security fix may come before 30 days, and an attacker could disguise a package as one | Security lead, until 28 October |
 | T-03 | Medium | Code must leave the environment, because this is the purpose of a run. The proxy sees where it goes and not what it is | Security lead, until 28 October |
 | T-06 | Medium | A run whose task is foreign text has no token. But every run reads the texts in its packages, and it has one. Persuasion is possible there, and the lists limit what it can do | Security lead, until 28 October |
 | T-11 | Medium | Three people run the broker, and any of them could change it with a second one | Security lead, until 28 October |

@@ -167,14 +167,14 @@ Kicker: The decision
 - The next report in July
 
 ## If you say no
-- The platform is paid until 30 June
+- Areas pay 240,000 euros until 30 June
 - Then each area pays or stops
 - Accompanying ends now
 
 Source: [@ada-assumptions]
 
 Note:
-If you say no, I expect the gain to shrink, and I cannot say how much. Until June, models and platform are paid from the budgets of the areas. The 290,000 euros are for the half year after that, with all 34 teams at work. The 90,000 euros pay for two engineers, half of their time, until August. They accompany teams and test new versions. You can decide on each point by itself. If you strike one, please strike the money for people and not the practice. The practice is not in the 380,000. It is working time of the areas: 282 engineers, 24 hours a year each. I say it here so that nobody finds it later. The third point needs your support. In the checkout, somebody once made the number of runs a goal. The runs rose by 210% and the merged changes by 3%. If one of you wants to know whether an area uses agents enough, please ask what has become better there. I will answer that gladly. We make no figures about persons. The record of runs knows who started them, for security only, and the agreement with the works council forbids any other use.
+If you say no, I expect the gain to shrink, and I cannot say how much. Until June, models and platform cost about 240,000 euros, and the areas have agreed to pay them. With the practice, 2030 costs about 1.2 million euros in all, and I ask you for 380,000 of them. The 290,000 euros are for the half year after that, with all 34 teams at work. The 90,000 euros pay for two engineers, half of their time, until August. They accompany teams and test new versions. You can decide on each point by itself. If you strike one, please strike the money for people and not the practice. The practice is not in the 380,000. It is working time of the areas: 282 engineers, 24 hours a year each. I say it here so that nobody finds it later. The third point needs your support. In the checkout, somebody once made the number of runs a goal. The runs rose by 210% and the merged changes by 3%. If one of you wants to know whether an area uses agents enough, please ask what has become better there. I will answer that gladly. We make no figures about persons. The record of runs knows who started them, for security only, and the agreement with the works council forbids any other use.
 
 ---
 

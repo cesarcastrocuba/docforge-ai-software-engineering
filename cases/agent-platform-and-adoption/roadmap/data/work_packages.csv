@@ -4,12 +4,13 @@ WP-02,State before for each team and agreement with the works council,Preparatio
 WP-03,Platform for the first eight teams,Preparation,2029-Q1,2029-Q1,,Platform team
 WP-04,Wave 1: eight teams,Wave 1,2029-Q1,2029-Q2,WP-01;WP-02;WP-03,Leads of the eight teams
 WP-05,Rules in the pipeline of each area,Wave 2,2029-Q2,2029-Q3,WP-01,Architects of the areas
-WP-06,Wave 2: fourteen teams,Wave 2,2029-Q2,2029-Q3,WP-04;WP-11;WP-12,Leads of the fourteen teams
+WP-06,Wave 2: fourteen teams,Wave 2,2029-Q2,2029-Q3,WP-04;WP-11;WP-12;WP-13,Leads of the fourteen teams
 WP-07,Community and one multiplier for each team,Wave 1,2029-Q1,2029-Q4,,Two hosts who rotate
-WP-08,Versions of models and tools fixed in one place (new in version 1.1),Wave 2,2029-Q3,2029-Q3,WP-11,Platform team
-WP-09,Wave 3: twelve teams,Wave 3,2029-Q3,2029-Q4,WP-05;WP-06;WP-08;WP-13;WP-14,Leads of the twelve teams
+WP-08,Versions of models and tools fixed in one place (new in version 1.1),Wave 2,2029-Q3,2029-Q3,WP-11,Platform team and AI platform team
+WP-09,Wave 3: twelve teams,Wave 3,2029-Q3,2029-Q4,WP-05;WP-06;WP-08;WP-14;WP-15,Leads of the twelve teams
 WP-10,Evaluation and proposal for the second year,Evaluation,2029-Q4,2029-Q4,WP-09,Head of engineering
 WP-11,Platform for all 34 teams,Wave 1,2029-Q2,2029-Q2,WP-03,Platform team
 WP-12,Tests that run without help in nine teams of wave 2,Preparation,2029-Q1,2029-Q2,,Leads of these teams
-WP-13,A second person for each module in 15 teams,Preparation,2029-Q1,2029-Q3,,Leads of these teams
+WP-13,A second person for each module in teams of waves 1 and 2,Preparation,2029-Q1,2029-Q2,,Leads of these teams
 WP-14,Tests that run without help in twelve teams of wave 3,Wave 2,2029-Q2,2029-Q3,,Leads of these teams
+WP-15,A second person for each module in teams of wave 3,Wave 2,2029-Q2,2029-Q3,,Leads of these teams

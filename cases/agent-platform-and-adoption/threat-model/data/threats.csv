@@ -1,7 +1,7 @@
 id,element,stride,title,likelihood,impact,mitigation,status,residual
-T-01,register,T,A package whose maintainer was taken over is installed in a run,high,high,Packages wait for 30 days; versions pinned with a checksum; installation scripts off; no other source when the register fails,mitigated,low
+T-01,register,T,A package whose maintainer was taken over is installed in a run,high,high,Packages wait for 30 days; versions pinned with a checksum; installation scripts off; no other source when the register fails; a security fix may come earlier if two people release it,mitigated,medium
 T-02,image,T,A setting in the image opens a way that the lists do not know,high,high,Second person for changes to network and packages; settings for a day carry a date and break the build after it,mitigated,low
-T-03,env,I,A run sends code out through a host that is permitted,medium,high,Hosts permitted by direction; upload to a register refused; alarm on each upload; proxy accepts only our organization at the source control,mitigated,medium
+T-03,env,I,A run sends code out through a host that is permitted,medium,high,Hosts permitted by direction; upload to a register refused; alarm on each upload and each refused host; names looked up only by the proxy; proxy accepts only our organization at the source control,mitigated,medium
 T-04,broker,E,A stolen token is used from outside,medium,medium,One hour; writing to one repository; tokens accepted only from addresses of the platform,mitigated,low
 T-05,broker,D,The broker fails and nobody can withdraw rights,low,high,Tokens end by themselves; the account at the provider is blocked by hand; exercise twice a year,mitigated,low
 T-06,env,T,Foreign text in an issue or readme gives the agent another task,high,medium,Runs whose task is text of outsiders have no token and no push; commissions only from team members; lists limit all other runs,mitigated,medium

@@ -17,6 +17,7 @@ document_control:
   reviewers:
     - "Leads of six of the 34 teams"
     - "Platform team lead"
+    - "AI platform team lead"
     - "Security lead"
     - "Works council"
     - "Finance partner"
@@ -121,7 +122,7 @@ Each line is a night, a weekend or a quarter that the 34 teams need not repeat.
 
 : Plateaus [@ada-handbook-23-6] {#tbl-plateaus}
 
-**In every wave, a team enters stage two when two things are true:** its tests run without help, and two people can explain each module that agents change. The 21 teams without such tests begin with them (WP-12, WP-14): one person for four weeks in each team. In 15 teams, a second person learns each module (WP-13): two days for each, on average for four modules. This is working time of their own areas, about 220,000 and 75,000 euros. It is not in the 900,000, and the board knows this [@ada-assumptions].
+**In every wave, a team enters stage two when two things are true:** its tests run without help, and two people can explain each module that agents change. The 21 teams without such tests begin with them (WP-12, WP-14): one person for four weeks in each team. In 15 teams, a second person learns each module (WP-13, WP-15): seven teams before June and eight before September, two days for each, on average for four modules. This is working time of their own areas, about 220,000 and 75,000 euros. It is not in the 900,000, and the board knows this [@ada-assumptions].
 
 **A condition that is not met moves the wave and does not count as a delay.** This sentence was the hardest one to get through the board.
 
@@ -146,7 +147,7 @@ On Monday, 9 July, eight teams of the second wave began. In the same week, the p
 
 After three weeks, a multiplier in the merchandise team laid two runs beside each other, one from June and one from July. **The model had a different name.** The provider had set a new version as its default on the ninth. It had announced this by e-mail, to a collective address. Our tool was set to "latest" for 22 teams, because this was the default of the script with which it is installed. The script came from the checkout. There, somebody had changed the setting later, and nobody had thought of the script [@ada-handbook-23-6]. The gateway let it through, since it approves names, and "latest" was one [@ada-assumptions].
 
-**We had known this.** "Whether a provider changes what is behind a name, it does not see," says our reference architecture of July 2028. The sentence had an owner and no date. Nobody took it into version 1.0 of this plan.
+**We had known this.** "Whether a provider changes what is behind a name, it does not see," says our reference architecture of July 2028. The sentence had an owner, the AI platform team, and no date. Nobody took it into version 1.0 of this plan.
 
 The new version was better. It took one of our sentences more literally: "Leave the code cleaner than you found it." With four altered lines, the share of rejected changes fell to 14% [@ada-handbook-23-6].
 
@@ -154,9 +155,9 @@ The new version was better. It took one of our sentences more literally: "Leave 
 
 | New condition for every wave | What we do |
 | :--- | :--- |
-| Every version of models and tools is fixed in one place | The gateway accepts only exact versions, from 17 August. A check in the pipeline refuses "latest" |
+| Every version of models and tools is fixed in one place | The gateway accepts only exact versions, from 17 August. The systems for customers have done this since 2027. A check in the pipeline refuses "latest" |
 | A new version runs through 60 tasks, then two teams, then everybody | The platform team decides after each step and sends a message two days in advance |
-| Ten of these tasks run every morning with the fixed version | A fall by two tasks stops new versions and calls the platform team, since providers also change things under the same name |
+| Ten of these tasks run every morning with the fixed version | Providers also change things under the same name. Failed tasks run three times more. If the fall is confirmed, all teams go to the last good version or to the second model |
 | Rejected changes above 25% for a week | Somebody compares two runs before anybody changes an instruction |
 
 : Added on 10 August [@ada-handbook-23-6]; the limit of 25% is ours [@ada-assumptions] {#tbl-new}
@@ -186,7 +187,7 @@ Almost half is for the time of people. Of the 130,000 euros for the platform, 95
 | Risk | What we do | What would tell us |
 | :--- | :--- | :--- |
 | The six engineers are missing in the checkout | At most three at the same time from one team | Lead time of the checkout |
-| Three people run a platform for 39 teams instead of five | Each area names who comes when its stop is pressed; a fourth person comes from operations in April | Requests older than five days |
+| Three people run a platform for 39 teams instead of five | Each area names who comes when its stop is pressed; a fourth person comes from operations in April, and operations pays for them | Requests older than five days |
 | Tests in 21 teams are too slow or missing | They begin with tests, and an agent helps with these | Share of runs that a team can check itself |
 | Confidence after month seven | A visit and an apology for the two teams that went back | Do they ask for a new date? |
 | A provider ends a version | A second model is tested each quarter | Morning tasks |

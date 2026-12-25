@@ -49,7 +49,7 @@ It does not describe which tasks an agent may take on, or how its changes are re
 
 # Problem and Context {#sec-problem_context}
 
-After the first year with agents, each team had its own set-up. A survey found [@ada-handbook-19-6] [@ada-handbook-19-2]:
+After the first year with agents, each team had its own set-up. Our standard had said since 2027 that agents run in a container, without credentials. It was checked inside the container, and nobody counted what ran outside. A survey found [@ada-handbook-19-6] [@ada-handbook-19-2]:
 
 | What we counted | Number |
 | :--- | ---: |
@@ -67,7 +67,7 @@ After the first year with agents, each team had its own set-up. A survey found [
 
 # Principles Applied {#sec-principles_applied}
 
-1. **Nothing worth stealing.** No permanent secret is in an environment. A token lives for an hour at most [@ada-handbook-19-2]. One token is in the environment, for source control, since the tools there need it. The broker keeps all others.
+1. **Nothing worth stealing.** No permanent secret is in an environment. A token lives for an hour at most [@ada-handbook-19-2]. One token is in the environment, for source control, since the tools there need it. The broker keeps all others. It adds them to the requests of a run on their way to the gateway, the register and the catalogue.
 2. **A safeguard that fails, fails closed.** If it cannot answer, the run stops and says why. This principle was added on 28 April.
 3. **What happens is written down elsewhere.** An agent cannot change its own record [@ada-handbook-19-5].
 4. **The proper way is the quickest.** If it is not, people find another one, and they are right.
@@ -114,7 +114,7 @@ This table did not exist in version 1.0. An incident in March wrote it.
 | Block | If it does not answer | Who notices | How it is tested |
 | :--- | :--- | :--- | :--- |
 | Environments | No unattended run starts. People work on their own computers, with the same image | Everybody | Twice a year |
-| Broker | No run starts; running ones lose their rights within an hour | Everybody | Monthly, together with the stop |
+| Broker | No run starts; running ones lose models, packages and tools at once, and the token for source control within an hour | Everybody | Monthly, together with the stop |
 | Register | The build fails and names the reason. **Never another source** | The run | Both are blocked for a test run each month, and the build must fail. One is switched off each quarter |
 | Network proxy | No way out | The run | Monthly |
 | Model gateway | The run waits for ten minutes and ends | The run | With the exercises of the gateway |
@@ -163,6 +163,8 @@ The register is the block at which it happened. In the seventh week, it was slow
 
 : Figures [@ada-handbook-19-6]; the goals are ours [@ada-assumptions] {#tbl-quality}
 
+**How good are these figures?** In May and June, somebody had made the number of runs a goal, and the runs multiplied [@ada-handbook-21-6]. The shares and the cost are therefore distorted. They are measured again in October.
+
 **Two goals are missed.** Of the runs that fail, about half wait for a database in the test. And 13% of the runs are somewhere else. We asked: most of them belong to people who work in conversation, and that is intended. About three in a hundred avoid the platform, because their repository needs special hardware [@ada-assumptions].
 
 # Variations and Options {#sec-variations_options}
@@ -196,7 +198,7 @@ A repository conforms when five questions have the answer yes. A script answers 
 
 **A change to the image, the lists, the broker or the register needs a second person** when it touches the network or packages [@ada-handbook-19-6]. The line of March had been a change to the image, and one person was enough.
 
-**A security fix need not wait for 30 days.** The on-call person of the security team releases it within four hours, for one version of one package. The register records who and why [@ada-handbook-19-4] [@ada-assumptions].
+**A security fix need not wait for 30 days.** Two people release it within four hours, one of them from the security team, for one version of one package. They need a published advisory and look at the difference from the version before. The register records who and why [@ada-handbook-19-4] [@ada-assumptions].
 
 A setting "for a day" gets a date in the file. When the date has passed, the build of the image breaks. The platform team reads the list of these settings every Friday. On 7 July, it has two entries [@ada-assumptions].
 
