@@ -133,3 +133,12 @@ the warehouse, one in customer service, a customer who was asked twice.
 
 The facts come from Chapters 5 to 8 of the *AI Software Engineering Handbook*, mainly from Sections
 5.6, 6.6, 7.6 and 8.6, and from Section 9.6 for the targets.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Software architecture cases*: [The order-support assistant](https://cesarcastrocuba.github.io/docforge-software-architecture/site/order-assistant/index.html)
+- *Enterprise AI governance cases*: [The work around two assistants](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/site/work-around-assistants/index.html)
+- *Enterprise AI governance cases*: [One access to models, and a second provider behind it](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/site/one-access-second-provider/index.html)
+- *AI systems architecture cases*: [A limit is not a format](https://cesarcastrocuba.github.io/docforge-ai-systems-architecture/site/returns-agent/index.html)

@@ -128,3 +128,10 @@ illustrative; `assumptions.yaml` lists them.
 
 The facts come from Chapters 19 to 23 of the *AI Software Engineering Handbook*, mainly from Sections
 19.6 and 23.6.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Secure software delivery cases*: [A coding agent that opens pull requests](https://cesarcastrocuba.github.io/docforge-secure-software-delivery/site/coding-agent/index.html)
+- *Secure software delivery cases*: [The delivery platform as tier 0](https://cesarcastrocuba.github.io/docforge-secure-software-delivery/site/platform-tier-zero/index.html)
