@@ -4,6 +4,7 @@
 # uses it.
 #
 # Items that no case needs stay here: a diagram is drawn because a document needs it.
+# The concepts icon pack arrived with DiagramForge 0.9.0; no case of this repository uses it.
 pending:
   document_types: [ai-impact-assessment, agent-mandate]
   diagram_types:
@@ -25,4 +26,4 @@ pending:
     - value-stream
     - infra-model
   styles: [outline, cloud]
-  icon_packs: [aws, azure, gcp, k8s]
+  icon_packs: [aws, azure, gcp, k8s, concepts]
