@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678.0 612.0" width="678.0pt" height="612.0pt" role="img">
+<title>Diagram</title>
+<desc>Inside the agent runtime, the loop asks the model for a proposal, the policy for a decision, stores every step in the step store and calls the tools. The state reader translates old states. The clarifier asks about unknown outcomes. Outside are the model, the services that know keys (the order system, which passes refunds to payment, and e-mail) and the warehouse, which is reached through a layer that keeps keys.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="2.0" y="152.0" width="656.0" height="298.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="330.0" y1="170.0" x2="330.0" y2="120.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,120.0 334.0,128.0 326.0,128.0" fill="#707070"/>
+<line x1="250.0" y1="220.0" x2="180.0" y2="220.0" stroke="#707070" stroke-width="1"/>
+<polygon points="180.0,220.0 188.0,216.0 188.0,224.0" fill="#707070"/>
+<line x1="330.0" y1="270.0" x2="330.0" y2="320.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,320.0 326.0,312.0 334.0,312.0" fill="#707070"/>
+<line x1="253.3" y1="270.0" x2="176.7" y2="320.0" stroke="#707070" stroke-width="1"/>
+<polygon points="176.7,320.0 181.2,312.3 185.6,319.0" fill="#707070"/>
+<line x1="406.7" y1="320.0" x2="483.3" y2="270.0" stroke="#707070" stroke-width="1"/>
+<polygon points="483.3,270.0 478.8,277.7 474.4,271.0" fill="#707070"/>
+<line x1="176.7" y1="420.0" x2="253.3" y2="470.0" stroke="#707070" stroke-width="1"/>
+<polygon points="253.3,470.0 244.4,469.0 248.8,462.3" fill="#707070"/>
+<polyline points="480.0,385.9 426.0,385.9 426.0,428.0 215.0,428.0 215.0,385.9 180.0,385.9" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="180.0,385.9 188.0,381.9 188.0,389.9" fill="#707070"/>
+<line x1="483.3" y1="420.0" x2="406.7" y2="470.0" stroke="#707070" stroke-width="1"/>
+<polygon points="406.7,470.0 411.2,462.3 415.6,469.0" fill="#707070"/>
+<line x1="100.0" y1="420.0" x2="100.0" y2="470.0" stroke="#707070" stroke-width="1"/>
+<polygon points="100.0,470.0 96.0,462.0 104.0,462.0" fill="#707070"/>
+<line x1="480.0" y1="370.0" x2="410.0" y2="370.0" stroke="#707070" stroke-width="1"/>
+<polygon points="410.0,370.0 418.0,366.0 418.0,374.0" fill="#707070"/>
+<rect x="250.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#85BBF0" stroke="#85BBF0" stroke-width="1"/>
+<rect x="245.0" y="177.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<rect x="245.0" y="184.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<text x="330.0" y="212.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#000000">Loop</text>
+<text x="330.0" y="224.6" font-size="9.0" text-anchor="middle" fill="#000000">[Component: 140 lines]</text>
+<text x="330.0" y="235.9" font-size="9.0" text-anchor="middle" fill="#000000">Propose, check, store, execute</text>
+<rect x="20.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#85BBF0" stroke="#85BBF0" stroke-width="1"/>
+<rect x="15.0" y="177.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<rect x="15.0" y="184.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<text x="100.0" y="212.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#000000">Policy</text>
+<text x="100.0" y="224.6" font-size="9.0" text-anchor="middle" fill="#000000">[Component: 60 lines]</text>
+<text x="100.0" y="235.9" font-size="9.0" text-anchor="middle" fill="#000000">State and permitted tools</text>
+<rect x="480.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#85BBF0" stroke="#85BBF0" stroke-width="1"/>
+<rect x="475.0" y="177.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<rect x="475.0" y="184.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<text x="560.0" y="212.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#000000">State reader</text>
+<text x="560.0" y="224.6" font-size="9.0" text-anchor="middle" fill="#000000">[Component: Python module]</text>
+<text x="560.0" y="235.9" font-size="9.0" text-anchor="middle" fill="#000000">Translates old versions</text>
+<rect x="250.0" y="320.0" width="160.0" height="100.0" rx="6" ry="6" fill="#85BBF0" stroke="#85BBF0" stroke-width="1"/>
+<rect x="245.0" y="327.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<rect x="245.0" y="334.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<text x="330.0" y="362.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#000000">Step store</text>
+<text x="330.0" y="374.6" font-size="9.0" text-anchor="middle" fill="#000000">[Component: PostgreSQL tables]</text>
+<text x="330.0" y="385.9" font-size="9.0" text-anchor="middle" fill="#000000">Steps are only added</text>
+<rect x="20.0" y="320.0" width="160.0" height="100.0" rx="6" ry="6" fill="#85BBF0" stroke="#85BBF0" stroke-width="1"/>
+<rect x="15.0" y="327.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<rect x="15.0" y="334.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<text x="100.0" y="362.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#000000">Perform and tools</text>
+<text x="100.0" y="374.6" font-size="9.0" text-anchor="middle" fill="#000000">[Component: Python module]</text>
+<text x="100.0" y="385.9" font-size="9.0" text-anchor="middle" fill="#000000">Only way to an effect</text>
+<rect x="480.0" y="320.0" width="160.0" height="100.0" rx="6" ry="6" fill="#85BBF0" stroke="#85BBF0" stroke-width="1"/>
+<rect x="475.0" y="327.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<rect x="475.0" y="334.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<text x="560.0" y="362.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#000000">Clarifier</text>
+<text x="560.0" y="374.6" font-size="9.0" text-anchor="middle" fill="#000000">[Component: Scheduled job]</text>
+<text x="560.0" y="385.9" font-size="9.0" text-anchor="middle" fill="#000000">Asks with the same key</text>
+<rect x="250.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="330.0" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Model</text>
+<text x="330.0" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="330.0" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Proposes a step</text>
+<rect x="250.0" y="470.0" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="330.0" y="507.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Order system, e-mail</text>
+<text x="330.0" y="519.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="330.0" y="530.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Know keys; refunds go on to</text>
+<text x="330.0" y="541.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">payment</text>
+<rect x="20.0" y="470.0" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="100.0" y="512.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Warehouse layer</text>
+<text x="100.0" y="524.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: HTTP service]</text>
+<text x="100.0" y="535.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Keeps keys</text>
+<rect x="310.4" y="130.0" width="39.2" height="12.0" fill="#FFFFFF"/>
+<text x="330.0" y="139.0" font-size="8.0" text-anchor="middle" fill="#444444">Proposal</text>
+<rect x="202.0" y="214.0" width="26.0" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="223.0" font-size="8.0" text-anchor="middle" fill="#444444">Check</text>
+<rect x="310.4" y="289.0" width="39.2" height="12.0" fill="#FFFFFF"/>
+<text x="330.0" y="298.0" font-size="8.0" text-anchor="middle" fill="#444444">Add step</text>
+<rect x="197.6" y="289.0" width="34.8" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="298.0" font-size="8.0" text-anchor="middle" fill="#444444">Execute</text>
+<rect x="434.2" y="289.0" width="21.6" height="12.0" fill="#FFFFFF"/>
+<text x="445.0" y="298.0" font-size="8.0" text-anchor="middle" fill="#444444">Read</text>
+<rect x="189.0" y="428.4" width="34.8" height="22.0" fill="#FFFFFF"/>
+<text x="206.4" y="437.4" font-size="8.0" text-anchor="middle" fill="#444444">Refund,</text>
+<text x="206.4" y="447.4" font-size="8.0" text-anchor="middle" fill="#444444">return</text>
+<rect x="305.3" y="422.0" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="320.5" y="431.0" font-size="8.0" text-anchor="middle" fill="#444444">Repeat</text>
+<rect x="451.7" y="429.0" width="17.2" height="12.0" fill="#FFFFFF"/>
+<text x="460.3" y="438.0" font-size="8.0" text-anchor="middle" fill="#444444">Ask</text>
+<rect x="80.4" y="429.0" width="39.2" height="12.0" fill="#FFFFFF"/>
+<text x="100.0" y="438.0" font-size="8.0" text-anchor="middle" fill="#444444">Register</text>
+<rect x="427.6" y="364.0" width="34.8" height="12.0" fill="#FFFFFF"/>
+<text x="445.0" y="373.0" font-size="8.0" text-anchor="middle" fill="#444444">Outcome</text>
+<rect x="6.0" y="421.8" width="68.4" height="23.2" fill="#FFFFFF"/>
+<text x="8.0" y="434.0" font-size="9.0" text-anchor="start" fill="#444444">Agent runtime</text>
+<text x="8.0" y="444.0" font-size="8.0" text-anchor="start" fill="#444444">[Container]</text>
+<g class="diagram-legend">
+<rect x="20.0" y="578.0" width="26.0" height="14.0" rx="6" ry="6" fill="#85BBF0" stroke="#85BBF0" stroke-width="1"/>
+<rect x="20.0" y="581.5" width="11.7" height="3.9" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<rect x="20.0" y="585.4" width="11.7" height="3.9" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<text x="51.0" y="588.0" font-size="8.0" text-anchor="start" fill="#444444">Component</text>
+<rect x="106.6" y="578.0" width="26.0" height="14.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="137.6" y="588.0" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<rect x="259.2" y="578.0" width="26.0" height="14.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="290.2" y="588.0" font-size="8.0" text-anchor="start" fill="#444444">External Container</text>
+<rect x="385.4" y="579.0" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="416.4" y="588.0" font-size="8.0" text-anchor="start" fill="#444444">Boundary</text>
+<line x1="467.6" y1="585.0" x2="493.6" y2="585.0" stroke="#707070" stroke-width="1"/>
+<polygon points="493.6,585.0 485.6,589.0 485.6,581.0" fill="#707070"/>
+<text x="498.6" y="588.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

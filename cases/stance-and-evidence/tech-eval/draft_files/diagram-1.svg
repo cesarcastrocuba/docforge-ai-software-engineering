@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 518.0 124.0" width="518.0pt" height="124.0pt" role="img">
+<title>Diagram</title>
+<desc>Three figures. Best against worst agent: 8 points before the two pages and 6 points after them, not established. Two pages about our own framework: 8 to 12 points for every agent, with ranges above zero. Faster and reliable tests in fulfilment: from 31 to 57 percent at the first attempt.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="20.0" y="20.0" width="150.0" height="84.0" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.5"/>
+<text x="95.0" y="57.8" font-size="22.0" font-weight="bold" text-anchor="middle" fill="#1A202C">6 to 8 points</text>
+<text x="95.0" y="73.2" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Best against worst agent;</text>
+<text x="95.0" y="85.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">not established</text>
+<rect x="184.0" y="20.0" width="150.0" height="84.0" fill="#FDF2E9" stroke="#B54708" stroke-width="1.5"/>
+<text x="259.0" y="51.5" font-size="22.0" font-weight="bold" text-anchor="middle" fill="#1A202C">8 to 12 points</text>
+<text x="259.0" y="67.0" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Two pages on our</text>
+<text x="259.0" y="79.5" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">framework; ranges above</text>
+<text x="259.0" y="92.0" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">zero</text>
+<rect x="348.0" y="20.0" width="150.0" height="84.0" fill="#F4F3FF" stroke="#5925DC" stroke-width="1.5"/>
+<text x="423.0" y="57.8" font-size="22.0" font-weight="bold" text-anchor="middle" fill="#1A202C">26 points</text>
+<text x="423.0" y="73.2" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Tests in one team; before</text>
+<text x="423.0" y="85.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">and after</text>
+</g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660.0 407.0" width="660.0pt" height="407.0pt" role="img">
+<title>Diagram</title>
+<desc>The page sends a question with a deadline of eight seconds to the adapter. The guard in the adapter calls the main model once and repeats at most once. If the circuit breaker is open, the guard uses the second model as far as its quota lasts. Otherwise it takes facts from the Order service with a fixed sentence. Each way ends in an answer on the page.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="330.0" y1="87.0" x2="330.0" y2="170.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,170.0 326.0,162.0 334.0,162.0" fill="#707070"/>
+<line x1="282.7" y1="250.8" x2="126.1" y2="353.0" stroke="#707070" stroke-width="1"/>
+<polygon points="126.1,353.0 130.6,345.3 135.0,352.0" fill="#707070"/>
+<line x1="330.0" y1="270.0" x2="330.0" y2="353.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,353.0 326.0,345.0 334.0,345.0" fill="#707070"/>
+<line x1="377.3" y1="250.8" x2="533.9" y2="353.0" stroke="#707070" stroke-width="1"/>
+<polygon points="533.9,353.0 525.0,352.0 529.4,345.3" fill="#707070"/>
+<rect x="250.0" y="53.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="330.0" y="74.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Page or contact centre</text>
+<ellipse cx="330.0" cy="220.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="330.0" y="217.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Guard in the</text>
+<text x="330.0" y="231.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">adapter</text>
+<rect x="20.0" y="353.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="100.0" y="374.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Main model</text>
+<rect x="250.0" y="353.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="330.0" y="374.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Second model</text>
+<path d="M 640.0,353.0 L 480.0,353.0 L 480.0,387.0 L 640.0,387.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="560.0" y="374.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Facts from the order</text>
+<rect x="299.4" y="122.5" width="61.2" height="12.0" fill="#FFFFFF"/>
+<text x="330.0" y="131.5" font-size="8.0" text-anchor="middle" fill="#444444">Question, 8 s</text>
+<rect x="180.4" y="290.9" width="48.0" height="22.0" fill="#FFFFFF"/>
+<text x="204.4" y="299.9" font-size="8.0" text-anchor="middle" fill="#444444">1 call, 1</text>
+<text x="204.4" y="309.9" font-size="8.0" text-anchor="middle" fill="#444444">repetition</text>
+<rect x="301.6" y="305.5" width="56.8" height="12.0" fill="#FFFFFF"/>
+<text x="330.0" y="314.5" font-size="8.0" text-anchor="middle" fill="#444444">Breaker open</text>
+<rect x="429.4" y="290.9" width="52.4" height="22.0" fill="#FFFFFF"/>
+<text x="455.6" y="299.9" font-size="8.0" text-anchor="middle" fill="#444444">Little time</text>
+<text x="455.6" y="309.9" font-size="8.0" text-anchor="middle" fill="#444444">left</text>
+</g>
+</svg>

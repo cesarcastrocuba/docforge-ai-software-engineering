@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890.0 338.0" width="890.0pt" height="338.0pt" role="img">
+<title>Diagram</title>
+<desc>The loop adds an intention with its key to the step store. It then calls the order system with the key, which passes the refund to payment. No answer arrives. The loop stores the result unknown. Later the clarifier asks the order system with the same key and is told that the refund was executed. It stores the result, and only then the customer is told.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="100.0" y1="80.0" x2="100.0" y2="318.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="330.0" y1="80.0" x2="330.0" y2="318.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="560.0" y1="80.0" x2="560.0" y2="318.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="790.0" y1="80.0" x2="790.0" y2="318.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="100.0" y1="114.0" x2="330.0" y2="114.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,114.0 322.0,118.0 322.0,110.0" fill="#707070"/>
+<line x1="100.0" y1="148.0" x2="560.0" y2="148.0" stroke="#707070" stroke-width="1"/>
+<polygon points="560.0,148.0 552.0,152.0 552.0,144.0" fill="#707070"/>
+<line x1="100.0" y1="182.0" x2="330.0" y2="182.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,182.0 322.0,186.0 322.0,178.0" fill="#707070"/>
+<line x1="790.0" y1="216.0" x2="560.0" y2="216.0" stroke="#707070" stroke-width="1"/>
+<polygon points="560.0,216.0 568.0,212.0 568.0,220.0" fill="#707070"/>
+<line x1="560.0" y1="250.0" x2="790.0" y2="250.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="782.0,254.0 790.0,250.0 782.0,246.0" fill="none" stroke="#707070" stroke-width="1"/>
+<line x1="790.0" y1="284.0" x2="330.0" y2="284.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,284.0 338.0,280.0 338.0,288.0" fill="#707070"/>
+<rect x="20.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Loop</text>
+<text x="100.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<path d="M 250.0,32.0 L 250.0,68.0 A 80.0,12.0 0 0 0 410.0,68.0 L 410.0,32.0 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="330.0" cy="32.0" rx="80.0" ry="12.0" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="330.0" y="60.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Step store</text>
+<text x="330.0" y="72.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database]</text>
+<rect x="480.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="560.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Order system, payment</text>
+<text x="560.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<rect x="710.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="790.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Clarifier</text>
+<text x="790.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<rect x="166.8" y="95.0" width="96.4" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="104.0" font-size="8.0" text-anchor="middle" fill="#444444">Intention, key 8841-6</text>
+<rect x="173.4" y="129.0" width="83.2" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="138.0" font-size="8.0" text-anchor="middle" fill="#444444">Refund, key 8841-6</text>
+<rect x="180.0" y="163.0" width="70.0" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="172.0" font-size="8.0" text-anchor="middle" fill="#444444">Result: unknown</text>
+<rect x="624.6" y="197.0" width="100.8" height="12.0" fill="#FFFFFF"/>
+<text x="675.0" y="206.0" font-size="8.0" text-anchor="middle" fill="#444444">What became of 8841-6?</text>
+<rect x="655.4" y="231.0" width="39.2" height="12.0" fill="#FFFFFF"/>
+<text x="675.0" y="240.0" font-size="8.0" text-anchor="middle" fill="#444444">Executed</text>
+<rect x="637.8" y="265.0" width="74.4" height="12.0" fill="#FFFFFF"/>
+<text x="675.0" y="274.0" font-size="8.0" text-anchor="middle" fill="#444444">Result: executed</text>
+</g>
+</svg>

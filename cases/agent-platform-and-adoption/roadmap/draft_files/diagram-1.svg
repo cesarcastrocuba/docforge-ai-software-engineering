@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660.0 290.0" width="660.0pt" height="290.0pt" role="img">
+<title>Diagram</title>
+<desc>Four stages. Stage 1: assistants for individuals. Stage 2: delegated tasks. Stage 3: an adapted environment with rules and measurements. Stage 4: parallel and scheduled agents. A team moves forward when it shows that the conditions are met: from 1 to 2 with trusted tests and two people who can explain each module, from 2 to 3 with a measured state and owners for the rules, from 3 to 4 with a stable failure rate, a working stop, months of evidence and a graph of the dependencies. A trigger leads one stage back.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="110.0" y1="70.0" x2="255.0" y2="70.0" stroke="#2D3748" stroke-width="1"/>
+<polyline points="247.0,74.0 255.0,70.0 247.0,66.0" fill="none" stroke="#2D3748" stroke-width="1"/>
+<line x1="405.0" y1="60.0" x2="485.0" y2="60.0" stroke="#2D3748" stroke-width="1"/>
+<polyline points="477.0,64.0 485.0,60.0 477.0,56.0" fill="none" stroke="#2D3748" stroke-width="1"/>
+<line x1="485.0" y1="80.0" x2="405.0" y2="80.0" stroke="#2D3748" stroke-width="1"/>
+<polyline points="413.0,76.0 405.0,80.0 413.0,84.0" fill="none" stroke="#2D3748" stroke-width="1"/>
+<line x1="570.0" y1="90.0" x2="570.0" y2="200.0" stroke="#2D3748" stroke-width="1"/>
+<polyline points="566.0,192.0 570.0,200.0 574.0,192.0" fill="none" stroke="#2D3748" stroke-width="1"/>
+<line x1="550.0" y1="200.0" x2="550.0" y2="90.0" stroke="#2D3748" stroke-width="1"/>
+<polyline points="554.0,98.0 550.0,90.0 546.0,98.0" fill="none" stroke="#2D3748" stroke-width="1"/>
+<line x1="485.0" y1="230.0" x2="405.0" y2="230.0" stroke="#2D3748" stroke-width="1"/>
+<polyline points="413.0,226.0 405.0,230.0 413.0,234.0" fill="none" stroke="#2D3748" stroke-width="1"/>
+<line x1="405.0" y1="210.0" x2="485.0" y2="210.0" stroke="#2D3748" stroke-width="1"/>
+<polyline points="477.0,214.0 485.0,210.0 477.0,206.0" fill="none" stroke="#2D3748" stroke-width="1"/>
+<ellipse cx="100.0" cy="70.0" rx="10.0" ry="10.0" fill="#2D3748" stroke="#2D3748" stroke-width="1"/>
+<rect x="255.0" y="50.0" width="150.0" height="40.0" rx="6" ry="6" fill="#F7FAFC" stroke="#2D3748" stroke-width="1"/>
+<text x="330.0" y="74.0" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#2D3748">1 Assistants</text>
+<rect x="485.0" y="50.0" width="150.0" height="40.0" rx="6" ry="6" fill="#F7FAFC" stroke="#2D3748" stroke-width="1"/>
+<text x="560.0" y="74.0" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#2D3748">2 Delegated tasks</text>
+<rect x="485.0" y="200.0" width="150.0" height="40.0" rx="6" ry="6" fill="#F7FAFC" stroke="#2D3748" stroke-width="1"/>
+<text x="560.0" y="224.0" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#2D3748">3 Adapted environment</text>
+<rect x="255.0" y="200.0" width="150.0" height="40.0" rx="6" ry="6" fill="#F7FAFC" stroke="#2D3748" stroke-width="1"/>
+<text x="330.0" y="224.0" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#2D3748">4 Parallel agents</text>
+<rect x="421.0" y="37.0" width="48.0" height="22.0" fill="#FFFFFF"/>
+<text x="445.0" y="46.0" font-size="8.0" text-anchor="middle" fill="#444444">tests, two</text>
+<text x="445.0" y="56.0" font-size="8.0" text-anchor="middle" fill="#444444">people</text>
+<rect x="423.2" y="81.0" width="43.6" height="12.0" fill="#FFFFFF"/>
+<text x="445.0" y="90.0" font-size="8.0" text-anchor="middle" fill="#444444">step back</text>
+<rect x="550.8" y="139.0" width="52.4" height="12.0" fill="#FFFFFF"/>
+<text x="577.0" y="148.0" font-size="8.0" text-anchor="middle" fill="#444444">rules owned</text>
+<rect x="521.2" y="123.0" width="43.6" height="12.0" fill="#FFFFFF"/>
+<text x="543.0" y="132.0" font-size="8.0" text-anchor="middle" fill="#444444">step back</text>
+<rect x="423.2" y="231.0" width="43.6" height="22.0" fill="#FFFFFF"/>
+<text x="445.0" y="240.0" font-size="8.0" text-anchor="middle" fill="#444444">evidence,</text>
+<text x="445.0" y="250.0" font-size="8.0" text-anchor="middle" fill="#444444">graph</text>
+<rect x="423.2" y="197.0" width="43.6" height="12.0" fill="#FFFFFF"/>
+<text x="445.0" y="206.0" font-size="8.0" text-anchor="middle" fill="#444444">step back</text>
+</g>
+</svg>

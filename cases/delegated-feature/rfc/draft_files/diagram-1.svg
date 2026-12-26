@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660.0 411.8" width="660.0pt" height="411.8pt" role="img">
+<title>Diagram</title>
+<desc>A customer chooses a store on the storefront. The storefront asks the availability function of fulfilment whether all items are in the store, and receives yes, no or paused. Fulfilment asks the stock system what is on the shelf, and the order record what is reserved. The device in the store tells fulfilment when the store pauses. The storefront asks the collection time function of ordering when they can be collected, which in turn reads opening hours from the store service. After payment, the order goes to the ordering team's order record, and from there to the device in the store.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="180.0" y1="70.0" x2="270.0" y2="70.0" stroke="#707070" stroke-width="1"/>
+<polygon points="270.0,70.0 262.0,74.0 262.0,66.0" fill="#707070"/>
+<line x1="276.6" y1="92.9" x2="139.5" y2="182.3" stroke="#707070" stroke-width="1"/>
+<polygon points="139.5,182.3 144.0,174.6 148.3,181.3" fill="#707070"/>
+<line x1="153.4" y1="197.1" x2="290.5" y2="107.7" stroke="#707070" stroke-width="1"/>
+<polygon points="290.5,107.7 286.0,115.4 281.7,108.7" fill="#707070"/>
+<line x1="100.0" y1="270.0" x2="100.0" y2="353.0" stroke="#707070" stroke-width="1"/>
+<polygon points="100.0,353.0 96.0,345.0 104.0,345.0" fill="#707070"/>
+<line x1="250.0" y1="220.0" x2="160.0" y2="220.0" stroke="#707070" stroke-width="1"/>
+<polygon points="160.0,220.0 168.0,216.0 168.0,224.0" fill="#707070"/>
+<line x1="383.4" y1="92.9" x2="520.5" y2="182.3" stroke="#707070" stroke-width="1"/>
+<polygon points="520.5,182.3 511.7,181.3 516.0,174.6" fill="#707070"/>
+<line x1="506.6" y1="197.1" x2="369.5" y2="107.7" stroke="#707070" stroke-width="1"/>
+<polygon points="369.5,107.7 378.3,108.7 374.0,115.4" fill="#707070"/>
+<line x1="560.0" y1="270.0" x2="560.0" y2="348.2" stroke="#707070" stroke-width="1"/>
+<polygon points="560.0,348.2 556.0,340.2 564.0,340.2" fill="#707070"/>
+<line x1="330.0" y1="120.0" x2="330.0" y2="203.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,203.0 326.0,195.0 334.0,195.0" fill="#707070"/>
+<line x1="330.0" y1="237.0" x2="330.0" y2="353.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,353.0 326.0,345.0 334.0,345.0" fill="#707070"/>
+<line x1="303.9" y1="353.0" x2="147.3" y2="250.8" stroke="#707070" stroke-width="1"/>
+<polygon points="147.3,250.8 156.1,251.8 151.8,258.5" fill="#707070"/>
+<rect x="20.0" y="53.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="100.0" y="74.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Customer</text>
+<ellipse cx="330.0" cy="70.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="330.0" y="74.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Storefront</text>
+<ellipse cx="100.0" cy="220.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="100.0" y="224.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Fulfilment</text>
+<rect x="20.0" y="353.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="100.0" y="374.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Stock system</text>
+<ellipse cx="560.0" cy="220.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="560.0" y="224.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Ordering</text>
+<rect x="480.0" y="348.2" width="160.0" height="43.5" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="560.0" y="367.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Store service: opening</text>
+<text x="560.0" y="381.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">hours</text>
+<path d="M 410.0,203.0 L 250.0,203.0 L 250.0,237.0 L 410.0,237.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="330.0" y="224.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Order and reservation</text>
+<rect x="250.0" y="353.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="330.0" y="374.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Device in the store</text>
+<rect x="196.6" y="64.0" width="56.8" height="12.0" fill="#FFFFFF"/>
+<text x="225.0" y="73.0" font-size="8.0" text-anchor="middle" fill="#444444">Order, store</text>
+<rect x="180.2" y="125.7" width="48.0" height="12.0" fill="#FFFFFF"/>
+<text x="204.2" y="134.7" font-size="8.0" text-anchor="middle" fill="#444444">Available?</text>
+<rect x="208.9" y="151.5" width="39.2" height="22.0" fill="#FFFFFF"/>
+<text x="228.5" y="160.5" font-size="8.0" text-anchor="middle" fill="#444444">Yes, no,</text>
+<text x="228.5" y="170.5" font-size="8.0" text-anchor="middle" fill="#444444">paused</text>
+<rect x="69.4" y="305.5" width="61.2" height="12.0" fill="#FFFFFF"/>
+<text x="100.0" y="314.5" font-size="8.0" text-anchor="middle" fill="#444444">On the shelf?</text>
+<rect x="185.4" y="214.0" width="39.2" height="12.0" fill="#FFFFFF"/>
+<text x="205.0" y="223.0" font-size="8.0" text-anchor="middle" fill="#444444">Reserved</text>
+<rect x="442.8" y="125.7" width="26.0" height="12.0" fill="#FFFFFF"/>
+<text x="455.8" y="134.7" font-size="8.0" text-anchor="middle" fill="#444444">When?</text>
+<rect x="423.4" y="152.3" width="21.6" height="12.0" fill="#FFFFFF"/>
+<text x="434.2" y="161.3" font-size="8.0" text-anchor="middle" fill="#444444">Time</text>
+<rect x="549.2" y="303.1" width="21.6" height="12.0" fill="#FFFFFF"/>
+<text x="560.0" y="312.1" font-size="8.0" text-anchor="middle" fill="#444444">Date</text>
+<rect x="306.0" y="155.5" width="48.0" height="12.0" fill="#FFFFFF"/>
+<text x="330.0" y="164.5" font-size="8.0" text-anchor="middle" fill="#444444">Paid order</text>
+<rect x="306.0" y="289.0" width="48.0" height="12.0" fill="#FFFFFF"/>
+<text x="330.0" y="298.0" font-size="8.0" text-anchor="middle" fill="#444444">To prepare</text>
+<rect x="212.6" y="295.9" width="26.0" height="12.0" fill="#FFFFFF"/>
+<text x="225.6" y="304.9" font-size="8.0" text-anchor="middle" fill="#444444">Pause</text>
+</g>
+</svg>

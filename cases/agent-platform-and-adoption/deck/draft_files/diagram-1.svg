@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 518.0 124.0" width="518.0pt" height="124.0pt" role="img">
+<title>Diagram</title>
+<desc>Three figures. Lead time minus 17 percent on average, with teams from plus 4 to minus 38. Change failure rate unchanged. 29 of 34 teams at stage two or higher.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="20.0" y="20.0" width="150.0" height="84.0" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.5"/>
+<text x="95.0" y="57.8" font-size="22.0" font-weight="bold" text-anchor="middle" fill="#1A202C">−17%</text>
+<text x="95.0" y="73.2" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Lead time; teams from +4%</text>
+<text x="95.0" y="85.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">to −38%</text>
+<rect x="184.0" y="20.0" width="150.0" height="84.0" fill="#FDF2E9" stroke="#B54708" stroke-width="1.5"/>
+<text x="259.0" y="64.0" font-size="22.0" font-weight="bold" text-anchor="middle" fill="#1A202C">±0</text>
+<text x="259.0" y="79.5" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Change failure rate</text>
+<rect x="348.0" y="20.0" width="150.0" height="84.0" fill="#F4F3FF" stroke="#5925DC" stroke-width="1.5"/>
+<text x="423.0" y="57.8" font-size="22.0" font-weight="bold" text-anchor="middle" fill="#1A202C">29 of 34</text>
+<text x="423.0" y="73.2" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Teams at stage two or</text>
+<text x="423.0" y="85.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">higher</text>
+</g>
+</svg>
