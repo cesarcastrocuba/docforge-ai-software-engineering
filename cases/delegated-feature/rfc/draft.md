@@ -1,5 +1,5 @@
 ---
-title: "Same-Day Collection in 180 Stores"
+title: "Same-Day Collection in 220 Stores"
 subtitle: "Four pages on behaviour, a plan for each team and 17 tasks"
 doc_type: rfc
 rfc_id: 4
@@ -9,7 +9,7 @@ authors:
   - "Engineer of the ordering team"
   - "Engineer of the fulfilment team"
 reviewers:
-  - "Store manager, one of the 180"
+  - "Store manager, one of the 220"
   - "Storefront team"
   - "Checkout architect"
   - "Contact centre"
@@ -25,7 +25,7 @@ document_control:
   status: "Review"
   owner: "Product owner of the order process"
   reviewers:
-    - "Store manager, one of the 180"
+    - "Store manager, one of the 220"
     - "Contact centre"
     - "Security engineering"
   approvers:
@@ -45,7 +45,7 @@ document_control:
 
 # Summary {#sec-summary}
 
-A customer who orders in time collects the order in a store on the same day, two hours later. This works in all 180 stores for what lies on a shelf there [@del-handbook-12-6], except furniture, chilled food and the last piece. Payment stays online, and no store gets a new system.
+A customer who orders in time collects the order in a store on the same day, two hours later. This works in all 220 stores for what lies on a shelf there [@del-handbook-12-6], except furniture, chilled food and the last piece. Payment stays online, and no store gets a new system.
 
 The behaviour stands in 22 rules, three tables of examples and a list of what is not included. A store manager can check them in 15 minutes. Agents will write most of the code, in 17 tasks. Each task names the rules it fulfils and the check that proves it.
 
@@ -70,12 +70,12 @@ This time, agents write most of the code. That makes the old mistake cheaper to 
 - **Available** means: on the shelf of the chosen store, according to the stock system, minus everything reserved, minus one item as a reserve. Furniture and chilled food are never available in this sense.
 - **Ready** means: an employee has put the order on the collection shelf and has scanned it.
 - **Collection time** is the earliest time that we promise: on the same day, two hours after the order is placed; otherwise by rule 5.
-- **Later collection** is the collection of today: delivered to the store, after two or three days.
+- **Later collection** is the current collection service: delivered to the store after two or three days.
 - **Placed** means: when the customer sees the collection time before the payment. This time is held for 15 minutes.
 
 ## Rules {#sec-rules}
 
-Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [@del-assumptions].
+Rules 4 and 9 quote the handbook [@del-handbook-12-6] and carry no keyword, but they are normative too. The others are ours [@del-assumptions].
 
 
 ### Offer
@@ -109,7 +109,7 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 | 15 | An employee MUST confirm each item. When an item is missing, the employee reports it with one tap. |
 | 16 | When an item is missing, the customer MUST be told at once and choose: the rest today, everything later, or cancellation. Without an answer within one hour, the rest is prepared. What is missing MUST be paid back. The collection time moves by the time that the choice took. When it would then lie after closing, rule 5 applies. |
 | 17 | When half of the time until collection has passed, counted in opening hours, and nobody has begun, the store manager MUST receive a reminder. |
-| 18 | When the collection time has come, the customer receives the message "Your order is ready for collection today from …". |
+| 18 | When the collection time has come, the customer MUST receive the message "Your order is ready for collection today from …". |
 
 ### Handover
 
@@ -130,7 +130,8 @@ Rules 4 and 9 are the handbook's [@del-handbook-12-6], and the others are ours [
 | 18:30 | 20:00 | Tomorrow from 10:00 |
 | 18:30, store opens at 11:00 tomorrow | 20:00 | Tomorrow from 12:00 |
 | 13:00, store paused at 12:30 | 20:00 | Tomorrow from 10:00 |
-| 23:59 or 07:15, store opens at 09:00 | 20:00 | From 10:00 on the day that begins |
+| 23:59, store opens at 09:00 | 20:00 | Tomorrow from 10:00 (rule 5) |
+| 07:15, store opens at 09:00 | 20:00 | Today from 10:00 (rule 6) |
 | Saturday 19:00 | 20:00, closed on Sunday | Monday from 10:00 |
 | Sunday 12:00 | Closed on Sunday | Monday from 10:00 |
 
@@ -153,7 +154,7 @@ Cases from the counter, for rules 15 to 21 [@del-assumptions]:
 | What happens | What the customer reads | What the store sees |
 | :--- | :--- | :--- |
 | One of two items is missing | Three choices, valid for one hour | Order waits until the choice; new collection time |
-| The same, order of 17:59, no answer until 20:30 | "Tomorrow from 10:00", and the money for the missing item | Rest is prepared in the morning |
+| The same, for an order placed at 17:59; no answer until 20:30 | "Tomorrow from 10:00", and the money for the missing item | Rest is prepared in the morning |
 | Somebody else buys the last item during the payment | Nothing charged; new offer | Nothing |
 | The customer comes before the collection time | Nothing new | "Ready" or "in progress" |
 | The customer comes on the eighth day | "Paid back on …" | Order no longer on the list |
@@ -165,6 +166,7 @@ Cases from the counter, for rules 15 to 21 [@del-assumptions]:
 - Availability is shown in under 300 milliseconds for 95% of requests [@del-handbook-12-6]. Two thirds of this time belong to the stock system.
 - 60 orders a minute can be placed for all stores together, four times what we expect at Christmas [@del-assumptions].
 - All texts exist in every language of the shop, and all pages can be used with a screen reader.
+- Pages meet the European Accessibility Act, applicable since 28 June 2025, measured against EN 301 549 [@del-eaa].
 - If the ordering of the same day fails, the later collection still works.
 
 ## Not included {#sec-not_included}
@@ -179,7 +181,7 @@ Furniture, chilled food and payment in the store [@del-handbook-12-6]. Also not:
 type: dataflow
 id: fig-owners
 title: "Each question has one owner"
-alt: "A customer chooses a store on the storefront. The storefront asks the availability function of fulfilment whether all items are in the store, and receives yes, no or paused. Fulfilment asks the stock system what is on the shelf, and the order record what is reserved. The device in the store tells fulfilment when the store pauses. The storefront asks the collection time function of ordering when they can be collected, which in turn reads opening hours from the store service. After payment, the order goes to the ordering team's order record, and from there to the device in the store."
+alt: "A customer chooses a store on the storefront. The storefront asks the availability function of fulfilment whether all items are in the store, and receives yes, no or paused. Fulfilment asks the stock system what is on the shelf, and the order record what is reserved. The device in the store tells fulfilment when the store pauses. The storefront asks the collection time function of ordering when they can be collected, which in turn asks the store service for the opening hours of that date. After payment, the order goes to the ordering team's order record, and from there to the device in the store."
 elements:
   - {id: cust, kind: external, label: "Customer", at: [0, 0]}
   - {id: front, kind: process, label: "Storefront", at: [0, 1]}
@@ -197,7 +199,7 @@ relations:
   - {from: order, to: avail, label: "Reserved"}
   - {from: front, to: time, label: "When?"}
   - {from: time, to: front, label: "Time"}
-  - {from: time, to: hours, label: "Date"}
+  - {from: time, to: hours, label: "Hours for this date?"}
   - {from: front, to: order, label: "Paid order"}
   - {from: order, to: device, label: "To prepare"}
   - {from: device, to: avail, label: "Pause"}
@@ -260,7 +262,7 @@ One agent builds all parts in three repositories, and we look at the result. It 
 
 - **It costs nine days before the first line of code** [@del-handbook-12-6].
 - **The reserve of one item** hides about 4% of what stores really have [@del-assumptions]. We prefer that to a customer in front of an empty shelf. For the same reason, up to 5% of requests lose the offer because the stock system is slow.
-- **It costs the stores time:** 90 to 180 hours a day for all of them together, which the store organization pays from the sale of these orders [@del-assumptions].
+- **It costs the stores time:** 110 to 220 hours a day for all of them together, which the store organization pays from the sale of these orders [@del-assumptions].
 - **Two hours are a promise by people.** On the Saturday before Christmas, a store may not keep it. Rule 8 exists for this.
 - **A text can be complete in form and wrong in content.** The risk register of this feature treats what follows from delegated work.
 
@@ -268,10 +270,10 @@ One agent builds all parts in three repositories, and we look at the result. It 
 
 1. **Weeks 1 to 5,** from 19 June: contracts, both functions and reservation, then the red tasks, then the rest. Expiry may follow until week 8, because it is needed only on the eighth day. Everything is switched off for customers.
 2. **Weeks 6 and 7,** after the agreement of the works council: three of the twelve stores of week 8, with employees as customers.
-   Meanwhile, each of the 180 stores is instructed: half an hour for each shift, and one order prepared as an exercise. We expect six minutes of work for each order, or half an hour to an hour a day for a store.
+   Meanwhile, each of the 220 stores is instructed: half an hour for each shift, and one order prepared as an exercise. We expect six minutes of work for each order, or half an hour to an hour a day for a store.
 3. **Week 8,** to 11 August: twelve stores with customers, for one week.
 4. **Friday, 11 August:** the store organization and the head of engineering decide on the next step. They need all 17 tasks accepted, an answer to the two open questions or a rule for the time until it comes, a passed test with 60 orders a minute and 200 pages a second, 95% of the orders ready in time in the twelve stores, and the expiry shown with a moved clock, since no order of a customer is seven days old by then. Orders of employees that nobody collects are cancelled by hand until then. A store that has not done its exercise starts later.
-5. **Monday, 14 August:** all 180 stores. One switch for each store and one for all.
+5. **Monday, 14 August:** all 220 stores. One switch for each store and one for all.
 
 We expect five to ten orders a day for each store, so one late order says nothing. If fewer than 90% of the last 30 orders of a store were ready in time, we talk with the store on the same day. Without a remedy within two days, its switch is turned off [@del-assumptions].
 
@@ -279,7 +281,7 @@ We expect five to ten orders a day for each store, so one late order says nothin
 
 - The code for collection says nothing about the customer and works once.
 - The device in the store shows first name, initial and order, and no address.
-- An identity document is looked at and never recorded.
+- An identity document is looked at and never recorded. Steps and identity checks follow the data minimisation principle of the GDPR, Article 5(1)(c) [@del-gdpr].
 - Steps are recorded without the name of the employee, as proposed to the works council. Times are evaluated for each store, weekly and as a share of its last 30 orders, and never for a shift or a person. **Without the agreement of the works council, no step is recorded.** The store organization brings it by 21 July, before week 6 [@del-assumptions].
 
 # Open Questions {#sec-open_questions}
@@ -292,7 +294,7 @@ Seven of nine questions were answered within a week [@del-handbook-12-6] [@del-a
 | May an order be divided? | No | Answered |
 | May somebody else collect? | Yes, with the code | Answered |
 | How many items are held in reserve? | One | Answered |
-| Who may pause a store? | The store manager, for one day at most | Answered |
+| Who may pause a store? | The store manager, for the rest of the day at most | Answered |
 | How long does an order stay on the shelf? | Seven days | Answered |
 | Do gift cards count as items? | No, they are sent by e-mail | Answered |
 | **Who pays if the item is missing on the shelf?** | Open; nothing is charged to a store until then | Store organization, 30 June |
