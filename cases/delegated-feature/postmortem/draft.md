@@ -10,7 +10,7 @@ authors:
   - "Product owner of the order process"
   - "Engineer who approved the change"
   - "Store manager who had read the text aloud"
-date: "2028-10-06"
+date: "2028-11-17"
 started: "2028-09-26T18:00:00+02:00"
 detected: "2028-09-27T14:25:00+02:00"
 mitigated: "2028-09-27T16:30:00+02:00"
@@ -70,7 +70,7 @@ The time to detect counts from the first order for the holiday. The first custom
 
 **What we did for them.** Every customer could choose: collection from Thursday, delivery without cost, or the money back. Each received a voucher of ten euros. Nobody had to call for it [@del-assumptions]. The 1,650 who had read "ready" too early are a different matter. Those who had called received an apology. We did not write to the others, since their orders had been collected in the meantime.
 
-By the numbers, this was a small incident. Until then, 97% of the orders had been ready in time [@del-assumptions]. We write a whole report about it because of how it came about.
+By the numbers, this was a small incident. We rated it severity 3 on our scale: under 1% of orders and no lasting loss. The "ready" finding alone would have been severity 2. Until then, 97% of the orders had been ready in time [@del-assumptions]. We write a whole report about it because of how it came about.
 
 # Contributing Factors {#sec-contributing_factors}
 
@@ -81,7 +81,7 @@ By the numbers, this was a small incident. Until then, 97% of the orders had bee
 | Task for the agent | "It is all in the specification" | So the agent had no reason to ask, and the reviewer none to look |
 | Comment in the code | An honest sentence | A comment asks nobody |
 | Review | One person, small change | They read the comment and took it for an explanation. They did not look at the file any further, because it was "all in the specification" |
-| Tests | Nine visible rows and six hidden cases for collection times | They came from the text and had the same gap |
+| Tests | Ten visible rows and six hidden cases for collection times | They came from the text and had the same gap |
 | **Message "ready"** | Rule 18 sends it by the clock | It said that an order was ready although nobody had touched it |
 | Reminder to the store | Rule 17, sent from 19:30 on the evening before | In the evening, "tomorrow from 10:00" looked like work for the morning shift. In the morning, the devices lay in locked rooms |
 | Device in the store | List of orders with their times | An employee who knew of the holiday had no button for "we are closed on that day" |
@@ -94,17 +94,20 @@ By the numbers, this was a small incident. Until then, 97% of the orders had bee
 
 "I did not hear anything wrong," said the store manager who had read the text aloud. "One does not hear what is missing" [@del-handbook-12-6]. They knew of the holiday, like everybody in the region. Everybody had checked the 22 rules, and nobody had asked for the 23rd.
 
-@fig-gap shows the way of the assumption. At each step, a person could have seen it, and at none was it a question.
+@fig-gap shows how the assumption travelled past six people and places. At each step, a person could have seen it, and at none was it a question.
 
 ```diagram
 type: steps
 id: fig-gap
-title: "A decision that nobody took"
-alt: "Three steps. First, the store service supplies nothing for a regional holiday. Second, the agent assumes regular hours and says so in a comment. Third, the reviewer checks the rule, which is fulfilled, and approves."
+title: "Six chances to see the gap"
+alt: "Six steps, as in the table of chances. First, everybody in the region knows of the holiday, and nobody asks them. Second, on 27 June the reviewer reads line 88 and takes the comment for an explanation. Third, on 26 September from 18:00 the 23 stores have the first orders on their devices. Fourth, on 27 September at 09:30 reminders arrive on devices in locked rooms. Fifth, at 10:25 the contact centre tells a customer to wait. Sixth, at 14:25 a customer's photo of the door is heard."
 items:
-  - {label: "Source", text: "Supplies nothing"}
-  - {label: "Agent", text: "Assumes, and says so"}
-  - {label: "Review", text: "Rule 9 is fulfilled"}
+  - {label: "Region", text: "Knows; not asked"}
+  - {label: "Reviewer, 27 Jun", text: "Reads line 88"}
+  - {label: "Stores, 26 Sep 18:00", text: "Orders on devices"}
+  - {label: "Devices, 09:30", text: "Locked rooms"}
+  - {label: "Contact centre, 10:25", text: "\"Please wait\""}
+  - {label: "Photo, 14:25", text: "Heard"}
 ```
 
 ## The second finding: "ready" was not true {#sec-ready}
@@ -130,7 +133,7 @@ A holiday that applies in one region. It was in the calendar of every household 
 
 : Options in the review of 4 October [@del-assumptions] {#tbl-options}
 
-**The store service now answers with one of three words** for each store and each date: open, with hours; closed; or unknown. Before, a normal Wednesday and a forgotten holiday looked the same, since neither had a special entry. Now "open" is answered only for a date that the store organization has confirmed for this store. Every other date is unknown. The new answer stands beside the old one. The script found three other readers of the store service, and they keep the old answer until they change. Rule 23 reads: "When the store service answers unknown or does not answer, the storefront MUST NOT offer collection on this date." Rule 18 now reads: "When an employee has scanned an order as ready, the customer receives a message with the day and the time from which it can be collected." If the collection time comes first, the customer reads that it will take longer.
+**The store service now answers with one of three words** for each store and each date: open, with hours; closed; or unknown. Before, a normal Wednesday and a forgotten holiday looked the same, since neither had a special entry. Now "open" is answered only for a date that the store organization has confirmed for this store. Every other date is unknown. The new answer stands beside the old one. The script found three other readers of the store service, and they keep the old answer until they change. Rule 23 reads: "When the store service answers unknown or does not answer, the storefront MUST NOT offer collection on this date." Rule 18 now reads: "When an employee has scanned an order as ready, the customer MUST receive a message with the day and the time from which it can be collected." If the collection time comes first, the customer reads that it will take longer.
 
 # Detection {#sec-detection}
 
@@ -173,7 +176,7 @@ The third part is ours. It lets a person see within seconds which entries deserv
 
 ## What went well {#sec-went_well}
 
-- One switch for each store: only 23 were switched off, and 157 went on.
+- One switch for each store: only 23 were switched off, and 197 went on.
 - The comment. Without it, the search on the next morning would have taken longer.
 - The store service supplied the missing entries within a day. The stores had always known when they were closed [@del-handbook-12-6].
 

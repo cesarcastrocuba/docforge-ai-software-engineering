@@ -1,6 +1,6 @@
 ---
 title: Nobody heard what was missing
-summary: Coding agents build same-day collection for 180 stores from a specification of four pages with 22 rules. It is ready in time, and 97% of the orders are too. Then a region has a holiday that no rule mentions. Three documents show what a good text can do, and what it cannot.
+summary: Coding agents build same-day collection for 220 stores from a specification of four pages with 22 rules. It is ready in time, and 97% of the orders are too. Then a region has a holiday that no rule mentions. Three documents show what a good text can do, and what it cannot.
 source:
   title: AI Software Engineering Handbook
   url: https://github.com/cesarcastrocuba/handbook-ai-software-engineering/blob/main/manuscript/chapters/ch12-specification-driven-development.qmd
@@ -15,7 +15,8 @@ illustrative and listed in `assumptions.yaml`.
 ## 1. Enterprise and background
 
 Quillmere Retail Group sells in stores and online. Customers can order online and collect in one of
-180 stores, but not on the same day *(handbook 12.6)*. Three teams are involved:
+220 stores in nine countries, 180 of its own and 40 from an acquired chain, but not on the same day
+*(handbook 12.6)*. Three teams are involved:
 ordering and fulfilment from the checkout, and storefront as their neighbour. For two years, agents
 have written a growing part of their code *(assumed)*.
 
@@ -69,7 +70,10 @@ agents; the platform on which they run.
 | Ordering, fulfilment and storefront teams | Clear tasks and small reviews | Plan and code (R) |
 | Checkout architect | One owner for each piece of data | Approves the plans (A) |
 | Head of engineering | Agents without new kinds of incidents | Accepts risks (A) |
-| Contact centre | Answers for customers in front of a door | Consulted (C) |
+| Contact centre | Answers for customers outside a closed store | Consulted (C) |
+| Works council | No monitoring of persons | Agrees to step records (A) |
+| Security engineering | Codes, identity checks and new packages | Reviews the request (C) |
+| Platform team | Pipeline checks | Owns package blocking (R) |
 
 ## 8. Requirements
 
@@ -79,7 +83,8 @@ agents; the platform on which they run.
 
 ## 9. Constraints
 
-- 180 stores with different opening hours *(handbook 12.6; differences assumed)*.
+- 220 stores with different opening hours *(handbook 12.6; differences assumed)*.
+- Holidays differ by country and by region.
 - No new store system; the devices of the employees are used *(assumed)*.
 - Changes are frozen from 17 November 2028 *(assumed)*.
 
@@ -100,7 +105,7 @@ illustrative; `assumptions.yaml` lists them.
 | --- | --- | --- |
 | Request for comments 4 | 14 June 2028, before approval | Requirement 1 |
 | Risk register 1.1 | 6 October 2028; first version of 19 June | Requirement 2 |
-| Postmortem 1.1 | 6 October 2028, result of 17 November | Requirement 3 |
+| Postmortem 1.1 | 17 November 2028; first version of 6 October | Requirement 3 |
 
 **An exercise for the reader.** Read the request for comments first, and list what it does not say.
 It is the text that was approved on 16 June. Then read the postmortem.
@@ -115,7 +120,7 @@ It is the text that was approved on 16 June. Then read the postmortem.
 
 - **16 June 2028.** The specification is approved, after a store manager has read it aloud
   *(handbook 12.6; day assumed)*.
-- **9 August 2028.** The feature is ready after seven and a half weeks. 13 of 17 tasks are accepted
+- **9 August 2028.** The feature is ready seven and a half weeks after approval. 13 of 17 tasks are accepted
   at the first attempt *(handbook 12.6; day assumed)*.
 - **14 August 2028.** Same-day collection starts in all stores *(assumed)*.
 - **27 September 2028.** A region has a holiday. 23 stores are closed, and 190 orders have been

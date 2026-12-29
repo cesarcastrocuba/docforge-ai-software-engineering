@@ -82,6 +82,8 @@ own; the choice of the model; the mandate of the agent; the tools at the order s
 - The old model is out of use before 31 August 2027 *(assumed)*.
 - The warehouse accepts no keys *(handbook 8.6)*.
 - No new system for a single use *(handbook 8.6)*.
+- Customers are told at the start of each conversation that they are dealing with an AI system
+  (AI Act, Article 50, applicable since 2 August 2026).
 
 ## 10. Assumptions and open questions
 
