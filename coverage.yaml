@@ -5,7 +5,12 @@
 #
 # Items that no case needs stay here: a diagram is drawn because a document needs it.
 # The concepts icon pack arrived with DiagramForge 0.9.0; no case of this repository uses it.
+# DiagramForge 0.12.0 (DocForge 0.16.0) added diagram types that no case here draws yet: account-
+# hierarchy, bands, bars, before-after, decision-tree, durations, event-flow, fishbone, funnel,
+# iam-access, lineage, network-map, pipeline, quadrant, radar, responsibility, rings, star-schema,
+# use-case.
 pending:
+  diagram_types: [account-hierarchy, bands, bars, before-after, decision-tree, durations, event-flow, fishbone, funnel, iam-access, lineage, network-map, pipeline, quadrant, radar, responsibility, rings, star-schema, use-case]
   document_types: [ai-impact-assessment, agent-mandate]
   diagram_types:
     - c4-context
