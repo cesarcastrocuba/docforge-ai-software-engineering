@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912.0 342.0" width="912.0pt" height="342.0pt" role="img">
+<title>Diagram</title>
+<desc>Attack tree. The goal is to get code out of a run. One needs a foothold in the environment and a way out. The foothold can be a package with an installation script, which now meets waiting time and scripts that are off, foreign text or the answer of a tool that instructs the agent, which meets few rights, or a component in the image. The way out can be an unknown host, which meets the list of hosts, an upload to a permitted register, which now meets lists by direction, or a push to another organization, which meets the proxy.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<polyline points="456.0,72.0 456.0,92.0 234.0,92.0 234.0,112.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="456.0,72.0 456.0,92.0 678.0,92.0 678.0,112.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="234.0,164.0 234.0,184.0 86.0,184.0 86.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="234.0,164.0 234.0,184.0 234.0,184.0 234.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="234.0,164.0 234.0,184.0 382.0,184.0 382.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="678.0,164.0 678.0,184.0 530.0,184.0 530.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="678.0,164.0 678.0,184.0 678.0,184.0 678.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polyline points="678.0,164.0 678.0,184.0 826.0,184.0 826.0,204.0" fill="none" stroke="#475467" stroke-width="1"/>
+<line x1="86.0" y1="256.0" x2="86.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="234.0" y1="256.0" x2="234.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="382.0" y1="256.0" x2="382.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="530.0" y1="256.0" x2="530.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="678.0" y1="256.0" x2="678.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="826.0" y1="256.0" x2="826.0" y2="270.0" stroke="#067647" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="390.0" y="20.0" width="132.0" height="52.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="456.0" y="49.6" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1A202C">Get code out of a run</text>
+<rect x="168.0" y="112.0" width="132.0" height="52.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="234.0" y="135.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Get into the</text>
+<text x="234.0" y="147.5" font-size="9.5" text-anchor="middle" fill="#1A202C">environment</text>
+<rect x="612.0" y="112.0" width="132.0" height="52.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="678.0" y="141.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Find a way out</text>
+<rect x="20.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#FDE2E1" stroke="#B42318" stroke-width="1"/>
+<text x="86.0" y="222.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Package with an</text>
+<text x="86.0" y="234.5" font-size="9.5" text-anchor="middle" fill="#1A202C">installation script</text>
+<text x="86.0" y="244.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: high</text>
+<rect x="28.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="86.0" y="283.0" font-size="8.0" text-anchor="middle" fill="#1A202C">30 days; scripts off; no</text>
+<text x="86.0" y="293.0" font-size="8.0" text-anchor="middle" fill="#1A202C">second source</text>
+<rect x="168.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#FDE2E1" stroke="#B42318" stroke-width="1"/>
+<text x="234.0" y="222.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Text or answer of a</text>
+<text x="234.0" y="234.5" font-size="9.5" text-anchor="middle" fill="#1A202C">tool instructs</text>
+<text x="234.0" y="244.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: high</text>
+<rect x="176.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="234.0" y="283.0" font-size="8.0" text-anchor="middle" fill="#1A202C">Few rights; lists;</text>
+<text x="234.0" y="293.0" font-size="8.0" text-anchor="middle" fill="#1A202C">catalogue</text>
+<rect x="316.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#DCFAE6" stroke="#067647" stroke-width="1"/>
+<text x="382.0" y="228.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Component in the image</text>
+<text x="382.0" y="238.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: low</text>
+<rect x="324.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="382.0" y="288.0" font-size="8.0" text-anchor="middle" fill="#1A202C">Pinned, 30 days, signed</text>
+<rect x="464.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#FDE2E1" stroke="#B42318" stroke-width="1"/>
+<text x="530.0" y="222.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Unknown host, or</text>
+<text x="530.0" y="234.5" font-size="9.5" text-anchor="middle" fill="#1A202C">looking up its name</text>
+<text x="530.0" y="244.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: high</text>
+<rect x="472.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="530.0" y="283.0" font-size="8.0" text-anchor="middle" fill="#1A202C">Lists; names only by the</text>
+<text x="530.0" y="293.0" font-size="8.0" text-anchor="middle" fill="#1A202C">proxy</text>
+<rect x="612.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="678.0" y="222.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Upload to a permitted</text>
+<text x="678.0" y="234.5" font-size="9.5" text-anchor="middle" fill="#1A202C">register</text>
+<text x="678.0" y="244.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: medium</text>
+<rect x="620.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="678.0" y="283.0" font-size="8.0" text-anchor="middle" fill="#1A202C">Lists by direction;</text>
+<text x="678.0" y="293.0" font-size="8.0" text-anchor="middle" fill="#1A202C">alarm</text>
+<rect x="760.0" y="204.0" width="132.0" height="52.0" rx="6" ry="6" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="826.0" y="222.6" font-size="9.5" text-anchor="middle" fill="#1A202C">Push to a foreign</text>
+<text x="826.0" y="234.5" font-size="9.5" text-anchor="middle" fill="#1A202C">organization</text>
+<text x="826.0" y="244.9" font-size="8.0" text-anchor="middle" fill="#475467">Feasibility: medium</text>
+<rect x="768.0" y="270.0" width="116.0" height="30.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="826.0" y="283.0" font-size="8.0" text-anchor="middle" fill="#1A202C">Proxy knows our</text>
+<text x="826.0" y="293.0" font-size="8.0" text-anchor="middle" fill="#1A202C">organization</text>
+<rect x="441.0" y="75.0" width="30.0" height="14.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="456.0" y="85.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#1A202C">AND</text>
+<rect x="219.0" y="167.0" width="30.0" height="14.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="234.0" y="177.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#1A202C">OR</text>
+<rect x="663.0" y="167.0" width="30.0" height="14.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="678.0" y="177.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#1A202C">OR</text>
+<g class="diagram-legend">
+<rect x="20.0" y="308.0" width="26.0" height="14.0" fill="#FDE2E1" stroke="#B42318" stroke-width="1"/>
+<text x="51.0" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Feasibility high</text>
+<rect x="137.4" y="308.0" width="26.0" height="14.0" fill="#FEF0C7" stroke="#B54708" stroke-width="1"/>
+<text x="168.4" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Feasibility medium</text>
+<rect x="263.6" y="308.0" width="26.0" height="14.0" fill="#DCFAE6" stroke="#067647" stroke-width="1"/>
+<text x="294.6" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Feasibility low</text>
+<rect x="376.6" y="308.0" width="26.0" height="14.0" fill="#FFFFFF" stroke="#067647" stroke-width="1"/>
+<text x="407.6" y="318.0" font-size="8.0" text-anchor="start" fill="#444444">Mitigation</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 742.0 117.0" width="742.0pt" height="117.0pt" role="img">
+<title>Diagram</title>
+<desc>Four steps. In November 2026 the rule protects the folder payment. In April 2027 a person moves the calculation of partial refunds to the shared library, with the approval of the payment team. On 14 June an agent extends the library and the check is silent. On 25 June the fault is repaired; for eleven days, one in 40 partial refunds had been wrong by up to four cents.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="170.0" y1="65.5" x2="204.0" y2="65.5" stroke="#475467" stroke-width="1"/>
+<polygon points="204.0,65.5 196.0,69.5 196.0,61.5" fill="#475467"/>
+<line x1="354.0" y1="65.5" x2="388.0" y2="65.5" stroke="#475467" stroke-width="1"/>
+<polygon points="388.0,65.5 380.0,69.5 380.0,61.5" fill="#475467"/>
+<line x1="538.0" y1="65.5" x2="572.0" y2="65.5" stroke="#475467" stroke-width="1"/>
+<polygon points="572.0,65.5 564.0,69.5 564.0,61.5" fill="#475467"/>
+<rect x="20.0" y="34.0" width="150.0" height="63.0" rx="6" ry="6" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.5"/>
+<text x="95.0" y="58.0" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">November</text>
+<text x="95.0" y="69.5" font-size="9.0" text-anchor="middle" fill="#475467">The check protects the</text>
+<text x="95.0" y="80.8" font-size="9.0" text-anchor="middle" fill="#475467">folder payment</text>
+<ellipse cx="34.0" cy="34.0" rx="12.0" ry="12.0" fill="#0F766E" stroke="#0F766E" stroke-width="1"/>
+<text x="34.0" y="37.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1</text>
+<rect x="204.0" y="34.0" width="150.0" height="63.0" rx="6" ry="6" fill="#FDF2E9" stroke="#B54708" stroke-width="1.5"/>
+<text x="279.0" y="58.0" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">April</text>
+<text x="279.0" y="69.5" font-size="9.0" text-anchor="middle" fill="#475467">A person moves the</text>
+<text x="279.0" y="80.8" font-size="9.0" text-anchor="middle" fill="#475467">calculation to shared/money</text>
+<ellipse cx="218.0" cy="34.0" rx="12.0" ry="12.0" fill="#B54708" stroke="#B54708" stroke-width="1"/>
+<text x="218.0" y="37.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">2</text>
+<rect x="388.0" y="34.0" width="150.0" height="63.0" rx="6" ry="6" fill="#F4F3FF" stroke="#5925DC" stroke-width="1.5"/>
+<text x="463.0" y="58.0" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">14 June</text>
+<text x="463.0" y="69.5" font-size="9.0" text-anchor="middle" fill="#475467">An agent changes 60 lines</text>
+<text x="463.0" y="80.8" font-size="9.0" text-anchor="middle" fill="#475467">there</text>
+<ellipse cx="402.0" cy="34.0" rx="12.0" ry="12.0" fill="#5925DC" stroke="#5925DC" stroke-width="1"/>
+<text x="402.0" y="37.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">3</text>
+<rect x="572.0" y="34.0" width="150.0" height="63.0" rx="6" ry="6" fill="#ECFDF3" stroke="#067647" stroke-width="1.5"/>
+<text x="647.0" y="58.0" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">25 June</text>
+<text x="647.0" y="69.5" font-size="9.0" text-anchor="middle" fill="#475467">Repaired: one in 40 partial</text>
+<text x="647.0" y="80.8" font-size="9.0" text-anchor="middle" fill="#475467">refunds was wrong</text>
+<ellipse cx="586.0" cy="34.0" rx="12.0" ry="12.0" fill="#067647" stroke="#067647" stroke-width="1"/>
+<text x="586.0" y="37.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">4</text>
+</g>
+</svg>

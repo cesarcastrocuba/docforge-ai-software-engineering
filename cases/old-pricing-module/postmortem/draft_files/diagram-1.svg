@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608.0 206.0" width="608.0pt" height="206.0pt" role="img">
+<title>Diagram</title>
+<desc>Four moments of 2029. From 8 January to 18 March, requests are recorded. From April to September, logs are read. On 23 October, slice 8 goes live. On 30 November, the branch runs for the only time in the year.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="20.0" y1="103.0" x2="588.0" y2="103.0" stroke="#475467" stroke-width="1"/>
+<polygon points="588.0,103.0 580.0,107.0 580.0,99.0" fill="#475467"/>
+<line x1="85.0" y1="73.0" x2="85.0" y2="94.0" stroke="#0F766E" stroke-width="1"/>
+<line x1="231.0" y1="133.0" x2="231.0" y2="112.0" stroke="#B54708" stroke-width="1"/>
+<line x1="377.0" y1="73.0" x2="377.0" y2="94.0" stroke="#5925DC" stroke-width="1"/>
+<line x1="523.0" y1="133.0" x2="523.0" y2="112.0" stroke="#067647" stroke-width="1"/>
+<rect x="20.0" y="20.0" width="130.0" height="53.0" rx="6" ry="6" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.5"/>
+<text x="85.0" y="39.0" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">8 Jan to 18 Mar</text>
+<text x="85.0" y="50.5" font-size="9.0" text-anchor="middle" fill="#475467">Requests recorded: ten</text>
+<text x="85.0" y="61.8" font-size="9.0" text-anchor="middle" fill="#475467">weeks</text>
+<ellipse cx="85.0" cy="103.0" rx="9.0" ry="9.0" fill="#0F766E" stroke="#0F766E" stroke-width="1"/>
+<text x="85.0" y="106.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1</text>
+<rect x="166.0" y="133.0" width="130.0" height="53.0" rx="6" ry="6" fill="#FDF2E9" stroke="#B54708" stroke-width="1.5"/>
+<text x="231.0" y="157.6" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">April to September</text>
+<text x="231.0" y="169.1" font-size="9.0" text-anchor="middle" fill="#475467">Logs read: six months</text>
+<ellipse cx="231.0" cy="103.0" rx="9.0" ry="9.0" fill="#B54708" stroke="#B54708" stroke-width="1"/>
+<text x="231.0" y="106.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">2</text>
+<rect x="312.0" y="20.0" width="130.0" height="53.0" rx="6" ry="6" fill="#F4F3FF" stroke="#5925DC" stroke-width="1.5"/>
+<text x="377.0" y="39.0" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">23 October</text>
+<text x="377.0" y="50.5" font-size="9.0" text-anchor="middle" fill="#475467">Slice 8 goes live</text>
+<text x="377.0" y="61.8" font-size="9.0" text-anchor="middle" fill="#475467">without the branch</text>
+<ellipse cx="377.0" cy="103.0" rx="9.0" ry="9.0" fill="#5925DC" stroke="#5925DC" stroke-width="1"/>
+<text x="377.0" y="106.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">3</text>
+<rect x="458.0" y="133.0" width="130.0" height="53.0" rx="6" ry="6" fill="#ECFDF3" stroke="#067647" stroke-width="1.5"/>
+<text x="523.0" y="152.0" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">30 November</text>
+<text x="523.0" y="163.5" font-size="9.0" text-anchor="middle" fill="#475467">The branch would have</text>
+<text x="523.0" y="174.8" font-size="9.0" text-anchor="middle" fill="#475467">run: one day</text>
+<ellipse cx="523.0" cy="103.0" rx="9.0" ry="9.0" fill="#067647" stroke="#067647" stroke-width="1"/>
+<text x="523.0" y="106.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">4</text>
+</g>
+</svg>

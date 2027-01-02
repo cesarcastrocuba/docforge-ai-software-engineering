@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 742.0 210.0" width="742.0pt" height="210.0pt" role="img">
+<title>Diagram</title>
+<desc>Six steps, as in the table of chances. First, everybody in the region knows of the holiday, and nobody asks them. Second, on 27 June the reviewer reads line 88 and takes the comment for an explanation. Third, on 26 September from 18:00 the 23 stores have the first orders on their devices. Fourth, on 27 September at 09:30 reminders arrive on devices in locked rooms. Fifth, at 10:25 the contact centre tells a customer to wait. Sixth, at 14:25 a customer's photo of the door is heard.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="170.0" y1="63.0" x2="204.0" y2="63.0" stroke="#475467" stroke-width="1"/>
+<polygon points="204.0,63.0 196.0,67.0 196.0,59.0" fill="#475467"/>
+<line x1="354.0" y1="63.0" x2="388.0" y2="63.0" stroke="#475467" stroke-width="1"/>
+<polygon points="388.0,63.0 380.0,67.0 380.0,59.0" fill="#475467"/>
+<line x1="538.0" y1="63.0" x2="572.0" y2="63.0" stroke="#475467" stroke-width="1"/>
+<polygon points="572.0,63.0 564.0,67.0 564.0,59.0" fill="#475467"/>
+<polyline points="647.0,92.0 647.0,112.0 95.0,112.0 95.0,132.0" fill="none" stroke="#475467" stroke-width="1"/>
+<polygon points="95.0,132.0 91.0,124.0 99.0,124.0" fill="#475467"/>
+<line x1="170.0" y1="161.0" x2="204.0" y2="161.0" stroke="#475467" stroke-width="1"/>
+<polygon points="204.0,161.0 196.0,165.0 196.0,157.0" fill="#475467"/>
+<rect x="20.0" y="34.0" width="150.0" height="58.0" rx="6" ry="6" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.5"/>
+<text x="95.0" y="61.1" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Region</text>
+<text x="95.0" y="72.6" font-size="9.0" text-anchor="middle" fill="#475467">Knows; not asked</text>
+<ellipse cx="34.0" cy="34.0" rx="12.0" ry="12.0" fill="#0F766E" stroke="#0F766E" stroke-width="1"/>
+<text x="34.0" y="37.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1</text>
+<rect x="204.0" y="34.0" width="150.0" height="58.0" rx="6" ry="6" fill="#FDF2E9" stroke="#B54708" stroke-width="1.5"/>
+<text x="279.0" y="61.1" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Reviewer, 27 Jun</text>
+<text x="279.0" y="72.6" font-size="9.0" text-anchor="middle" fill="#475467">Reads line 88</text>
+<ellipse cx="218.0" cy="34.0" rx="12.0" ry="12.0" fill="#B54708" stroke="#B54708" stroke-width="1"/>
+<text x="218.0" y="37.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">2</text>
+<rect x="388.0" y="34.0" width="150.0" height="58.0" rx="6" ry="6" fill="#F4F3FF" stroke="#5925DC" stroke-width="1.5"/>
+<text x="463.0" y="61.1" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Stores, 26 Sep 18:00</text>
+<text x="463.0" y="72.6" font-size="9.0" text-anchor="middle" fill="#475467">Orders on devices</text>
+<ellipse cx="402.0" cy="34.0" rx="12.0" ry="12.0" fill="#5925DC" stroke="#5925DC" stroke-width="1"/>
+<text x="402.0" y="37.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">3</text>
+<rect x="572.0" y="34.0" width="150.0" height="58.0" rx="6" ry="6" fill="#ECFDF3" stroke="#067647" stroke-width="1.5"/>
+<text x="647.0" y="61.1" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Devices, 09:30</text>
+<text x="647.0" y="72.6" font-size="9.0" text-anchor="middle" fill="#475467">Locked rooms</text>
+<ellipse cx="586.0" cy="34.0" rx="12.0" ry="12.0" fill="#067647" stroke="#067647" stroke-width="1"/>
+<text x="586.0" y="37.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">4</text>
+<rect x="20.0" y="132.0" width="150.0" height="58.0" rx="6" ry="6" fill="#FDF2FA" stroke="#C11574" stroke-width="1.5"/>
+<text x="95.0" y="159.1" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Contact centre, 10:25</text>
+<text x="95.0" y="170.6" font-size="9.0" text-anchor="middle" fill="#475467">"Please wait"</text>
+<ellipse cx="34.0" cy="132.0" rx="12.0" ry="12.0" fill="#C11574" stroke="#C11574" stroke-width="1"/>
+<text x="34.0" y="135.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">5</text>
+<rect x="204.0" y="132.0" width="150.0" height="58.0" rx="6" ry="6" fill="#EFF8FF" stroke="#175CD3" stroke-width="1.5"/>
+<text x="279.0" y="159.1" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Photo, 14:25</text>
+<text x="279.0" y="170.6" font-size="9.0" text-anchor="middle" fill="#475467">Heard</text>
+<ellipse cx="218.0" cy="132.0" rx="12.0" ry="12.0" fill="#175CD3" stroke="#175CD3" stroke-width="1"/>
+<text x="218.0" y="135.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">6</text>
+</g>
+</svg>
